@@ -20,7 +20,7 @@ Det här avsnittet handlar om **enhetstester**, **TDD** (testdriven utveckling),
 - [TDD i praktiken](tdd-in-practice.md): testlista, fake it och buggen först.
 - [Bra tester och testtäckning](test-quality.md): varför 100 procent täckning inte bevisar något, och hur mutationer hittar hålen.
 - [Testdubbletter](test-doubles.md): dummy, stub, fake, spy och mock.
-- [Mocka med NSubstitute](mocking-nsubstitute.md): interface, konstruktorinjektion och låtsasobjekt.
+- [Mocka med NSubstitute](mocking.md): interface, konstruktorinjektion och låtsasobjekt.
 - [Dolda beroenden: tid och slump](hidden-dependencies.md): klockan och tärningen som går att styra.
 - [Testa kod som pratar med internet](testing-http-clients.md): API-anrop utan nätverk.
 - [Karaktärstester](characterization-tests.md): skyddsnät runt kod som saknar tester.

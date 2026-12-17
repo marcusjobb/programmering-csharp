@@ -9,7 +9,7 @@ nav_order: 50
 
 Ett test ska ge **samma svar varje gång**. Men slumpen ger per definition ett nytt svar varje gång, och klockan visar en ny tid varje sekund. Hur testar man något som styrs av tärningar och kalendrar?
 
-Svaret: man tar ifrån koden dess tärningar och klocka, och ger den egna. Samma knep som i [Mocka med NSubstitute](mocking-nsubstitute.md), men nu för beroenden som man lätt glömmer att de *är* beroenden.
+Svaret: man tar ifrån koden dess tärningar och klocka, och ger den egna. Samma knep som i [Mocka med NSubstitute](mocking.md), men nu för beroenden som man lätt glömmer att de *är* beroenden.
 
 ## När du läst detta ska du kunna
 

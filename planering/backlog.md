@@ -135,6 +135,20 @@ GUI (Swing eller JavaFX), Spring Boot, JPA/Hibernate, Flyway, springdoc, Java SD
 - [ ] **F5-03** Avgör vad som saknar motsvarighet i Python (t.ex. struct, delegater, Windows Forms).
 - [ ] **F5-04** Samma arbetsordning som Java: struktur först (fas 1), innehåll sist.
 
+## Notes från kurserna (egen fas, tillagd 2026-12-17)
+
+Marcus: "uppdatera C# och Java med alla notes från YRGO- och ITHS-kurserna." Gjort 2026-12-17 av parallella agenter (en slice var), allt kompilerat och körts (C#: .NET 10, Java: JDK 21 + Maven, JUnit 5, Mockito, JaCoCo). Marcus granskar.
+
+- [x] **N-01 Testning**, C# och Java: unit-tests, edge-cases, tdd-in-practice, test-quality, test-doubles, mocking, hidden-dependencies, testing-http-clients, characterization-tests, test-frameworks, integration-tests, testing-with-sqlite, test-pyramid, code-coverage, flaky-tests, tests-in-ci.
+- [x] **N-02 SOLID, DI, mönster**, C# och Java: `design-patterns/solid/` (srp, ocp-lsp, isp-dip), unit-of-work, repository-contract-tests, composition-root, di-lifetimes, singleton-trap, factory-shotgun-surgery.
+- [x] **N-03 Ren kod**, nytt kapitel `clean-code/` (116) i båda: what-bad-code-costs, code-smells, naming-and-readability, refactoring, reviewing-ai-code, prompting-for-testable-code, agents-md.
+- [x] **N-04 Luckor i språket**, C#: dynamic, indexers, tillägg i enum, nullable, dictionary, linq-streams, reflection, json (felrättat). Java: motsvarigheter i enum, types (null), map, functional-programming, json, list.
+- [ ] **N-05 Java: länkar som togs bort** (13 st) eftersom målsidorna saknas i Java: `repository-dependency-inversion`, `factory-strategy`, `anti-patterns`, GoF-sidor. Länka in när sidorna finns (fas 3A).
+- [ ] **N-06 Java: reflection-sida** saknas helt (nämns bara i plugins.md). Ny sida?
+- [ ] **N-07 Medvetet utelämnat ur notes:** IDE-installationsguider (VS, Rider, VS Code) som `<details>`, CI/CD-historik och Taylor Swift-skämt, Kanban/Scrum/Trello/estimering (hör till projektmetodik-bok), EF Core/MongoDB-relationer (egen slice), YRGO:s TDD-artikel (överlappar tdd.md), kurs-1-git (finns i tools/git).
+- [ ] **N-08 Att kontrollera** (agenterna markerade "ej kontrollerat"): GitHub Actions-versioner (`checkout@v4`, `setup-java`), Knight Capital och Mata v. Avianca (från Marcus anteckningar), Codex/OpenCode läser AGENTS.md, Spring/Guice/CDI-livstider i Java-sidorna, Deep Nesting/guard clauses saknas i anti-patterns.
+- [ ] **N-09 Java-testing: nav_order** för befintliga TDD-exempelsidor ändrad till 12/14/16/18 för att inte krocka.
+
 ## Parkerat
 
 - **2D-artikel** (`Point`, `Size`, `Rectangle`): vänta tills det finns en samlad 2D-artikel. *(n: Parkerat)*

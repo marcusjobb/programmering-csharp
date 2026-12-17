@@ -237,5 +237,5 @@ Vill du prova mot det riktiga API:et behöver du en egen nyckel. Lägg den i en 
 
 ## Vidare
 
-- [Mocka med NSubstitute](mocking-nsubstitute.md)
+- [Mocka med NSubstitute](mocking.md)
 - [Dolda beroenden: tid och slump](hidden-dependencies.md)

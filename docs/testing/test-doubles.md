@@ -243,7 +243,7 @@ public void Checkout_ChargesExactlyOnce_HandWrittenMock()
 }
 ```
 
-I riktiga projekt skriver du sällan en mock för hand. Ett bibliotek gör det åt dig, och [Mocka med NSubstitute](mocking-nsubstitute.md) visar hur. Samma test blir:
+I riktiga projekt skriver du sällan en mock för hand. Ett bibliotek gör det åt dig, och [Mocka med NSubstitute](mocking.md) visar hur. Samma test blir:
 
 ```csharp
 [Fact]
@@ -278,5 +278,5 @@ Ett test som kontrollerar *tillstånd* ("finns ordern?") överlever en refaktore
 
 ## Vidare
 
-- [Mocka med NSubstitute](mocking-nsubstitute.md): bygg dubbletter utan att skriva klasserna.
+- [Mocka med NSubstitute](mocking.md): bygg dubbletter utan att skriva klasserna.
 - [Dolda beroenden: tid och slump](hidden-dependencies.md): klockan som ett beroende.

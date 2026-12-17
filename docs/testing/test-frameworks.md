@@ -79,4 +79,4 @@ Moq-raderna är kontrollerade mot Moq 4.21.0.
 | `Returns`, `Setup...Returns` | "säg vad låtsas-objektet ska svara" |
 | `Received`, `Verify` | "kontrollera att det blev anropat" |
 
-Ett mock-bibliotek bygger i första hand låtsas-objekt av **interface**. Därför gör du först koden testbar med ett interface, och mockar sedan. Se [Mocka med NSubstitute](mocking-nsubstitute.md).
+Ett mock-bibliotek bygger i första hand låtsas-objekt av **interface**. Därför gör du först koden testbar med ett interface, och mockar sedan. Se [Mocka med NSubstitute](mocking.md).

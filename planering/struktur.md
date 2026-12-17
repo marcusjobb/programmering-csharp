@@ -232,6 +232,7 @@ Det här är den gemensamma strukturen för C#-boken, Java-boken och Python-boke
 | 270 | Struct | `struct` | ✔ | ↪ `data-structures/struct.md` | – | Ja | | n73: Java ska tas bort eller ersättas (D6 ändrad: behåll, bestäm i F2-08). Flyttar från Datastrukturer till OOP |
 | 280 | Class, struct eller record | `records-structs-classes` | ✔ | – | – | Delvis | | n106: Java 'class, record eller enum' |
 | 290 | Testa dig själv | `test-yourself` | ✔ | – | – | Nej | | n107: +J |
+| 90 | Indexers | `indexers` | ✔ | – | – | Ja | | Ny 2026-12-17: Java saknar motsvarighet (n/a) |
 
 ## Designmönster (`design-patterns/`, nav_order 85)
 
@@ -276,6 +277,16 @@ Det här är den gemensamma strukturen för C#-boken, Java-boken och Python-boke
 | 100 | &nbsp;&nbsp;&nbsp;&nbsp;Template Method | `gof/behavioral/template-method` | ✔ | – | – | Nej | | n111 |
 | 110 | &nbsp;&nbsp;&nbsp;&nbsp;Visitor | `gof/behavioral/visitor` | ✔ | – | – | Nej | | n111 |
 | 50 | Antipatterns | `anti-patterns` | ✔ | – | – | Nej | | n112: +J |
+| 5 | SOLID | `solid/index` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 10 | &nbsp;&nbsp;SRP — vem ringer? | `solid/srp` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 12 | Factory när new sprids | `factory-shotgun-surgery` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 14 | Singleton-fällan | `singleton-trap` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 20 | &nbsp;&nbsp;OCP och LSP — när en regel ljuger | `solid/ocp-lsp` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 22 | Kontraktstester för repositories | `repository-contract-tests` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 24 | Unit of Work | `unit-of-work` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 26 | Composition root — vem sätter ihop allt? | `composition-root` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 28 | Livstider och captive dependency | `di-lifetimes` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 30 | &nbsp;&nbsp;ISP och DIP — vem beror på vem? | `solid/isp-dip` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
 
 ## Filhantering (`file-handling/`, nav_order 90)
 
@@ -367,11 +378,42 @@ n134: kapitelindex = ORM-översikt. Java är en stub idag. Titeln skiljer, mappe
 |---|---|---|---|---|---|---|---|---|
 | – | Kapitelindex | `index` | ✔ | ✔ | – | Nej | | Kapitelindex är navigation (n7, n113) |
 | 10 | TDD | `tdd` | ✔ | ✔ | – | Delvis | | n138: Java flyttar index-innehåll |
-| 20 | Röd, Grön, Blå | `red-green-blue` | – | ✔ | – | Nej | | n139: +C#. Nytt filnamn |
-| 30 | Budgetexempel | `budget-example` | – | ✔ | – | Delvis | | n140: +C# |
-| 40 | Stringhelper | `string-helper` | – | ✔ | – | Delvis | | n140: +C# |
-| 50 | Fler exempel | `more-examples` | – | ✔ | – | Delvis | | n140: +C#. Nytt filnamn |
+| 12 | Röd, Grön, Blå | `red-green-blue` | – | ✔ | – | Nej | | n139: +C#. Nytt filnamn |
+| 14 | Budgetexempel | `budget-example` | – | ✔ | – | Delvis | | n140: +C# |
+| 16 | Stringhelper | `string-helper` | – | ✔ | – | Delvis | | n140: +C# |
+| 18 | Fler exempel | `more-examples` | – | ✔ | – | Delvis | | n140: +C#. Nytt filnamn |
 | 60 | Kodgranskning | `code-review` | ✔ | – | – | Nej | | n141: +J. Nytt filnamn |
+| 20 | Enhetstester från grunden | `unit-tests` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 25 | Vad kan gå fel? | `edge-cases` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 30 | TDD i praktiken | `tdd-in-practice` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 35 | Bra tester och testtäckning | `test-quality` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 40 | Testdubbletter | `test-doubles` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 45 | Mocka med NSubstitute | `mocking` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 50 | Dolda beroenden: tid och slump | `hidden-dependencies` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 52 | Testa kod som pratar med internet | `testing-http-clients` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 55 | Karaktärstester | `characterization-tests` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 57 | Testramverk och mock-bibliotek | `test-frameworks` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 110 | Integrationstester | `integration-tests` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 120 | Testa mot en databas med SQLite i minnet | `testing-with-sqlite` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 130 | Testpyramiden | `test-pyramid` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 140 | Testtäckning | `code-coverage` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 150 | Flaky tests | `flaky-tests` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 160 | Tester i CI | `tests-in-ci` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+
+## Ren kod (`clean-code/`, nav_order 116)
+
+Nytt kapitel 2026-12-17, byggt på kursnotes (YRGO, ITHS). Finns i båda böckerna.
+
+| Nr | Sidtitel | Slug | C# | Java | Python | Språkspecifik | Paritet | Åtgärd |
+|---|---|---|---|---|---|---|---|---|
+| – | Kapitelindex | `index` | ✔ | ✔ | – | Nej | | |
+| 10 | Vad dålig kod kostar | `what-bad-code-costs` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 20 | Code smells | `code-smells` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 30 | Namngivning och läsbarhet | `naming-and-readability` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 40 | Refaktorering | `refactoring` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 50 | Granska det AI skriver | `reviewing-ai-code` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 60 | Prompta för testbar kod | `prompting-for-testable-code` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
+| 70 | Regler för AI i projektet | `agents-md` | ✔ | ✔ | – | Nej | | Ny 2026-12-17 (innehåll från kurserna) |
 
 ## APIer (`api/`, nav_order 120)
 
@@ -507,6 +549,7 @@ n155: intro finns i båda kapitelindexen
 | 80 | Inline arrays | `inline-arrays` | ✔ | – | – | Ja | | n169: bara C# |
 | 90 | Generisk matematik | `generic-math` | ✔ | – | – | Ja | | n169: bara C# |
 | 100 | UTF-8 string literals | `utf8-strings` | ✔ | – | – | Ja | | n169: bara C# |
+| 110 | Dynamic | `dynamic` | ✔ | – | – | Ja | | Ny 2026-12-17: Java saknar motsvarighet (n/a) |
 
 ## Ordlista (`glossary/`, nav_order 985)
 
