@@ -558,6 +558,14 @@ Det här är det jag vill att du tittar på. Allt annat följer av tidigare besl
 9. **Engelska namn (beslutat 2026-10-20).** `Omsidan` → `about`, alla filnamn med versaler eller svenska ord är översatta, i båda böckerna och även bildfilerna. Alla gamla URL:er redirectar.
 10. **D4** (samma titel på gemensamma sidor): gäller som regel 2 ovan, tills du säger annat.
 
+## Lathund (`lathund/`, nav_order 990)
+
+Tillkom efter masterindexet (lathund-sidorna är korta referenssidor i lathundsform, enligt stilguiden). Sidorna är inte radade här: C# har 30 filer och Java 27, med engelska filnamn och index grupperat efter kapitel. Paritet mellan dem mäts i F3B-00.
+
+| Nr | Sidtitel | Slug | C# | Java | Python | Språkspecifik | Paritet | Åtgärd |
+|---|---|---|---|---|---|---|---|---|
+| – | Kapitelindex | `index` | ✔ | ✔ | – | Nej | | Sidlista kompletteras i F3B-00 |
+
 ## Sammanfattning
 
 | | Antal sidor i masterindexet |
