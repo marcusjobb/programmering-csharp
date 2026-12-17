@@ -216,4 +216,4 @@ Console.WriteLine("Du valde: " + choice);
 
 ---
 
-**Se även:** [Foreach](foreach.md) för en djupare genomgång — listor, arrayer, dictionaries och `List<T>.ForEach`.
+**Se även:** [Introduktion till loopar](introduction.md), [While](while.md), [Do While](do-while.md) och [Evig loop](eternal-loop.md) för varje loop för sig, samt [Foreach](foreach.md) för en djupare genomgång — listor, arrayer, dictionaries och `List<T>.ForEach`.

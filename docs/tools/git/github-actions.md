@@ -92,6 +92,8 @@ Samma mönster går att bygga vidare på för mer än bara tester:
 
 Vilka tester som ska köras i pipelinen, och hur du mäter täckning där, står i [Tester i CI](../../testing/tests-in-ci.md).
 
+Fler workflows, bland annat ett som kör ett C#-program, finns i [GitHub Actions, exempel](github-actions-example/index.md).
+
 Första körningen blev röd? Välkommen i klubben. Läs loggen, den säger oftast precis vad som saknas.
 
 ## Obligatorisk dad-joke

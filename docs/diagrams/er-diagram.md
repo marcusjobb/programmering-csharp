@@ -22,7 +22,7 @@ Ett ER-diagram (Entity-Relationship) är en **ritning av databasen**. Det visar 
 - **Prata med andra** — kunden, läraren eller teamet kan granska datamodellen utan att läsa kod
 - **Dokumentera** en befintlig databas, så att nästa person förstår hur tabellerna hänger ihop
 
-ER-diagrammet beskriver **data**, inte beteende. Det finns inga metoder här — bara vad som ska sparas och hur det kopplas ihop. Mer om databasen i sig hittar du i [SQL-sektionen](../sql/index.md) och på sidan om [ER-diagram i SQL](../sql/erd.md).
+ER-diagrammet beskriver **data**, inte beteende. Det finns inga metoder här — bara vad som ska sparas och hur det kopplas ihop. Mer om databasen i sig hittar du i [SQL-sektionen](../sql/index.md).
 
 ## Delarna och vad de heter
 
@@ -245,6 +245,90 @@ Lägg märke till skillnaden mellan "noll" och "ett" som *minimum*:
 - **Exakt ett** (`int KundId`, inte `int?`) → kolumnen blir `NOT NULL` i databasen. En order *kan inte* sparas utan kund.
 - **Noll eller ett** skulle bli `int? KundId` → kolumnen tillåter `NULL`.
 - **Ett eller många** kan databasen inte tvinga fram — det finns ingen constraint för "minst en rad i en annan tabell". Det kontrollerar du i koden innan du sparar, t.ex. `if (order.Rader.Count == 0) throw ...`.
+
+## Tre sorters relationer: 1:1, 1:N och N:M
+
+Webbshoppen ovan innehåller redan två av dem. Här är alla tre var för sig, ritade med Mermaids `erDiagram` (som också använder kråkfot).
+
+**1:1, en till en.** En person har exakt ett pass, och ett pass tillhör exakt en person. Passet kan finnas eller saknas för en person, så här är ena sidan "noll eller ett":
+
+```mermaid
+erDiagram
+    PERSON ||--o| PASSPORT : har
+```
+
+**1:N, en till många.** En kund kan ha många ordrar, och varje order tillhör exakt en kund. FK (`KundId`) läggs på många-sidan, alltså i `Order`:
+
+```mermaid
+erDiagram
+    KUND ||--o{ ORDER : lagger
+```
+
+**N:M, många till många.** En studerande kan läsa många kurser, och en kurs kan ha många studerande. En relationsdatabas kan inte lagra det direkt. Du löser det alltid med en **kopplingstabell** som har en FK till vardera sidan, och som gärna bär egen data, som när anmälan gjordes:
+
+```mermaid
+erDiagram
+    STUDERANDE ||--o{ ANMALAN : gor
+    KURS ||--o{ ANMALAN : har
+    ANMALAN {
+        int StuderandeId FK
+        int KursId FK
+        date AnmaldDatum
+    }
+```
+
+`OrderRad` i webbshoppen är samma sak: kopplingstabellen mellan `Order` och `Produkt`.
+
+## Från ER-diagram till SQL
+
+Varje entitet blir en tabell, varje attribut en kolumn och varje FK en `FOREIGN KEY`. Här är webbshoppen i SQL Server-dialekt. Tabellen `Order` måste skrivas `[Order]`, eftersom `ORDER` är ett reserverat ord i SQL:
+
+```sql
+CREATE TABLE Kund (
+    KundId  INT IDENTITY(1,1) PRIMARY KEY,
+    Namn    NVARCHAR(100) NOT NULL,
+    Epost   NVARCHAR(100) NOT NULL UNIQUE,
+    Telefon NVARCHAR(20) NULL
+);
+
+CREATE TABLE Produkt (
+    ProduktId  INT IDENTITY(1,1) PRIMARY KEY,
+    Namn       NVARCHAR(200) NOT NULL,
+    Pris       DECIMAL(10,2) NOT NULL,
+    Lagersaldo INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE [Order] (
+    OrderId INT IDENTITY(1,1) PRIMARY KEY,
+    KundId  INT NOT NULL,
+    Datum   DATETIME NOT NULL DEFAULT GETDATE(),
+    Status  NVARCHAR(20) NOT NULL DEFAULT 'Ny',
+    FOREIGN KEY (KundId) REFERENCES Kund(KundId)
+);
+
+CREATE TABLE OrderRad (
+    OrderRadId INT IDENTITY(1,1) PRIMARY KEY,
+    OrderId    INT NOT NULL,
+    ProduktId  INT NOT NULL,
+    Antal      INT NOT NULL,
+    Styckpris  DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (OrderId)   REFERENCES [Order](OrderId),
+    FOREIGN KEY (ProduktId) REFERENCES Produkt(ProduktId)
+);
+```
+
+Skapa tabellerna i den ordning FK:erna kräver: en tabell som pekar på en annan måste komma efter den. SQL-skripten ovan är inte körda mot en SQL Server. Mer om `CREATE TABLE` finns i [SQL-sektionen](../sql/index.md).
+
+## Verktyg för att rita
+
+| Verktyg | Typ | Pris |
+|---------|-----|------|
+| draw.io | Online och offline | Gratis |
+| dbdiagram.io | Online, kodbaserat | Gratis nivå |
+| MySQL Workbench | EER-diagram, genererar SQL | Gratis |
+| Lucidchart | Online | Gratis nivå |
+
+Rita först, skapa tabellerna sen. Ett suddgummi är snällare än `DROP TABLE`.
 
 ## ER-diagram eller UML-klassdiagram?
 

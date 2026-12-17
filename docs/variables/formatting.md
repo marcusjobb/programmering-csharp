@@ -42,6 +42,8 @@ Console.WriteLine($"Pris: {pris:C}");       // Pris: 1 234,50 kr — valutaforma
 
 Snygg utskrift kostar några tecken och gör en stor skillnad för den som ska läsa.
 
+Vill du veta mer? Se [string.Format](string-format.md), [Meddelandemallar](message-format.md) och [Talformat](decimal-format.md).
+
 ## TL;DR
 
 | Kod | Betyder | Exempel |

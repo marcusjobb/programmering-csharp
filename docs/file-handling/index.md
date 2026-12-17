@@ -25,5 +25,7 @@ Filhantering är en viktig del av programmerandet. Man ska kunna läsa och skriv
 - [JSON](json.md) — det vanligaste utbytesformatet i moderna applikationer
 - [XML](xml.md) — äldre, strukturerat märkspråksformat
 - [ICS-filer i C#](ics.md) — kalenderfiler och hur du skapar dem
+- [Edifact grundform](edifact-default.md) — affärsmeddelanden som ren text
+- [Edifact med XML](edifact-xml.md) — samma meddelanden som XML
 
 Allt i minnet försvinner när programmet stängs. Här lär vi det att komma ihåg.

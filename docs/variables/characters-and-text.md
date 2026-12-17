@@ -14,7 +14,8 @@ nav_order: 130
 char bokstav = 'A';
 char siffra = '7';
 char tecken = '!';
-char emoji = '😀';   // Unicode täcker mer än bara det latinska alfabetet
+char bokstavÖ = 'ö';   // Unicode täcker mer än bara det latinska alfabetet
+// char emoji = '😀';  // kompilerar inte (CS1012): en emoji tar två char, lägg den i en string
 ```
 
 `char` är en värdetyp precis som `int` eller `bool` — 2 byte, alltid exakt ett tecken. Blandar du ihop enkla citattecken (`'A'`, för `char`) och dubbla citattecken (`"A"`, för `string` med ett tecken i sig) får du ett kompileringsfel, inte ett körfel — kompilatorn ser skillnaden direkt.

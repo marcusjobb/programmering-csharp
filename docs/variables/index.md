@@ -44,6 +44,9 @@ I detta exempel har vi deklarerat fem variabler.
 
 ## Fördjupning per typfamilj
 
-- [Heltal](integers.md) — `int`, `long`, `byte` och resten av familjen, plus overflow
-- [Decimaltal](decimals.md) — `float`, `double`, `decimal` och varför pengar alltid ska vara `decimal`
+- [Heltal](integers.md) — `int`, `long`, `byte` och resten av familjen, plus overflow. Djupare: [Integer](integer.md), [Long](long.md), [Byte och Short](byte-short.md)
+- [Decimaltal](decimals.md) — `float`, `double`, `decimal` och varför pengar alltid ska vara `decimal`. Djupare: [double och float](double-float.md), [decimal](decimal.md)
 - [Tecken och text](characters-and-text.md) — `char`, `string`, och varför strängar är oföränderliga
+- [Boolean](boolean.md) och [var](var.md) — sant eller falskt, och att låta kompilatorn välja typ
+- [string.Format](string-format.md), [Meddelandemallar](message-format.md), [Talformat](decimal-format.md) och [string.Join](string-joiner.md) — mer om text och utskrift
+- [Arbetad tid](example-time-report.md) och [Kladdkaka](example-chocolate-cake.md) — två exempel där variabler gör jobbet

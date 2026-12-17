@@ -44,7 +44,7 @@ int max = int.MaxValue;        // 2147483647
 Console.WriteLine(max + 1);    // -2147483648 — hoppade till minsta värdet!
 ```
 
-Det här kallas **overflow**, och det är en av de mer förrädiska buggkällorna eftersom koden kompilerar och kör helt normalt — den ger bara fel svar. Ett känt exempel är buggen "Nuclear Gandhi" i spelet *Civilization*: en karaktärs aggressivitet lagrades som en `byte` (0–255), och när ett fredsavtal sänkte värdet under 0 wrappade det runt till 255 — den mest fredliga ledaren i spelet blev plötsligt den mest krigslystna.
+Det här kallas **overflow**, och det är en av de mer förrädiska buggkällorna eftersom koden kompilerar och kör helt normalt — den ger bara fel svar. Ett känt (men troligen påhittat) exempel är myten om "Nuclear Gandhi" i spelet *Civilization*: en karaktärs aggressivitet skulle ha lagrats som en `byte` (0–255), och när ett fredsavtal sänkte värdet under 0 skulle det ha wrappat runt till 255 — den mest fredliga ledaren i spelet blev plötsligt den mest krigslystna. Historien är en spridd internetmeme, men den visar overflow lysande. Mer finns på [Byte och Short](byte-short.md).
 
 ```csharp
 checked

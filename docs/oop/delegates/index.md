@@ -47,3 +47,5 @@ I detta exempel har vi en delegat som heter PrintDelegate. Vi använder nyckelor
 - [Delegates](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/)
 - [Delegates W3Schools](https://www.w3schools.com/cs/cs_delegates.asp)
 - [Jeremybytes Delegates](https://www.youtube.com/watch?v=v6Zb0nD7PHA&list=PLdbkZkVDyKZVvizO94tJNmTfRzXWGDFZ3)
+
+- [Övning: Textbehandling](exercise-text-processing.md)

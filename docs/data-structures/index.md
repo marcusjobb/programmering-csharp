@@ -19,6 +19,7 @@ En datastruktur är ett organiserat sätt att lagra flera värden tillsammans. N
 ## Uppslagning — hämta via nyckel, inte position
 
 - [Dictionary](dictionary.md) — nyckel-värde-par, som en telefonbok i kod
+- [Map](map.md) — idén bakom Dictionary, med IDictionary och SortedDictionary
 - [HashSet](hash-set.md) — bara unika värden, ingen given ordning
 - [IList och IDictionary](interface-vs-concrete-type.md) — gränssnitten bakom List och Dictionary, och varför de spelar roll i metodsignaturer
 

@@ -113,7 +113,7 @@ string joined = string.Join(", ", words);
 Console.WriteLine(joined);  // ett, två, tre
 ```
 
-Några få `+` gör ingenting. Tusen i en loop, då börjar det märkas.
+Mer om `string.Join` finns på [StringJoiner / string.Join](string-joiner.md). Några få `+` gör ingenting. Tusen i en loop, då börjar det märkas.
 
 ## TL;DR
 

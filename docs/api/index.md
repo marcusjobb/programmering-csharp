@@ -29,4 +29,8 @@ Ett API (Application Programming Interface) är ett gränssnitt som låter din a
 8. [Swagger och Swashbuckle](swagger/)
 9. [Testa dig själv](test-yourself.md)
 
+## Flytta filer
+
+10. [FTP och SFTP](ftp/index.md) — filöverföring med FluentFTP och SSH.NET
+
 Verkar det mycket? Börja med en enda endpoint som svarar "hej". Resten är varianter på det.
