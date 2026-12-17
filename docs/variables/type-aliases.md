@@ -120,6 +120,8 @@ global using Point = (int X, int Y);   // gäller hela projektet
 
 Alias gör koden tydligare när namnet **tillför semantik** — `RGB` berättar vad tupeln representerar, `(byte, byte, byte)` gör inte det.
 
+Ge saker namn som går att säga högt i ett möte.
+
 ## TL;DR
 
 ```csharp

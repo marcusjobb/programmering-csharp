@@ -77,6 +77,8 @@ if (!string.IsNullOrEmpty(department))
 }
 ```
 
+Lita aldrig på ett textfält. Någon kommer att skriva något klurigt i det, förr eller senare.
+
 ## TL;DR
 
 SQL injection uppstår när användarinput klistras in direkt i en SQL-sträng, vilket låter angriparen förvandla data till kod. Lösningen är alltid densamma: skicka användarinput som **parametrar** (`command.Parameters.Add...`), aldrig genom strängkonkatenering — och använder du EF Core får du det skyddet automatiskt via LINQ.

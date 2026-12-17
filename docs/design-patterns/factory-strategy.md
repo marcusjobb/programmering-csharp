@@ -103,6 +103,8 @@ var namn = personer.OrderBy(p => p.Ålder);  // Strategy: sorteringsnyckeln är 
 
 `Comparison<T>` som du skickar till `.Sort()`, och nyckelfunktionen du skickar till `.OrderBy()` i [LINQ](../data-structures/linq.md), är strategier — utbytbara algoritmer som injiceras istället för att hårdkodas. `IComparer<T>` är samma idé uttryckt som ett interface istället för ett delegat.
 
+La du märke till att `if`-kedjan försvann? Vi frågar inte längre vem det är, vi ber dem bara göra sitt jobb.
+
 ## TL;DR
 
 Factory flyttar ansvaret för att skapa objekt bort från koden som använder dem — byt implementation på ett ställe. Strategy gör en algoritm utbytbar vid körning — du har redan använt det varje gång du skickat ett lambda-uttryck till `.Sort()` eller `.OrderBy()`.

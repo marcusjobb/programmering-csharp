@@ -67,6 +67,8 @@ De här två termerna blandas ofta ihop, men de svarar på olika frågor:
 
 `OrderService`-exemplet ovan följer Dependency Inversion — konstruktorn tar ett interface. Men *någon* måste fortfarande skapa och skicka in den konkreta instansen (`new EfKundRepository(...)` eller `new OrderService(new EfKundRepository(...))`). Det steget — att koppla ihop interfacet med en konkret implementation, ofta automatiskt via en container — är Dependency Injection. Se [Dependency Injection i ASP.NET Core](../web/dependency-injection.md) för hur det görs i praktiken.
 
+Tänk vägguttag: lampan bryr sig inte om var strömmen kommer ifrån, bara att kontakten passar.
+
 ## TL;DR
 
 Repository gömmer datakällan bakom ett interface, så affärslogik slipper bry sig om EF, SQL eller filer. Dependency Inversion är principen att bero på interfaces istället för konkreta klasser — Dependency Injection är den separata tekniken som faktiskt förser klassen med en instans att använda.

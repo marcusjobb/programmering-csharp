@@ -7,6 +7,8 @@ nav_order: 20
 
 # Swagger och Swashbuckle
 
+Har du ärvt ett projekt där det står Swagger överallt? Lugnt, du kommer att känna igen dig.
+
 Innan Scalar fanns **Swagger UI** via paketet **Swashbuckle.AspNetCore**. Det är fortfarande vanligt i äldre .NET-projekt och tutorials — och du kommer stöta på det i arbetslivet. Det är värt att förstå hur det fungerar.
 
 ## Varför Swashbuckle fortfarande är relevant

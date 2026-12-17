@@ -170,6 +170,8 @@ CREATE TABLE OrderItem (
 | MySQL Workbench | EER-diagram, genererar SQL | Gratis |
 | Lucidchart | Online | Freemium |
 
+Rita först, skapa tabeller sen. Ett suddgummi är snällare än `DROP TABLE`.
+
 ## TL;DR
 
 Rita ER-diagrammet **innan** du skapar tabellerna.

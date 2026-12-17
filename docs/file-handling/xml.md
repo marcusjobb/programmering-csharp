@@ -6,6 +6,8 @@ nav_order: 120
 ---
 # XML
 
+Ser XML ut som HTML:s prydliga kusin? Det är ungefär så det är.
+
 XML (Extensible Markup Language) är ett filformat som används för att lagra data i en strukturerad form.
 
 ## Beskrivning

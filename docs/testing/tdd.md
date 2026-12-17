@@ -166,6 +166,8 @@ dotnet test
 
 ---
 
+Ett rött test först känns bakvänt. Det är meningen: nu vet du att testet faktiskt kan säga nej.
+
 ## Övningar
 
 1. Implementera en metod `IsPrimeNumber(int n)` med TDD — skriv testerna först för: `1` (ej primtal), `2` (primtal), `4` (ej primtal), `17` (primtal).

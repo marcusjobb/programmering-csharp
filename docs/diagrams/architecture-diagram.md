@@ -414,6 +414,8 @@ Och när arkitekturdiagram inte är rätt verktyg:
 | Du vill visa vilka system som utbyter data | Du vill visa *vilken* data som flödar och vart den lagras → [dataflödesdiagram](data-flow-diagram.md) |
 | Du visar vad som körs var | Du visar IP-adresser, subnät och brandväggar → [nätverksdiagram](network-diagram.md) |
 
+Tänk kartapp: först hela landet, sen staden, sen gatan. Zooma inte in förrän någon behöver det.
+
 ## Vanliga misstag
 
 - **Pilar utan text.** "API → Databas" kan betyda läser, skriver, synkar eller övervakar. Skriv vad som händer och med vilken teknik.

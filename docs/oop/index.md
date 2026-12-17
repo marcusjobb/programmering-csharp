@@ -52,3 +52,5 @@ Det löser ett konkret problem, inte ett abstrakt ett. [Klasser och objekt](clas
 ## Testa dig själv
 
 - [Testa dig själv](test-yourself.md) — kontrollera att det satt sig innan du går vidare
+
+Vi börjar lätt med en klass. Resten bygger vi ovanpå, en sak i taget.

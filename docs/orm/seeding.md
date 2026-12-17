@@ -183,6 +183,8 @@ Tumregel: **grunddata som aldrig ändras** (roller, kategorier, statuskoder) gå
 
 **Fel property-namn i många-till-många-seeding** — `CourseId`/`StudentId` ser rimligt ut, men EF Core:s genererade kopplingstabell heter oftast `CoursesId`/`StudentsId` (pluralformen av navigation-propertyn). Kontrollera det exakta namnet innan du seedar, annars misslyckas migrationen tyst eller med ett förvirrande felmeddelande.
 
+Lägg gärna in lite roliga testdata. Man felsöker gladare när kunden heter Kalle Anka.
+
 ## Obligatorisk dad-joke
 
 Varför är databasutvecklare så bra trädgårdsmästare?

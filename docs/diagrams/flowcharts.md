@@ -20,6 +20,8 @@ Det är mycket lättare att rätta till en plan på papper än att rätta till k
 - Skriva pseudokod för ett program
 - Översätta pseudokod till C#
 
+Har du någonsin börjat koda direkt, kört fast och undrat vad du egentligen höll på med? Ta pennan först.
+
 ## Fyra grundformer
 
 | Symbol | Form | Användning |

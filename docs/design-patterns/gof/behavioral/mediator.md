@@ -58,6 +58,8 @@ anna.Skicka("Hej allihopa!");   // Björn tog emot från Anna: Hej allihopa!
 
 `Användare` känner bara till `IChatMediator` — aldrig till andra `Användare`-instanser direkt. Lägg till en tredje deltagare, och ingen befintlig `Användare`-kod behöver ändras.
 
+Alla pratar med flygledaren, piloterna ropar inte till varandra.
+
 ## TL;DR
 
 Mediator centraliserar kommunikationen mellan flera objekt till ett enda objekt, så att deltagarna aldrig behöver känna till (eller bero direkt på) varandra.

@@ -177,6 +177,8 @@ KörMedFördröjning(() => Console.WriteLine("Klar!"));        // väntar 100 ms
 KörMedFördröjning(() => Console.WriteLine("Klar!"), 500);   // väntar 500 ms
 ```
 
+Ser `=>` ut som hieroglyfer? Läs den som "blir till", så brukar det lossna.
+
 ## TL;DR
 
 | Typ | Syntax | Returnerar |

@@ -49,6 +49,8 @@ Innersta loopen (`z`) går genom ett enda "streck" i djupled, mellersta loopen (
 
 Inte i vardagskod — de flesta program klarar sig med en eller två dimensioner. Tredimensionella arrayer dyker upp i mer specialiserade sammanhang: 3D-spel och simuleringar, voxel-grafik (tänk Minecraft), bildbehandling med flera kanaler, eller vetenskapliga beräkningar med tre fysiska axlar. Om du känner att du behöver fler än tre dimensioner är det oftast ett tecken på att en annan datastruktur (till exempel en `Dictionary` med en sammansatt nyckel) skulle vara tydligare.
 
+Börjar hjärnan protestera? Tänk hus, våning, rum.
+
 ## TL;DR
 
 | Vad | Syntax |

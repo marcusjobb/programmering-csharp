@@ -68,3 +68,5 @@ private void txtSök_TextChanged(object sender, EventArgs e)
 ```
 
 Notera parallellen till webben: samma idé som `@onclick` och `TextChanged` i [Blazor](../../web/blazor/events.md) — kod som körs som reaktion på en händelse, inte i en fast ordning uppifrån och ner.
+
+Dubbelklickade du av misstag och fick en tom metod? Välkommen i klubben.

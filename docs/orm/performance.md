@@ -283,6 +283,8 @@ För systematisk mätning över tid, ta in `BenchmarkDotNet` snarare än att lit
 
 **Ingen paginering på potentiellt stora dataset** — "det är bara några hundra rader idag" håller inte i produktion om ett år.
 
+Optimera inte på känsla. Mät, titta på SQL:en och fixa det som faktiskt är segt.
+
 ## Obligatorisk dad-joke
 
 Varför gick EF Core till gymmet?

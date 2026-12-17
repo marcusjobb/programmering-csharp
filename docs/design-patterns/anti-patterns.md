@@ -89,6 +89,8 @@ Död kod som ingen vågar ta bort, eftersom ingen längre vet om den faktiskt an
 
 **Fix:** Testtäckning gör det säkert att ta bort — om testerna fortfarande är gröna efter borttagning, var koden faktiskt död. Se [Testa din kod](../testing/index.md).
 
+Känner du igen din egen kod någonstans? Välkommen i klubben. Det viktiga är att du ser det nu.
+
 ## TL;DR
 
 Ett antipattern är en lösning som "fungerar" ytligt men bygger på att alla anpassar sig runt ett olöst problem, istället för att lösa det. De vanligaste: God Object (en klass gör allt), Spaghetti Code (inga lager), Copy-Paste Inheritance (duplicering istället för återanvändning), Golden Hammer (fel verktyg används på allt), Magic Numbers (oförklarade värden) och Lava Flow (död kod ingen vågar röra).

@@ -21,3 +21,5 @@ Men C# används för mycket mer. Den här sektionen visar hur du bygger program 
 ## Vad du behöver kunna
 
 Inget nytt. Dina kunskaper om klasser, metoder, List och Dictionary fungerar direkt i GUI-program. Det är bara ett nytt "skal" runt samma C#.
+
+Är du redo för knappar? Allt du kan sedan förut följer med, det får bara ett ansikte.

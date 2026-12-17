@@ -83,6 +83,8 @@ public class StudentsController : ControllerBase
 
 Varje REST-anrop ska innehålla all information servern behöver för att förstå det — servern sparar inget "minne" av tidigare anrop från samma klient. Inloggningsstatus, om det behövs, skickas med i varje anrop (t.ex. som en token i en header), inte via en session servern håller reda på mellan anropen. Det gör REST-API:er enkla att skala — vilken server som helst i en pool kan svara på nästa anrop, eftersom ingen server "äger" en specifik klients tillstånd.
 
+Glöm inte att servern har guldfiskminne: den kommer inte ihåg dig, så säg vem du är varje gång.
+
 ## TL;DR
 
 REST bygger API:er kring resurser (substantiv) och HTTP-verb (verb) — `GET /students/42` istället för `/getStudent?id=42`. Statuskoder berättar utfallet, och varje anrop är självständigt (statslöst). Se även [GraphQL](graphql.md) och [SOAP](soap.md) för alternativa sätt att strukturera API-kommunikation.

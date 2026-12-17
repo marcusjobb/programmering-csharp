@@ -68,6 +68,8 @@ En prompt är sällan perfekt. Bygg vidare:
 "Visa samma sak men utan LINQ."
 ```
 
+Testa att läsa din prompt som om du vore ny på jobbet. Förstår du vad du ska göra?
+
 ## Vanliga misstag
 
 | Misstag | Bättre |

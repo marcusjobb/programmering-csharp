@@ -71,6 +71,8 @@ builder.Services.AddScoped<AppDbContext>();
 
 Faktiskt registrerar `builder.Services.AddDbContext<AppDbContext>(...)` (den vanliga EF Core-hjälpmetoden) automatiskt med `Scoped`-livslängd — just för att undvika det här misstaget.
 
+Tänk restaurang: du beställer en sked och får en. Du går inte ut i köket och smider den själv.
+
 ## TL;DR
 
 ASP.NET Cores inbyggda DI-container kopplar ihop interfaces med konkreta implementationer, och skickar in dem via konstruktorn — du skriver aldrig `new` för dina egna services. Välj livslängd efter hur delat tillståndet ska vara: `Transient` för varje användning, `Scoped` för en förfrågan, `Singleton` för hela appens livstid. Fel val — särskilt `Singleton` för en `DbContext` — är en vanlig källa till svårfelsökta buggar.

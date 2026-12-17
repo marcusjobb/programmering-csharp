@@ -162,6 +162,8 @@ Console.WriteLine(emp);   // Employee { Name = Anna, Age = 30, Department = IT }
 | Klass med komplex affärslogik | | ✓ |
 | Klass med livscykel (start, stop, dispose) | | ✓ |
 
+Coolt va, en hel rad och du får jämförelser och utskrift på köpet.
+
 ## TL;DR
 
 ```csharp

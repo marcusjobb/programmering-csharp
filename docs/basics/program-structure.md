@@ -144,6 +144,8 @@ objekt — det finns ju inget som kan skapa ett objekt innan programmet startat.
 
 ---
 
+Du behöver inte förstå varje ord idag. `static` och `void` får vara trollformler en liten stund, vi kommer tillbaka till dem.
+
 ## Modern C# — utan ramverket
 
 Från C# 9 kan du skriva ett program utan namespace, class och Main. Körtidsmiljön förstår

@@ -131,6 +131,8 @@ var user = new UserDto("Anna", "anna@exempel.se");   // OK — konstruktorn sät
 
 Records är kortare men kräver positionellt syntax. `required` passar bättre när du vill ha object-initializer-syntax men ändå garantera att inget obligatoriskt fält saknas.
 
+Glömmer du namnet så säger kompilatorn till direkt. Mycket trevligare än en krasch på fredag eftermiddag.
+
 ## TL;DR
 
 ```csharp

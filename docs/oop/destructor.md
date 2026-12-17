@@ -135,6 +135,8 @@ public class HandledResource : IDisposable
 }
 ```
 
+Behöver du skriva en? Oftast inte. Skönt, då kan vi gå vidare med gott samvete.
+
 ## TL;DR
 
 - Destruktor (`~Class()`) körs av GC — du vet inte när

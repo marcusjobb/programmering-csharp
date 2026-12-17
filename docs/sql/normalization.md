@@ -174,6 +174,8 @@ Utöver 1NF–3NF finns BCNF (Boyce-Codd), 4NF och 5NF. De hanterar kantfall som
 
 ---
 
+Fick du huvudvärk av alla NF? Fråga dig bara: står samma sak på två ställen?
+
 ## Övningar
 
 1. Givet en onormaliserad tabell med kundbeställningar — identifiera alla anomalier och normalisera till 3NF.

@@ -273,6 +273,8 @@ För att fördjupa dina kunskaper och utforska mer om JSON och C#-programmering,
 - [Newtonsoft.Json Dokumentation](https://www.newtonsoft.com/json/help/html/Introduction.htm): Officiell dokumentation för Newtonsoft.Json-biblioteket.
 - [Microsoft Docs - System.Text.Json](https://docs.microsoft.com/en-us/dotnet/standard/serialization/system-text-json-overview): Microsoft Docs-artikel om System.Text.Json.
 
+Tänk på att stavningen räknas. Heter fältet fel får du ett tomt värde och ingen förklaring. Lurigt!
+
 ## Obligatorisk Dad Joke
 
 Varför gick JSON till terapeuten?

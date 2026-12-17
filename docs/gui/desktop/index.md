@@ -55,6 +55,8 @@ Form (fönstret)
 
 En `Form` är en container. Du kan lägga kontroller direkt på Form, eller i `Panel` och `GroupBox` för att hålla ordning. Varje kontroll är ett objekt — en `Button` är en instans av klassen `Button`.
 
+La du märke till att det du ritar i designern blir vanliga objekt i koden? Ingen magi, bara klasser.
+
 ## Nästa steg
 
 - [Kontroller](controls.md) — de vanligaste komponenterna och deras viktigaste properties

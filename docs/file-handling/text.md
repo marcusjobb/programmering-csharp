@@ -8,6 +8,8 @@ nav_order: 110
 
 Textfiler är en vanlig filtyp som används för att lagra text. Det är ett textbaserat filformat som används för att lagra data rent allmänt.
 
+Vi börjar lätt: en fil och några rader text.
+
 ## Skapa en textfil
 
 Hur man skapar en textfil i C#

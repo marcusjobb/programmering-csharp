@@ -51,3 +51,5 @@ else
 ```
 
 Samma `List<T>` du kan — den visas nu i webbläsaren och uppdateras direkt. Kombinationen [`@bind`](data-binding.md) + `@foreach` + [`@onclick`](events.md) är mönstret bakom nästan varje "lägg till i en lista"-formulär du bygger i Blazor.
+
+La du märke till att det är samma `if` och `foreach` som förut? Du har redan gjort jobbet.

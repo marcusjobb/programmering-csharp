@@ -60,6 +60,8 @@ struct RGB { public byte R, G, B; }  // Litet, enkelt, sällan behöver Equals/w
 | `Konto` (i [Undantagshantering](../exceptions/custom-exceptions.md)) | Har beteende och muterbart tillstånd (`TaUt`) | `class` |
 | `Kronor` (i [Egna datatyper](custom-types.md)) | Litet numeriskt värde med aritmetik | `record struct` |
 
+Står du och velar? Ta `class`. Du byter när du har en anledning.
+
 ## TL;DR
 
 `class` är standardvalet för allt med beteende eller identitet. `struct`/`record struct` för små värden som kopieras ofta. `record`/`record struct` när du vill ha värdelikhet och immutability gratis. Osäker? Börja med `class` eller `record` — optimera till `struct` bara när du faktiskt mätt att kopieringskostnaden spelar roll.

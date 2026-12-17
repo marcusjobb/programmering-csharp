@@ -96,6 +96,8 @@ knapp.Click += HandleClick;   // prenumeration
 // ... lever objektet kvar så länge knappen finns
 ```
 
+Någon annan städar åt dig. Men ligger strumporna kvar i handen så räknas de inte som skräp.
+
 ## TL;DR
 
 - GC frigör minne automatiskt — du behöver nästan aldrig tänka på det

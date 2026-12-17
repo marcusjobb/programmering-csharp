@@ -31,6 +31,8 @@ I detta exempel skapar vi en cookie med namnet `"CookieName"` och sätter värde
 
 Det är så enkelt att skapa cookies och använda dem för att göra våra webbapplikationer ännu mer användarvänliga och personliga. Awesome, eller hur?
 
+Öppna webbläsarens utvecklarverktyg och leta reda på din kaka. Hittade du den? Mumsigt!
+
 ## Obligatorisk dad-joke
 
 Varför var cookien så ledsen?

@@ -117,6 +117,8 @@ var b = (1, "x");
 Console.WriteLine(a == b);  // True — samma värden i samma ordning
 ```
 
+La du märke till att du bytte plats på två variabler utan någon hjälpvariabel? Grymt, eller hur?
+
 ## TL;DR
 
 En tuple = flera värden i en variabel, utan att du behöver skriva en klass. `(namn: värde, ...)` för att skapa, `var (a, b) = tuple;` för att packa upp. Använd tupler för korta, lokala grupperingar — som att returnera flera värden från en metod, eller byta plats på två variabler i en rad: `(x, y) = (y, x);`.

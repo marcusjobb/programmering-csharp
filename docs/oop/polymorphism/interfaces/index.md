@@ -52,6 +52,8 @@ cat.Sleep();  // Måns sover.
 
 Variabeln är deklarerad som `IAnimal`, inte `Cat` — och det räcker för att anropa allt interfacet lovar. Det är samma polymorfism-princip som i [Grunderna — virtual och override](../basics.md), bara med ett kontrakt istället för en basklass som gemensam nämnare.
 
+Ett interface är ett löfte: "jag kan det här". Hur löftet hålls är upp till klassen.
+
 ## Obligatorisk dad-joke
 
 Varför signerade katten kontraktet utan att läsa det?

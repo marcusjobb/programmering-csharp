@@ -157,6 +157,8 @@ Skriv ett par inlägg, avsluta, kör igen — och se att de fortfarande finns d�
 - Lägg till en `Mood`-property och gruppera inlägg efter humör med LINQ (se [LINQ-frågor](linq-queries.md))
 - Byt `Console.ReadLine()`-menyn mot ett enkelt REST-API ovanpå samma `DiaryContext`
 
+Vad har vi lärt oss den här gången? Modell, context, migration, spara. Nu minns din dagbok vad du skrev.
+
 ## Obligatorisk dad-joke
 
 Varför skrev dagboksappen aldrig något dåligt om sig själv?

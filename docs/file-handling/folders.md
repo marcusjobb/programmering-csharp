@@ -6,7 +6,7 @@ nav_order: 80
 ---
 # Mappar
 
-I denna artikel kommer vi att utforska ämnet "Mappar" och hur de används inom C#-programmering. Vi kommer att undersöka olika typer av mappar, specialmappar i datorn, korrekta filsökvägar, samt hur man kontrollerar, skapar och raderar mappar genom kodexempel.
+Har du ett skrivbord fullt av filer som heter "ny", "ny2" och "nyaste"? Då vet du varför vi behöver mappar. Nu ska vi hantera dem från C#.
 
 ## Introduktion
 
@@ -139,4 +139,4 @@ För att de bara innehåller "fil"-er!
 - [Microsoft Docs - Directory.CreateDirectory Method](https://docs.microsoft.com/en-us/dotnet/api/system.io.directory.createdirectory?view=net-6.0)
 - [Microsoft Docs - Directory.Delete Method](https://docs.microsoft.com/en-us/dotnet/api/system.io.directory.delete?view=net-6.0)
 
-Jag hoppas att den här artikeln har varit användbar och gett dig en bättre förståelse för hur man arbetar med mappar i C#. Om du har några frågor eller vill lära dig mer, tveka inte att utforska dokumentationen och resurserna från Microsoft som jag har länkat till ovan. Ha det kul med att organisera dina filer och mappar i dina C#-projekt!
+Nu är det din tur: skapa en mapp, lägg en fil i den och lista innehållet. Fungerar det? Grymt!

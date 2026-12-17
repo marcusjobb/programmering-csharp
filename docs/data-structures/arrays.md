@@ -110,6 +110,8 @@ Välj den som gör koden mest läsbar för just det du gör. Det finns inget sva
 
 En array är rätt val när storleken verkligen är fast och känd i förväg — ett schackbräde som alltid är 8x8, veckans sju dagar. I de flesta andra fall vet du inte hur många element du kommer behöva, och då är [List\<T\>](list.md) det bättre valet — den har samma indexering och loopmönster som en array, men kan växa och krympa.
 
+Oh noes, `IndexOutOfRangeException`! Lugnt: räkna från noll och kolla att du stannar före `Length`.
+
 ## Obligatorisk dad-joke
 
 Varför gick arrayen aldrig ut och festade?

@@ -120,6 +120,8 @@ Utan reflection skulle varje sådant bibliotek behöva en helt egen konfiguratio
 
 Reflection är långsammare än direkt kod — att slå upp properties och attribut vid varje anrop kostar. Bibliotek som EF Core och System.Text.Json gör därför den dyra reflection-analysen **en gång** (t.ex. vid appstart) och cachar resultatet, snarare än att köra reflection om och om igen i en het loop. Skriver du egen kod som använder reflection tungt, tänk likadant.
 
+Ett attribut är en post-it på koden. Lappen gör inget förrän någon läser den.
+
 ## TL;DR
 
 Attribut är metadata som i sig inte gör något — det är kod som läser attributen via reflection (`GetCustomAttribute`, `GetProperties`, `typeof`) som ger dem effekt. Det är exakt den mekaniken som gör att EF Core och System.Text.Json kan förstå dina klasser bara genom att titta på dem, utan att du skriver separat konfiguration.

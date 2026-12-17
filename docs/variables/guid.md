@@ -129,6 +129,8 @@ string fileName = $"export_{Guid.NewGuid()}.csv";
 Console.WriteLine(fileName);  // export_7c9e6679-7425-40de-944b-e07fc1f90ae7.csv
 ```
 
+Kan två bli lika? I teorin. I praktiken lär du få vänta väldigt, väldigt länge.
+
 ## TL;DR
 
 `Guid.NewGuid()` genererar ett globalt unikt ID. Använd det när du behöver unika identifierare utan en central räknare — databaser i distribuerade system, temporära filer, eller resurser som skapas lokalt. `Guid.Empty` är noll-värdet för Guid, motsvarigheten till `null` för referenstyper.

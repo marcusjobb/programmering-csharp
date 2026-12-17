@@ -118,6 +118,8 @@ Klasskomposition (den här sidan) och [Komposition över arv](composition-before
 
 I praktiken används de tillsammans hela tiden: `ShoppingCart` ovan har ingen arvshierarki att välja bort — den är bara byggd av delar, vilket är precis vad komposition handlar om i grunden.
 
+En bil *har en* motor. Den *är* inte en motor, även om vissa bilägare verkar tro det.
+
 ## Obligatorisk dad-joke
 
 Varför var kundvagnen så bra på lagarbete?

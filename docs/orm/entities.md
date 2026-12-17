@@ -231,6 +231,8 @@ public class Student
 
 **Strängar utan `MaxLength`** — en `string`-property utan gräns blir `NVARCHAR(MAX)` i SQL Server, vilket kostar dig indexering och prestanda du inte behövde ge upp. Sätt en rimlig gräns även när du inte tror att den behövs.
 
+La du märke till att en entitet i grunden bara är en klass? Du kan redan det mesta.
+
 ## Obligatorisk dad-joke
 
 Varför blev entiteten inbjuden till alla fester?

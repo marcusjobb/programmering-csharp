@@ -112,6 +112,8 @@ Undvik statiska metoder när:
 | `Convert` | `Convert.ToInt32("42")` |
 | `Enumerable` (LINQ) | `Enumerable.Range(1, 10)` |
 
+Tänk klassrum: varje elev har sitt eget namn, men det finns bara en klocka på väggen. Klockan är `static`.
+
 ## TL;DR
 
 - `static` på en metod = anropas via klassnamn, inget objekt behövs

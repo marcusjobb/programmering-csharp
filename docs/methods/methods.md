@@ -114,6 +114,8 @@ PrintGreeting("Maria");
 Hej, Maria!
 ```
 
+Döp metoden efter vad den gör. `GörGrejen()` är roligt i en dag.
+
 ## TL;DR
 
 | | Syntax |

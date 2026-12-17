@@ -113,6 +113,8 @@ var city = person?.Address?.City ?? "Okänd stad";
 
 Läser: hämta `person.Address.City` — om något längs vägen är null, använd `"Okänd stad"`.
 
+`null` är inte noll och inte tom text. Det är en tom hylla där lådan borde stå.
+
 ## TL;DR
 
 | Syntax | Vad det gör |

@@ -112,6 +112,8 @@ Det är samma princip som en LINQ-kedja (`.Where(...).Select(...).OrderBy(...)`)
 
 Funktionell stil lyser när du transformerar data — filtrera, omforma, aggregera en samling. Objektorienterad stil lyser när du modellerar något med identitet och beteende som förändras över tid — ett bankkonto, en spelkaraktär, en pågående beställning. De flesta C#-program blandar båda: objekt för det som har tillstånd och identitet, LINQ och rena funktioner för det som är ren databehandling.
 
+La du märke till att du beskriver *vad* du vill ha, inte *hur* loopen ska snurra? Det är hela finten.
+
 ## Obligatorisk dad-joke
 
 Varför litade alla på den rena funktionen?

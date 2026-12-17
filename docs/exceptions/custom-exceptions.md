@@ -99,6 +99,17 @@ catch (SqlException ex)
 
 Då kan du läsa `e.InnerException` senare och fortfarande se hela kedjan.
 
+`PlånbokenÄrTomException` säger mer än `Exception` klockan tre på natten.
+
+Och så en klassiker som dyker upp i min kod då och då:
+
+```csharp
+var up = new Exception();
+throw up;
+```
+
+Ursäkta. Det var något jag kastade.
+
 ## TL;DR
 
 Egna exception-klasser gör fel till typer anroparen kan fånga specifikt och läsa strukturerad data från. Kastar du vidare ett undantag du fångat, skriv `throw;` — aldrig `throw ex;`, som tyst förstör stacktracen och gör felsökning i produktion mycket svårare.

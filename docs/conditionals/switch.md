@@ -166,6 +166,8 @@ switch (grade)
 
 Om `grade` är `5` skrivs båda raderna ut. C# tillåter inte oavsiktlig fall-through — kompilatorn ger ett fel om du glömmer `break` i ett `case` som har kod i sig.
 
+Glöm inte `default`. Verkligheten hittar alltid ett fall du inte tänkt på.
+
 ## TL;DR
 
 `switch` matchar ett värde mot flera `case`. Tydligare än långa `if/else if`-kedjor när du testar en och samma variabel mot fasta värden. Switch expression (C# 8) är en kompakt variant som returnerar ett värde direkt.

@@ -119,6 +119,8 @@ catch (Exception e)
 
 `StackTrace` är ovärderlig vid felsökning — den visar hela kedjan av metodanrop som ledde fram till felet.
 
+Glöm inte att ett tomt `catch`-block är som att sätta tejp över varningslampan.
+
 ## TL;DR
 
 `try` kör koden, `catch` fångar undantag av matchande typ (specifika typer före generella), `finally` körs alltid — perfekt för städning. Undantagsobjektet ger dig `Message`, `StackTrace` och den exakta typen för att förstå vad som gick fel.

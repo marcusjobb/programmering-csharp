@@ -137,6 +137,8 @@ Console.WriteLine(p.Age);    // 30
 
 Deklarationen (utan kropp) och implementationen (med kropp) måste ha samma signatur. En partial property utan implementation ger kompileringsfel — till skillnad från partial methods som kan utelämnas.
 
+Samma klass, två pärmar.
+
 ## TL;DR
 
 - `partial class` delar upp en klass i flera filer

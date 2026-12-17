@@ -144,6 +144,8 @@ else
 
 `Console.Beep()` utan argument (standard-beep) fungerar på de flesta plattformar.
 
+Tänk på dina bordsgrannar. Eller gör inte det, det är ändå Imperial March.
+
 ## TL;DR
 
 ```csharp

@@ -40,6 +40,8 @@ Console.WriteLine($"Pris: {pris:C}");       // Pris: 1 234,50 kr — valutaforma
 
 `N2` betyder "numeriskt format, 2 decimaler" — siffran styr antalet decimaler, så `N0` ger inga decimaler alls och `N4` ger fyra. `P1` gör samma sak för procent, och multiplicerar dessutom värdet med 100 automatiskt (`0.1575` blir `15,8 %`, inte `0,16 %`). `C` läser av datorns regioninställningar och väljer valutasymbol och separatorer därefter — kör samma kod på en amerikansk dator och du får dollartecken istället för kronor.
 
+Snygg utskrift kostar några tecken och gör en stor skillnad för den som ska läsa.
+
 ## TL;DR
 
 | Kod | Betyder | Exempel |

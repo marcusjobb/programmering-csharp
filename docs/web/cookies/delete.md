@@ -32,6 +32,8 @@ I exemplet ovan har vi en `LogOut()`-metod som anropas när användaren loggar u
 
 Det är viktigt att vara noggrann med att ange rätt namn på den cookie som ska tas bort för att säkerställa att endast rätt cookie raderas.
 
+La du märke till att vi inte kan sträcka oss in och slänga kakan? Vi säger till webbläsaren att den gått ut, och den sköter resten.
+
 ## Obligatorisk Dad-joke
 
 Varför ville cookien inte bli raderad?

@@ -152,6 +152,8 @@ pageLoop: foreach (var page in pages)
 retryLoop: while (attempts < maxAttempts)
 ```
 
+Behöver du tre nivåer loopar och två etiketter? Då kanske det är dags att bryta ut en metod.
+
 ## TL;DR
 
 | Sats | Vad den gör |

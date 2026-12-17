@@ -121,6 +121,8 @@ Samma logik som `if`-djungeln ovan — men nu som en struktur du kan gå igenom,
 
 Ett decision tree liknar [State-mönstret](../design-patterns/gof/behavioral/state.md) — båda representerar förgrenad logik som data/objekt istället för `switch`-satser. Skillnaden: State representerar *var ett objekt befinner sig* över tid, decision tree representerar *ett engångsbeslut* baserat på indata.
 
+Har du lekt "20 frågor"? Då har du redan traverserat ett beslutsträd.
+
 ## TL;DR
 
 Ett decision tree gör förgrenad beslutslogik till en trädstruktur av frågor och löv istället för nästlade `if`-satser — mer läsbart, spårbart och utbyggbart. Samma grundidé som ligger bakom maskininlärningens beslutsträd, bara handskriven istället för inlärd från data.

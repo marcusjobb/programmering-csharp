@@ -90,6 +90,8 @@ Samma mönster går att bygga vidare på för mer än bara tester:
 
 `if: github.ref == 'refs/heads/main'` gör att det sista steget bara körs på `main`, inte på varje pull request — publicering hör till efter merge, inte till varje förslag på en ändring.
 
+Första körningen blev röd? Välkommen i klubben. Läs loggen, den säger oftast precis vad som saknas.
+
 ## Obligatorisk dad-joke
 
 Varför litade teamet på sin CI-pipeline?

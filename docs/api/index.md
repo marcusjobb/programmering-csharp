@@ -28,3 +28,5 @@ Ett API (Application Programming Interface) är ett gränssnitt som låter din a
 7. [Scalar och OpenAPI](scalar/)
 8. [Swagger och Swashbuckle](swagger/)
 9. [Testa dig själv](test-yourself.md)
+
+Verkar det mycket? Börja med en enda endpoint som svarar "hej". Resten är varianter på det.

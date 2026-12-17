@@ -154,6 +154,8 @@ Några vanliga användningsfall för dictionary:
 
 **Se även:** [Samlingar i ordlistan](../glossary/collections.md)
 
+Glöm inte att fråga om nyckeln finns innan du sliter upp lådan.
+
 ## Obligatorisk dad-joke
 
 Varför blev dictionary aldrig avvisat på en fest?

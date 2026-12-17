@@ -17,3 +17,5 @@ För att komma igång med C# behöver du installera några program. Här är vad
    - [JetBrains Rider](rider.md) — JetBrains IDE, gratis för studerande
 
 Genom att installera och använda dessa program kommer du vara redo att börja lära dig och utveckla med C# och dra nytta av dess möjligheter inom mjukvaruutveckling.
+
+Krånglar installationen? Det säger inget om dig som programmerare. Fråga hellre en gång för mycket.

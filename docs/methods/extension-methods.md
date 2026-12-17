@@ -164,6 +164,8 @@ Se [Extension-properties](extension-properties.md) och [Extension-indexerare](ex
 - Instansmetoder på typen prioriteras — din extension döljs om typen själv har en metod med samma namn och signatur
 - Kan inte lägga till properties eller indexerare — använd det nya `extension`-blocket för det
 
+Coolt va, du har precis lärt en gammal typ att sitta.
+
 ## TL;DR
 
 ```csharp

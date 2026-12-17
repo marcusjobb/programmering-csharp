@@ -110,6 +110,8 @@ while (reader.Read())
 
 ---
 
+En hel databas i en enda fil. Coolt va?
+
 ## Träna vidare
 
 | Resurs | Vad |

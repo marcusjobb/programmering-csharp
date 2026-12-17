@@ -274,6 +274,8 @@ Vanliga användningsfall för enum:
 
 Varje gång du ser dig själv skriva en sträng som ett av ett begränsat antal alternativ — fundera på om det är ett enum i förklädnad.
 
+Slipp gissa om det stavas "Sommar", "sommar" eller "Somar". Kompilatorn håller ordning åt dig.
+
 ## TL;DR
 
 Enum ger namn åt fasta heltalsvärden. Bättre än magiska siffror och strängar — kompilatorn kontrollerar att du använder giltiga värden. Passar perfekt med `switch`. Använd `[Flags]` när värden kan kombineras.

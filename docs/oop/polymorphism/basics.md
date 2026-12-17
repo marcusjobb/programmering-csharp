@@ -64,6 +64,8 @@ Lägg till `class Orm : Djur` med sin egen `LåtaLjud()`, och den här loopen ä
 
 Tumregeln är enkel: metoder som finns på basklassen (`virtual`/`override`) behöver aldrig `is` eller cast — polymorfismen sköter det automatiskt. Först när du vill åt något som bara finns på en specifik subklass behöver du fråga vilken typ det faktiskt är. Det finns också en explicit variant, `(Hund)vov`, som fungerar likadant men kraschar med ett `InvalidCastException` om typen inte stämmer — `is`-mönstret är det säkrare valet av de två, eftersom det aldrig kraschar, bara svarar nej.
 
+Säg "låt" till en hund och en katt och du får två olika konserter. Samma uppmaning, olika svar.
+
 ## TL;DR
 
 | Begrepp | Vad det gör |

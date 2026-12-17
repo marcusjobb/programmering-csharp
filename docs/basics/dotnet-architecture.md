@@ -45,6 +45,8 @@ Två skäl:
 
 Vill du se att det här faktiskt stämmer finns [ILSpy](https://github.com/icsharpcode/ILSpy) — gratis och open source. Öppna en kompilerad `.dll` och du kan se både IL:en direkt, och en dekompilerad version tillbaka till C# — eller till och med VB.NET. Samma IL, olika språk ut. Det är ett konkret sätt att se att IL verkligen är det gemensamma mellansteget.
 
+Verkar det mycket innan du ens skrivit en rad? Ingen fara. Du trycker på play, resten sker automagiskt.
+
 ## TL;DR
 
 Din C#-kod blir aldrig maskinkod direkt. Den blir IL, ett språkoberoende mellansteg, som CLR sedan JIT-kompilerar till maskinkod först när programmet faktiskt körs.

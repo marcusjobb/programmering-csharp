@@ -188,6 +188,8 @@ Varje pil i diagrammet blir *en rad* i switch-uttrycket. `when cardApproved` är
 - **Villkor som överlappar.** `[belopp ≥ 20]` på en pil och `[belopp > 10]` på en annan, från samma tillstånd och för samma händelse — båda kan vara sanna samtidigt.
 - **Bara den lyckliga vägen.** Fråga för varje tillstånd: *vad händer om användaren avbryter här? Om betalningen misslyckas?*
 
+Kan en levererad order bli obetald igen? Finns ingen pil så går det inte. Skönt, eller hur?
+
 ## Övning
 
 Rita ett tillståndsdiagram för ett supportärende: `Ny`, `Tilldelad`, `Pågår`, `Väntar på kund`, `Löst` och `Stängd`. Bestäm själv vilka händelser som flyttar ärendet, och använd minst ett villkor (t.ex. `stäng [kunden har svarat]`) och en självövergång (t.ex. `ny kommentar / meddela handläggare`). Implementera sedan övergångarna i C# med en `enum` och ett switch-uttryck.

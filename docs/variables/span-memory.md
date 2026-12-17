@@ -75,6 +75,8 @@ public class Buffer
 | Nätverksprotokoll, seriell I/O, high-throughput-API:er | Ja — det är exakt vad de inbyggda .NET-API:erna (t.ex. `System.IO.Pipelines`) bygger på |
 | Du skriver ett bibliotek andra ska använda i hög skala | Ja — värt att överväga i den publika ytan |
 
+Förstod du inte allt? Helt i sin ordning. Kom tillbaka den dagen något faktiskt är segt.
+
 ## TL;DR
 
 `Span<T>` är en vy in i befintligt minne istället för en kopia — `Slice` kostar i princip ingenting, till skillnad från `Substring`. `Memory<T>` är samma idé men får lagras i fält och användas i `async`-kod. Relevant för prestandakritisk parsing och I/O — inte något vanlig applikationskod behöver ta till som standard.

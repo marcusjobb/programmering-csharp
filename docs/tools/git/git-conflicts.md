@@ -118,6 +118,8 @@ Koden återgår till läget innan du körde `git pull`.
 
 ---
 
+Oh noes, pilar och likhetstecken mitt i koden! Lugnt, vi löser det. Välj vad som ska vara kvar, ta bort markörerna och testa.
+
 ## Kom ihåg
 
 En konflikt är inte ett fel — det är Git som ber dig fatta ett beslut.

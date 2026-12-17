@@ -276,6 +276,8 @@ Ett enkelt test: kan du läsa pilen som "och *sedan*…"? Då är det ett flöde
 | Du är tidigt i kravarbetet och inte vet hur det ska byggas | Du vill visa vilka delar (API, databas) systemet består av → [arkitekturdiagram](architecture-diagram.md) |
 | Du vill förklara ett system för någon som inte programmerar | Du vill visa exakt vilka metodanrop som görs → [sekvensdiagram](sequence-diagram.md) |
 
+Följ datan som ett paket: vem skickar det, vem öppnar det och var hamnar det sen?
+
 ## Vanliga misstag
 
 - **Ordning och beslut i diagrammet.** En romb eller en pil som betyder "sedan" hör hemma i ett flödesschema. I ett DFD flyttar pilarna bara data.

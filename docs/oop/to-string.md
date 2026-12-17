@@ -112,6 +112,8 @@ Kaffemaskin — 499,00 kr
 Anna Svensson (32 år)
 ```
 
+Har du fått `MittProjekt.Person` utskrivet i stället för ett namn? Välkommen i klubben, här är botemedlet.
+
 ## TL;DR
 
 - Alla klasser ärver `ToString()` från `object`

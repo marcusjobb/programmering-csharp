@@ -310,6 +310,8 @@ public class Config
 }
 ```
 
+Många varianter, eller hur? Börja med auto-property, byt när du faktiskt behöver kontrollera något.
+
 ## TL;DR
 
 | Variant | Syntax | När |

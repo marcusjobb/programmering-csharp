@@ -96,6 +96,8 @@ Med `: this(...)` lever logiken på ett ställe och alla konstruktorer är konsi
 
 Se [Arv](inheritance.md) för mer om `override`.
 
+Som en kaffebeställning: "en kaffe" går bra, "en kaffe med havremjölk, extra stor" går också bra.
+
 ## TL;DR
 
 Konstruktoröverlagring = flera `new()`-varianter. Koppla dem med `: this(...)` så logiken lever på ett ställe.

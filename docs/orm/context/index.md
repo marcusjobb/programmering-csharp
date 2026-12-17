@@ -27,6 +27,8 @@ Notera konstruktorn: kontexten tar emot sina `DbContextOptions` utifrån, via be
 - Skapa en egen kontext med konstruktorinjicerade `DbContextOptions`
 - Veta var konfiguration och livscykelhantering hör hemma (och varför inte i kontexten själv)
 
+Tänk på den som en anteckningsbok: du gör ändringar, och inget skickas in förrän du säger `SaveChanges()`.
+
 ## Obligatorisk dad-joke
 
 Varför gick DbContext till terapeuten?

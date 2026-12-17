@@ -97,6 +97,8 @@ const int max_count = 50;      // Java-stil — undvik i C#
 
 Om du läser Java-kod eller dokumentation och ser `final` — tänk `readonly` för fält, `sealed` för klasser och metoder.
 
+Dyker samma siffra upp på tre ställen? Ge den ett namn, så tackar du dig själv senare.
+
 ## TL;DR
 
 `const` = känt vid kompilering, kan aldrig ändras.  

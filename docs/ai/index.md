@@ -33,3 +33,5 @@ AI genererar kod som ser korrekt ut men kan vara fel. Din uppgift som utvecklare
 3. Kunna förklara varje rad
 
 AI är ett verktyg — du är fortfarande den som ansvarar för koden.
+
+Tänk på AI:n som en väldigt snabb praktikant: hjälpsam, ivrig och ibland tvärsäker på något den just hittat på.

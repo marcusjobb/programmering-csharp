@@ -217,6 +217,8 @@ else if (response is SuccessResponse { Data: var data } when data.Length > 0)
 }
 ```
 
+Ser det nästan ut som vanliga meningar? Det är meningen. Läs det högt så hör du.
+
 ## TL;DR
 
 | Mönster | Syntax | Matchar |

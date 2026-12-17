@@ -66,6 +66,8 @@ Console.WriteLine(likaNog);   // True
 
 `decimal` har inte samma problem — se exemplet ovan — men `double`/`float` behöver den här typen av tolerans-jämförelse så fort resultatet kommer från en beräkning, inte en bokstavlig konstant.
 
+Pengar? `decimal`. Glöm inte det, bokföringen är inte lika förlåtande som en spelmotor.
+
 ## Obligatorisk dad-joke
 
 Varför litade ingen på `double` när det gällde pengar?

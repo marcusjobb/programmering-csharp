@@ -128,6 +128,8 @@ Och om valet står mellan plattformar snarare än mönster:
 
 En tumregel: **välj det mönster plattformen är byggd för.** WPF är byggt för MVVM, ASP.NET MVC för MVC och Blazor för komponenter. Att tvinga in MVP i WPF eller Redux i en liten Blazor-app ger dig all kostnad och lite av vinsten.
 
+Snurrar förkortningarna ihop sig? Helt rimligt. Följ bara vem som får säga till vem, så klarnar det.
+
 ## TL;DR
 
 - Alla mönstren delar upp **data**, **vy** och **något däremellan** — skillnaden är var state bor, vem som får ändra den och hur ändringen når vyn.

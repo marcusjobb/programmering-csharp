@@ -153,6 +153,8 @@ Och vidare till kod: ofta blir varje användningsfall en metod i ett service-lag
 - **För mycket `«include»` och `«extend»`.** De är kryddor. Ett diagram med bara aktörer, ellipser och linjer är oftast tydligast.
 - **Glömt de icke-mänskliga aktörerna.** Ett betalsystem, en schemalagd körning eller ett annat API är också aktörer om de använder — eller används av — systemet.
 
+Tänk på att här frågar vi bara *vad*. *Hur* får vänta, hur gärna fingrarna än vill börja koda.
+
 ## Övning
 
 Rita ett användningsfallsdiagram för en bokningsapp till ett gym. Aktörer: `Medlem`, `Instruktör` och det externa systemet `Betaltjänst`. Medlemmar ska kunna boka pass, avboka pass och köpa medlemskap. Instruktörer ska kunna skapa pass och se deltagarlistor. Använd minst ett `«include»` (vad krävs alltid?) och ett `«extend»` (vad händer bara ibland — till exempel att ställa sig i kö när passet är fullt?). Skriv sedan tre av användningsfallen som user stories.

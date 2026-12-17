@@ -10,6 +10,8 @@ Nu ska vi bygga ett enkelt Hangman-spel med ASP.NET Core och JSON-lagring.
 
 I denna artikel kommer vi att utforska hur du kan skapa en liten Hangman-spelapplikation utan grafik med hjälp av ASP.NET Core. Spelet kommer att använda en ordlista med 100 ord som sparas i en JSON-fil. Låt oss komma igång!
 
+Vad ska vi bygga? Hänga gubbe! Du kan reglerna sedan förut, så all tankekraft kan gå till koden.
+
 ## Förberedelser
 
 Innan vi börjar, se till att du har ASP.NET Core SDK installerat på din dator och att du är bekant med C#-programmering och grundläggande koncept inom ASP.NET Core.
@@ -213,4 +215,4 @@ Grattis! Du har nu skapat en enkel Hangman-spelapplikation med ASP.NET Core som 
 
 Du kan bygga vidare på detta projekt genom att lägga till grafiskt gränssnitt, implementera fler funktioner som poängberäkning och highscore-listor, eller utforska andra spännande funktioner inom ASP.NET Core.
 
-Tack för att du läste denna artikel och för att du valde att följa med på denna guide. Jag hoppas att du har haft kul och att du har lärt dig något nytt. Om du har några frågor eller behöver ytterligare hjälp är jag här för att assistera. Ha det bra och lycka till med dina ASP.NET Core-projekt!
+Det var allt för denna gången! Lägg in egna ord i listan och utmana en kompis.

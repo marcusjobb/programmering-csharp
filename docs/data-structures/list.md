@@ -116,6 +116,8 @@ int value = (int)mixed[1];   // måste castas manuellt, kan krascha om typen är
 
 `List<T>` löser det: du deklarerar typen en gång, kompilatorn håller koll resten av vägen, och ingen boxning/casting behövs för värdetyper. Det finns i praktiken inget skäl att välja `ArrayList` i ny kod — den lever kvar bara för bakåtkompatibilitet med gammal kod.
 
+La du märke till hur mycket listan sköter åt dig? Du säger *vad*, den grejar *hur*.
+
 ## Obligatorisk dad-joke
 
 Varför är `List<T>` så avslappnad jämfört med en array?

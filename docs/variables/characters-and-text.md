@@ -86,6 +86,8 @@ Console.WriteLine(a.Equals(b, StringComparison.OrdinalIgnoreCase)); // True
 | Text av valfri längd — namn, meningar, hela dokument | `string` |
 | Ett tecken som råkar representera text ("A" som svar i ett quiz) | Ofta `string` ändå — enklare att jobba med i UI och jämförelser |
 
+Enkla citattecken för ett tecken, dubbla för text. Vänta med att slita ditt hår, alla blandar ihop dem i början.
+
 ## Obligatorisk dad-joke
 
 Varför var `char` så avslappnad på fest?

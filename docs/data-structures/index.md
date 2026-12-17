@@ -42,3 +42,5 @@ En datastruktur är ett organiserat sätt att lagra flera värden tillsammans. N
 ## Testa dig själv
 
 - [Testa dig själv](test-yourself.md) — kontrollera att det satt sig innan du går vidare
+
+Du behöver inte välja rätt första gången. Börja med en `List<T>` och byt när det börjar skava.

@@ -137,6 +137,8 @@ Console.WriteLine(FastSum([4, 5, 6])); // 15 — samlingsuttryck fungerar
 - Måste vara sista parametern
 - Kan anropas med 0 argument
 
+Ett argument eller femton, metoden bara rycker på axlarna och tar emot. Grymt!
+
 ## TL;DR
 
 `params int[] numbers` — anroparen skickar valfritt antal int. Inuti metoden är det en vanlig array. Sedan C# 13 funkar `params` med `IEnumerable<T>`, `List<T>` och `ReadOnlySpan<T>` också.

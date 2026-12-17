@@ -50,6 +50,8 @@ var students = context.Students.ToList();
 
 Sällan. Om du kör ett batchjobb med tusentals operationer, skapa en kontext, jobba i mindre block och anropa `context.ChangeTracker.Clear()` mellan blocken — annars äter trackern allt minne innan jobbet är klart.
 
+Öppna, gör jobbet, stäng. Som kylskåpsdörren.
+
 ## Obligatorisk dad-joke
 
 Varför gick DbContexten aldrig på en andra dejt?

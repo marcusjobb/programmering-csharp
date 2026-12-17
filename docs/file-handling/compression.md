@@ -156,6 +156,8 @@ CompressionLevel.NoCompression   // Ingen komprimering — bara overhead
 | Deflate | Snabb | OK | Inbäddad i GZip och ZIP |
 | Zstandard | Snabb | Mycket bra | Loggfiler, nätverk, stora datamängder |
 
+Som att dra ut luften ur en vakuumpåse: samma vinterkläder, mycket mindre plats.
+
 ## TL;DR
 
 ```csharp

@@ -51,3 +51,5 @@ Sidan uppdateras utan att laddas om. Blazor håller koll på vad som ändrats oc
 ```
 
 `e.Value` är `object?` — därav `?.ToString()` och `?? ""` för att alltid landa på en giltig sträng, även om värdet skulle vara `null`.
+
+Händer inget när du klickar? Kolla att snabel-a finns med framför `onclick`. Lurig liten krabat.

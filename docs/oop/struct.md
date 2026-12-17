@@ -135,6 +135,8 @@ Console.WriteLine(a == b);   // True — värdelikhet, precis som record
 var c = a with { X = 99 };   // Ny kopia, a är opåverkad
 ```
 
+Glöm inte att tilldelning ger en kopia. Lurigt när man ändrar i den och undrar varför inget händer.
+
 ## TL;DR
 
 En `struct` är en värdetyp — den kopieras vid tilldelning och metodanrop, kan inte vara `null` och kan inte ärvas. Använd den för små, enkla värden där kopiering är billig och identitet inte spelar någon roll. Standardvalet är fortfarande `class` — välj `struct` medvetet, inte per reflex.

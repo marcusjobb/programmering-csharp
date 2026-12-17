@@ -159,6 +159,8 @@ public class AuthService
 - **Glömda svar.** Det är lätt att rita anropen men hoppa över returpilarna — då syns inte vad som skickas tillbaka.
 - **Varje rad kod som en pil.** Rita de anrop som är intressanta för den som läser, inte varje `ToString()`.
 
+Läs det som ett manus: vem säger vad, och vem svarar?
+
 ## Övning
 
 Rita ett sekvensdiagram för när en kund tar ut pengar i en bankomat: `Kund`, `Bankomat`, `Bank`. Kunden sätter in kortet och anger PIN, bankomaten frågar banken om PIN stämmer och om det finns täckning. Använd ett `alt`-fragment för "täckning finns" / "annars".

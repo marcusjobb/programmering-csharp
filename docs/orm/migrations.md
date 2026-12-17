@@ -58,6 +58,8 @@ Checka in migrationsfilerna i Git precis som all annan kod. Kör `dotnet ef data
 - `dotnet ef migrations script` genererar rå SQL, om du vill granska eller köra den manuellt.
 - Kör alltid i staging innan produktion — en migration som ser oskyldig ut kan låsa en stor tabell längre än du tror.
 
+Glöm inte `dotnet ef migrations add` och `dotnet ef database update` för varje ny ändring i modellen. Ja, varje.
+
 ## Obligatorisk dad-joke
 
 Varför är databaser så bra på att flytta?

@@ -27,3 +27,5 @@ En loop låter dig köra samma kodblock upprepade gånger, med ett värde som ä
 - [Nästlade loopar](nested-loops.md) — en loop inuti en annan, och varför antalet varv växer snabbt
 - [Rekursion](recursion.md) — en metod som anropar sig själv, och när det är ett bättre val än en loop
 - [Testa dig själv](test-yourself.md) — kontrollera att det satt sig
+
+Osäker på vilken? Vet du hur många varv så ta `for`, annars `while`.

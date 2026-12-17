@@ -90,6 +90,8 @@ FileInfo-klassen är en fantastisk resurs för att hantera och få tillgång til
 | Fil       | En samling av data som är lagrad på en lagringsenhet.     |
 | Filsystem | En strukturerad metod för att lagra, organisera och komma åt filer och kataloger. |
 
+La du märke till att du bara pekar ut filen en gång och sen frågar den om allt? Smidigt när frågorna är många.
+
 ## Obligatorisk Dad-joke
 
 Varför klagade filen på att den var trött?

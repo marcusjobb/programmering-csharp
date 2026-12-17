@@ -105,6 +105,8 @@ File-klassen i C# tillhör namespace System.IO och erbjuder en mängd användbar
 
 - Microsoft Docs: [File Class (System.IO)](https://docs.microsoft.com/en-us/dotnet/api/system.io.file?view=net-5.0)
 
+Tänk på att `Delete` inte har någon papperskorg. Öva på testfiler, inte på semesterbilderna!
+
 ## Obligatorisk Dad-joke
 
 Vad kallar du en fil som alltid berättar skämt?

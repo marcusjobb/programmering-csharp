@@ -125,6 +125,8 @@ Alla tre skapar en **ny** array med samma innehåll — ändrar du kopian påver
 | Arrayer (`int[]` osv) | Referenstyp | Referens | Ändring av ett element syns hos anroparen |
 | `List<T>`, `Dictionary<K,V>` osv | Referenstyp | Referens | Samma som arrayer |
 
+Lurigt? Ja, första gången. Tänk: skickar du en fotokopia eller adressen till originalet?
+
 ## TL;DR
 
 Värdetyper skickas som kopior — ändringar i metoden stannar i metoden, om du inte använder `ref`/`out`. Referenstyper (klasser, arrayer, listor) skickas som referenser — metoden och anroparen delar samma objekt, så ändringar syns hos båda. `string` är tekniskt en referenstyp men beter sig som en värdetyp eftersom den är oföränderlig. Vill du kopiera innehållet i en array eller lista, kopiera det explicit — att bara skriva `a = b` kopierar bara referensen, inte innehållet.

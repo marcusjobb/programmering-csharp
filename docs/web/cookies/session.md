@@ -73,6 +73,8 @@ I en vy kan vi använda sessionen för att visa lagrade värden eller genomföra
 
 I exemplet ovan har vi en vy som visar värdet av `SessionName`. Genom att använda `@Context.Session.GetString("SessionName")` kan vi hämta och visa värdet som tidigare har tilldelats till sessionen.
 
+Tänk garderobsbricka: du får en liten lapp, rocken hänger kvar hos dem.
+
 ## Obligatorisk Dad-joke
 
 Varför älskar kakor att använda sessions?

@@ -8,3 +8,5 @@ has_children: True
 # Övrigt
 
 Här finns lite övriga ämnen som inte riktigt passade in någonannanstans
+
+Kalla det kryddhyllan.

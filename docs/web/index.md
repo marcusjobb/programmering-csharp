@@ -7,7 +7,7 @@ has_children: True
 ---
 # ASP.net Core
 
-Välkommen till en spännande resa in i ASP.net Core, ett fantastiskt ramverk för att bygga webbapplikationer. Det är som en glittrande regnbåge som sträcker sig över Windows, Linux och macOS, vilket gör det tillgängligt för alla äventyrliga utvecklare där ute. Och det bästa av allt? Det är öppen källkod, vilket innebär att du kan vara en del av dess magiska utveckling.
+Har du byggt konsolprogram och funderat på hur man får dem att synas i en webbläsare? Det är där ASP.net Core kommer in. Det är öppen källkod och körs på Windows, Linux och macOS.
 
 
 ## TL;DR
@@ -121,7 +121,7 @@ I Main-metoden använder vi Host-klassen för att bygga och köra webbapplikatio
 
 Detta är bara ett grundläggande exempel på hur en ASP.net Core-webbapplikation kan se ut. Du kan bygga mer avancerade applikationer med hjälp av modeller, vyer, kontroller och databasåtkomst för att skapa kraftfulla och dynamiska webbapplikationer.
 
-Jag hoppas att detta ger dig en bättre förståelse för hur ASP.net Core kan användas för att bygga webbapplikationer. Lycka till med din fortsatta utforskning och utveckling av ASP.net Core!
+Skapa ett tomt projekt, tryck på play och ändra en rad text. Syns ändringen i webbläsaren? Då har du byggt för webben.
 
 ## Slutsats
 

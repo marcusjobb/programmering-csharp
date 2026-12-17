@@ -61,6 +61,8 @@ int count = 5;
 int sum = count + 3; // = 8
 ```
 
+Tänk på att datatypen är lådans form. Text passar inte i en låda för heltal, hur hårt du än trycker.
+
 ## double vs decimal
 
 Båda lagrar decimaltal — men de är inte samma sak.

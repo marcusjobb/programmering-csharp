@@ -96,6 +96,8 @@ Hittade Björn!
 
 `break` används också obligatoriskt i `switch`-satser för att avsluta varje `case`. Det är en annan kontext — se `switch`-artikeln.
 
+`break` är att gå hem från festen, `continue` är att hoppa över en låt.
+
 ## TL;DR
 
 | Sats | Vad den gör |

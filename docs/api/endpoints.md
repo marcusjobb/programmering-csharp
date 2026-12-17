@@ -44,6 +44,8 @@ public ActionResult<IEnumerable<string>> Get()
 
 I koden ovan finns ett exempel på en endpoint i ASP.NET Core. Detta är en `HttpGet`-metod som returnerar en `ActionResult<IEnumerable<string>>`. Denna endpoint kan användas för att hämta data från webbapplikationen.
 
+La du märke till att adressen säger *var* och HTTP-metoden säger *vad*? Håll isär dem, så blir mycket enklare.
+
 ## Obligatorisk Dad-joke
 
 Varför hade webbapplikationen så svårt att hitta vägen hem?

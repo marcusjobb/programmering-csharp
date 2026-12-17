@@ -71,6 +71,8 @@ Två nästlade loopar med `n` varv var ger `n²` totala varv genom den inre kode
 
 För små `n` spelar det sällan roll. Loopar du igenom en stor datamängd i flera nästlade varv är det värt att fråga dig om det verkligen behöver vara `n²` — ofta finns en smartare lösning, till exempel ett [HashSet](../data-structures/hash-set.md) eller [Dictionary](../data-structures/dictionary.md) som gör uppslagningen till `O(1)` istället för att loopa igenom allt igen för varje element.
 
+Tänk klocka: minutvisaren går ett helt varv för varje steg timvisaren tar.
+
 ## Obligatorisk dad-joke
 
 Varför tog den yttre loopen det lugnt?

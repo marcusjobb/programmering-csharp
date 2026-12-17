@@ -20,3 +20,5 @@ En metod är ett namngivet kodblock som utför en uppgift. Metoder låter dig br
 | [params](params.md) | Variabelt antal argument |
 | [Metodöverlagring](method-overloading.md) | Samma namn, olika signaturer |
 | [Extension-metoder](extension-methods.md) | Utöka typer du inte äger |
+
+Kopierar du samma fem rader för tredje gången? Då ropar de efter att få bli en metod.

@@ -208,6 +208,8 @@ Hoppas detta hjälper! Låt mig veta om det är något annat jag kan assistera m
 
 Du kan importera filen till din kalender i Outlook eller Google Kalender.
 
+Glöm inte att ett kommatecken inne i ett värde kan ställa till det. "Kent, Clark" blir lätt två personer.
+
 ## TL;DR
 
 CSV-filformatet är ett enkelt och flexibelt sätt att lagra och hantera tabulära data. Det är vanligt förekommande inom olika områden, inklusive datahantering, analys och testning. Med hjälp av C# kan du enkelt läsa och skriva CSV-filer och manipulera data enligt dina behov. Var medveten om dess begränsningar och regler för att få ut mesta möjliga av detta filformat.

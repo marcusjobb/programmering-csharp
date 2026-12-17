@@ -70,6 +70,8 @@ Console.WriteLine(editor.Text);   // Hej — tillbaka till checkpointen
 
 [Command](command.md) och Memento kompletterar varandra ofta i praktiska Ångra-implementationer: Command kapslar in *vad* som gjordes och hur det görs om (`Undo()`), medan Memento kapslar in *tillståndet* som ska återställas. Ett enkelt Ångra kan klara sig med bara Command; ett Ångra som kräver att återställa komplext, sammansatt tillstånd lutar sig ofta på Memento.
 
+Spara innan bossen, ladda om när det går åt skogen. Du har använt det här mönstret i åratal.
+
 ## TL;DR
 
 Memento sparar en ögonblicksbild av ett objekts tillstånd i ett separat, oföränderligt objekt — utan att bryta inkapslingen, eftersom bara originalobjektet vet hur innehållet ska tolkas. Grunden för Ångra/Gör om-funktionalitet.

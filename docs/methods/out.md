@@ -111,6 +111,8 @@ if (int.TryParse("42", out _))
 | Flera värden | `out` eller tuple `(a, b)` |
 | Möjligen null | Nullable returvärde (`T?`) |
 
+La du märke till att `TryParse` aldrig kraschar? Den rycker på axlarna och säger `false`.
+
 ## TL;DR
 
 `out` = en extra "utgång" från metoden. Används mest för TryParse-mönstret — `bool TryX(input, out T result)`.

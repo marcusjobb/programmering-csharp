@@ -156,6 +156,8 @@ emails.Add("PELLE@EXAMPLE.COM"); // ignoreras
 
 ---
 
+Tänk gästlista i dörren: antingen står du på den eller så gör du inte det. Och ingen står där två gånger.
+
 ## Övningar
 
 1. Ta bort dubletter från en lista med 10 namn och skriv ut hur många unika som finns kvar.

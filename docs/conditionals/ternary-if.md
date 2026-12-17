@@ -76,6 +76,8 @@ else if (x > 5)  result = "medel";
 else             result = "litet";
 ```
 
+Tänk på att du skriver koden en gång, men någon läser den många gånger. Ofta är den någon du.
+
 ## TL;DR
 
 `condition ? true : false` — ternary-operatorn. Bra för enkel tilldelning på en rad. Dålig för komplex logik. Nästla aldrig.

@@ -123,6 +123,8 @@ Du: stop
 - Rensa historiken (eller börja nytt objekt) för en ny konversation
 - Claude Haiku är bra för chatbotar — snabb och billig
 
+La du märke till att det inte finns något magiskt minne? Vi skickar om allt, varje gång. Som att återberätta hela filmen före varje ny replik.
+
 ## Tokenhantering
 
 Om konversationen blir lång, börjar det kosta. Enkel strategi — behåll bara de senaste N meddelandena:

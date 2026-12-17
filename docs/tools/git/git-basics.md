@@ -277,6 +277,8 @@ Ingenting har ändrats sedan senaste commit. Det är inte ett fel — det är br
 
 ---
 
+Commita ofta. Det är sparpunkter i ett spel, och ingen har någonsin ångrat att de sparade.
+
 ## Vill du läsa mer?
 
 - **Pro Git** (gratis bok): git-scm.com/book — den bästa resursen som finns

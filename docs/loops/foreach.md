@@ -135,6 +135,8 @@ foreach (string name in names)
 
 Båda fungerar — `var` är kortare och vanligast i modern C#.
 
+Tänk godispåse: ta en bit i taget tills den är tom. Du behöver inte numrera dem.
+
 ## TL;DR
 
 `foreach` loopar igenom varje element i en samling. Inget index, inget `i++` — bara elementet direkt. Förstahandsvalet för listor och arrayer när du inte behöver positionen.

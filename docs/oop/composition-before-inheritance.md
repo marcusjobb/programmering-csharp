@@ -100,6 +100,8 @@ Flygande och beväpnad, simmande och obeväpnad, eller någon annan kombination 
 
 De utesluter inte varandra. `Character` kan fortfarande ärva grundläggande properties som `Name` och `Health` (se [Arv](inheritance.md)) samtidigt som den bygger ihop sitt beteende av utbytbara komponenter. Många robusta designer använder båda — en tunn, stabil arvshierarki för det som verkligen är en "är en"-relation, och komposition för allt som varierar fritt.
 
+Fråga dig: *är* den en sån, eller *har* den en sån? Det svaret räddar dig från många kluriga klassträd.
+
 ## Obligatorisk dad-joke
 
 Varför gick spelkaraktären till IKEA istället för till familjeträdet?

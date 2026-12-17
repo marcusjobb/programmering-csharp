@@ -82,6 +82,8 @@ sealed class BetalningsProcessor
 | Kan ärvas | ✗ | ✓ (måste) |
 | Syfte | Stäng arvshierarkin | Tvinga subklasser |
 
+"Hit men inte längre", fast i kod.
+
 ## TL;DR
 
 `sealed class` kan inte ärvas. `sealed override` kan inte overridas i subklasser. Använd det när designen är färdig och du inte vill att någon ska ändra beteendet via arv.

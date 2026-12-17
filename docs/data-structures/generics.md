@@ -173,6 +173,8 @@ Se [Språkhistorik — C# 11](../basics/language-history.md) för bakgrunden. Po
 - **För många typparametrar.** `Converter<TInput, TOutput, TContext, TResult>` är i praktiken oläsbart. Fler än två typparametrar är ofta ett tecken på att klassen försöker göra för mycket.
 - **Generisk kod som döljer en enklare lösning.** Ibland är ett interface (`IComparable`, `IShape`) rätt verktyg istället för generics — polymorfism och generics löser besläktade men olika problem. Se [Interfaces](../oop/polymorphism/interfaces/index.md) och [Polymorfism](../oop/polymorphism/basics.md).
 
+`T` är bara en tom etikett. Du skriver dit vad som ska i burken när du använder den.
+
 ## TL;DR
 
 `<T>` är en platshållare för en typ som bestäms när klassen eller metoden används. Det ger dig en enda implementation som fungerar typsäkert för vilken typ som helst — istället för en klass per typ, eller att tappa typsäkerheten med `object`.

@@ -91,6 +91,8 @@ Insättning på 20000 kr.
 
 `Account` känner inte till vad som ska hända när gränsen på 15 000 kr överskrids — den bara flaggar det. Om det ska betyda en logg, ett mejl till en handläggare eller en spärr av kontot är upp till vem som lyssnar, inte upp till `Account`. Det är samma idé som i [Events](index.md): sändaren beskriver *vad som hände*, aldrig *vad som ska göras åt det*.
 
+La du märke till att kontot inte har en aning om vem som lyssnar? Snyggt och fritt.
+
 ## Obligatorisk dad-joke
 
 Varför fick banktjänstemannen sparken?

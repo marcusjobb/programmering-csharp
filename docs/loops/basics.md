@@ -7,6 +7,8 @@ nav_order: 10
 
 # Grunderna — for, while, do-while
 
+Tio rader går bra att skriva. Tusen? Nej tack.
+
 ## Vad är en loop?
 
 Tänk dig att du ska skriva ut räknetabellen för 3. Du skulle kunna skriva tio separata `Console.WriteLine`-rader. Men vad händer när du behöver 100 rader? Eller 10 000? Att copy-pasta kod är inte programmering — det är ett tecken på att det finns ett bättre sätt.

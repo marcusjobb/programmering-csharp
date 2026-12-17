@@ -13,6 +13,8 @@ En variabel är en behållare som används för att lagra data. I C# måste alla
 
 <!-- mermaid: diagrams/index_1.mmd -->
 
+Tänk på en låda med en etikett. Etiketten är namnet, innehållet kan du byta.
+
 ## Exempel
 
 ```csharp

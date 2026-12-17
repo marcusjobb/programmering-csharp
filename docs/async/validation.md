@@ -189,6 +189,8 @@ app.MapPost("/register", async (RegistrationForm form, IServiceProvider sp) =>
 
 Asynkron validering i attribut är bra för enkel databas- eller API-kontroll. För komplex affärslogik är ett separat valideringslager (t.ex. FluentValidation) oftast ett bättre val.
 
+Att fråga databasen om e-posten är ledig tar en stund. Det är helt okej, bara vi inte står och blockerar kön medan vi väntar.
+
 ## TL;DR
 
 ```csharp

@@ -87,6 +87,8 @@ Du kan ta emot parametrar från URL:en:
 
 Samma HTML-element som på alla webbsidor — men du styr dem med C# i stället för JavaScript.
 
+Du kan redan det svåraste, nämligen C#. Resten är att lära sig var den ska stå.
+
 ## Nästa steg
 
 - [Databindning](data-binding.md) — koppla ett fält direkt till en variabel med `@bind`

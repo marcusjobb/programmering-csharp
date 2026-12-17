@@ -207,6 +207,8 @@ Console.WriteLine(Bold("Viktig information"));
 
 > ANSI-koder fungerar i moderna terminaler (Windows Terminal, VS Code, macOS Terminal). Den gamla cmd.exe i Windows kan bete sig annorlunda.
 
+Glöm inte att spara resultatet: `namn.ToUpper();` ensam på en rad ändrar ingenting. Lurigt!
+
 ## TL;DR
 
 Strängar är immutabla — metoder returnerar alltid en ny sträng. Använd interpolation `$""` istället för `+` för läsbara strängar. Använd `StringBuilder` om du sätter ihop många strängar i en loop.

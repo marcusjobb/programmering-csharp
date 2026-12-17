@@ -76,6 +76,8 @@ Grundregeln är densamma som för SQL: **lita aldrig på indata, oavsett vilket 
 | Behöver caching på HTTP-nivå (CDN, webbläsare) | REST — GraphQL:s enda POST-endpoint gör detta svårare |
 | Mycket nästlad, relaterad data i en enda vy | GraphQL |
 
+Coolt va? Men frihet åt klienten betyder att servern får tänka till en extra gång.
+
 ## TL;DR
 
 GraphQL — utvecklat av Facebook — ger klienten kontroll över exakt vilka fält den vill ha, via en enda endpoint, istället för REST:s många fasta resurs-URL:er. Det löser over-/under-fetching, men introducerar egna säkerhetsfrågor: resolvers som skickar argument rakt till databasen är lika sårbara för injection som handskriven SQL, och obegränsat djupa frågor kan överbelasta servern.

@@ -80,6 +80,8 @@ Google vill ha bort tredje parts cookies och har lovat länge att de ska blocker
 + [Google - Google’s FLoC Is a Terrible Idea](https://www.eff.org/deeplinks/2021/03/googles-floc-terrible-idea)
 + [SR - Så kan du slippa cookies](https://sverigesradio.se/avsnitt/sa-kan-du-slippa-acceptera-cookies-repris)
 
+Tänk på att användaren kan läsa och ändra sina cookies. Lägg aldrig något där som du inte vill se manipulerat.
+
 ## Obligatorisk Dad-joke
 
 Varför älskar webbutvecklare att arbeta med kakor?

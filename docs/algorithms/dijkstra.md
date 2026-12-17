@@ -104,6 +104,8 @@ Console.WriteLine(avstånd["D"]);   // 4 — via A→C→D, inte A→B→D (som 
 
 Dijkstra fungerar bara med **icke-negativa** kantvikter — en "väg" kan inte ha negativ längd. Behöver du hantera negativa vikter (ovanligt i praktiken, men förekommer i vissa finansiella grafmodeller) krävs en annan algoritm, t.ex. Bellman-Ford.
 
+Snurrigt? Rita fem prickar på ett papper, sätt siffror på strecken och kör algoritmen för hand en gång. Då sitter det.
+
 ## TL;DR
 
 Dijkstras algoritm hittar den kortaste vägen från en startpunkt till alla andra noder i en viktad graf, genom att girigt alltid utforska den för närvarande billigaste kända vägen först. `PriorityQueue<T, TPriority>` i .NET gör implementationen rakt fram.

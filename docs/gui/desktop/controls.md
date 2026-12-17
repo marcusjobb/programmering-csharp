@@ -67,3 +67,5 @@ Sätt dem i Properties-panelen i designern, eller i kod:
 btnSpara.Enabled = false;
 lblStatus.ForeColor = Color.DarkRed;
 ```
+
+Dra ut några på ett formulär och klicka runt. Det är så man lär känna dem.

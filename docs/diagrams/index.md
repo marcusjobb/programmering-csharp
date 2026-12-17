@@ -87,3 +87,5 @@ I praktiken räcker klass-, sekvens-, aktivitets-, tillstånds- och use case-dia
 | [Arkitekturdiagram](architecture-diagram.md) | Block, C4, komponenter, paket och driftsättning |
 | [Nätverksdiagram](network-diagram.md) | Klienter, servrar, nätverk och moln |
 | [Dataflödesdiagram](data-flow-diagram.md) | Hur data flödar mellan processer och lager |
+
+Du behöver inte kunna alla. Börja med ett flödesschema, det räcker längre än man tror.

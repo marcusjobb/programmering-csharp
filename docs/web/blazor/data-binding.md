@@ -44,3 +44,5 @@ nav_order: 10
 ```
 
 Samma `@bind` fungerar på `<select>` som på `<input>` — Blazor kopplar det valda `value`-attributet till variabeln, oavsett vilken typ av kontroll det är.
+
+Skriv i fältet och se variabeln följa med. Coolt va?

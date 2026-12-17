@@ -171,6 +171,8 @@ write(add(3, 4).ToString());   // 7
 Console.WriteLine(positive(-5));    // False
 ```
 
+Tänk på att en rad som ingen förstår inte är kortare, den är bara ihoptryckt.
+
 ## TL;DR
 
 Funktionell kodning i C# = lambdas + LINQ. Deklarativt: beskriv vad du vill, inte hur. `Where` filtrerar, `Select` transformerar, aggregatmetoder räknar ihop. Kedja metoder för läsbar, kompakt kod.

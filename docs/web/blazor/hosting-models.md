@@ -21,3 +21,5 @@ Börja alltid med Blazor Server — det är enklast att komma igång med.
 Blazor växer snabbt och används för interna system, dashboards och webbappar där teamet redan kan C#. Det är ett realistiskt alternativ till React eller Angular — men med C# i stället för JavaScript.
 
 I databaskursen kopplar vi C# mot en databas via [Entity Framework](../../orm/index.md). Samma princip fungerar i Blazor — du skriver vanlig C# och visar datan i komponenten.
+
+Behöver du bestämma allt idag? Nej. Börja enkelt och byt när du har ett skäl.

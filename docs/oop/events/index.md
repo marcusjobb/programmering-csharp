@@ -72,6 +72,8 @@ public event EventHandler? LevelUp; // event — utifrån får du bara += och -=
 
 Med en publik delegat kan yttre kod råka skriva `hero.LevelUpAction = NyMetod;` och därmed radera alla tidigare prenumeranter av misstag. Ett `event` tillåter bara `+=` och `-=` utifrån — du kan lägga till och ta bort din egen lyssnare, men aldrig rensa andras eller anropa det direkt (`LevelUp.Invoke(...)` utifrån klassen kompilerar inte). Det är precis den typen av skydd som gör events till rätt val när signalen ska vara publik.
 
+Tänk dörrklocka. Du sitter inte och stirrar på dörren hela dagen, du väntar på pling.
+
 ## Obligatorisk dad-joke
 
 Varför är events så bra på fester?

@@ -208,6 +208,8 @@ Hade du skrivit `await _payment.ChargeAsync(order);` följt av `await _warehouse
 - **Substantiv i rutorna.** "Betalning" säger inte vad som *görs*. Skriv "Ta betalt".
 - **Allt i ett diagram.** Ett aktivitetsdiagram per process. Blir det större än en skärm — dela upp det.
 
+La du märke till att diagrammet avslöjar vad som kan göras samtidigt? Det syns sällan i koden vid första anblicken.
+
 ## Övning
 
 Rita ett aktivitetsdiagram för en returhantering i webbshoppen med simbanorna `Kund`, `Kundtjänst` och `Lager`. Kunden anmäler en retur, kundtjänst godkänner eller nekar (`[godkänd]` / `[nekad]`). Vid godkänd retur ska lagret **ta emot varan** samtidigt som kundtjänst **betalar tillbaka pengarna** — använd en förgrening och en synkronisering. Skriv sedan metoden i C# med `Task.WhenAll`.

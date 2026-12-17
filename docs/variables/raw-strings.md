@@ -156,6 +156,8 @@ Det här innehåller """ tre citattecken.
 
 Regeln: antalet citattecken i öppnaren bestämmer hur många som krävs för att stänga.
 
+Alla som har räknat bakstreck i en JSON-sträng förtjänar den här.
+
 ## TL;DR
 
 ```csharp

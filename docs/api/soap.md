@@ -55,6 +55,8 @@ Stöter du på ett `.asmx`- eller `.wsdl`-baserat API i ett företag, är det tr
 | Vikt | Tungt, mycket "boilerplate"-XML | Lättviktigt |
 | Vanligt idag | Legacy, reglerade branscher | De flesta nya API:er |
 
+Möter du ett SOAP-API, få inte panik. Det är pratigt, inte farligt.
+
 ## TL;DR
 
 SOAP är ett strikt, XML-baserat protokoll med ett formellt WSDL-kontrakt — tyngre än REST, men med starkare garantier. Det är sällan förstahandsvalet för nya API:er idag, men dyker fortfarande upp i äldre företagssystem och .NET-arv du kan behöva integrera mot.

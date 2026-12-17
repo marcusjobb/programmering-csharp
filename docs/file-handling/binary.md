@@ -87,6 +87,8 @@ Nu kan vi använda detta fantastiska verktyg för att spara och läsa binära fi
 
 Att kunna skapa och läsa binära filer ger oss möjlighet att lagra och hantera olika typer av data på ett flexibelt sätt. Genom att använda `BinaryFormatter` kan vi enkelt serialisera och deserialisera objekt till och från binära filer. Detta gör det möjligt att spara och hämta data som bilder, ljudfiler eller andra komplexa datastrukturer. Så nästa gång du behöver spara eller läsa in binära filer i C#, vet du nu hur du kan göra det på ett enkelt och effektivt sätt!
 
+Öppna filen i Anteckningar efteråt. Ser det ut som om katten gått på tangentbordet? Då har du gjort rätt.
+
 ## Obligatorisk Dad-joke
 
 Vet du vad som är binärens favoritdryck?

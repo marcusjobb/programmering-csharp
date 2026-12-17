@@ -180,6 +180,8 @@ if (DateTime.Today > new DateTime(2026, 9, 1))
     Console.WriteLine("Hösttermin har börjat");
 ```
 
+Verkar datum krångligt? Det är det, även för proffs. Skyll på skottåren.
+
 ## TL;DR
 
 Använd `DateTime` för tidsstämplar och händelser. Använd `DateOnly` när du bara bryr dig om datumet, `TimeOnly` för klockslag. Beräkna tidsskillnader med `TimeSpan`. Formatera med `.ToString("yyyy-MM-dd")`.

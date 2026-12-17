@@ -87,6 +87,8 @@ builder.Services.AddDbContext<AppContext>(options =>
 
 En kontext per databas, injicerad där den behövs. Låt aldrig en kontext försöka prata med en databas den inte äger.
 
+Lösenord i koden och koden på GitHub? Oh noes! Håll dem i konfigurationen och utanför repot.
+
 ## Obligatorisk dad-joke
 
 Varför är DbContext så bra på gym?

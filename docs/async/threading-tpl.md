@@ -86,6 +86,8 @@ Parallel.ForEach(bilder, bild =>
 | Reagera på det snabbaste av flera | `Task.WhenAny` |
 | CPU-tung bearbetning av en samling | `Parallel.ForEach` / `Parallel.For` |
 
+Glöm inte att fler kockar inte alltid ger snabbare middag. Mät först.
+
 ## TL;DR
 
 `Task` (inte `Thread`) är standardverktyget för både asynkron väntan och parallellism i modern C#. `Task.WhenAll` kör flera väntande operationer samtidigt istället för i tur och ordning. `Parallel.ForEach` sprider CPU-tungt arbete över flera kärnor. Blanda inte ihop dem — det ena löser väntan, det andra löser beräkningskraft.

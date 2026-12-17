@@ -79,6 +79,8 @@ Lägg gärna in checklistan i ett PR-template så att alla i teamet följer samm
 
 ---
 
+Tänk på att det är koden som granskas, inte du. Alla skriver något knasigt ibland.
+
 ## Övningar
 
 1. Skapa ett PR-template för ett C#-projekt med checklistan från den här sidan.

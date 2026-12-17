@@ -67,6 +67,8 @@ Varje hanterare avgör själv: hantera det, eller skicka vidare till nästa län
 
 Strukturen — varje länk känner bara till nästa — påminner om en [länkad lista](../../../data-structures/linked-list.md). Skillnaden är att varje länk här också innehåller logik för *om* den ska hantera begäran eller skicka den vidare.
 
+Tänk kundtjänst: "det där får du ta med min kollega". Fast här kommer du faktiskt fram.
+
 ## TL;DR
 
 Chain of Responsibility skickar en begäran genom en kedja av hanterare där var och en avgör själv om den hanterar den eller skickar den vidare — nya hanterare läggs till utan att ändra befintliga.

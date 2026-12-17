@@ -278,6 +278,8 @@ Tumregel: rita **ER-diagram när du designar databasen**, och **klassdiagram nä
 - **Glömt minimum.** Att bara rita kråkfot ("många") säger inget om noll är tillåtet. Bestäm om det ska vara ring eller streck — det avgör `NOT NULL`.
 - **Metoder i ER-diagrammet.** `BeräknaTotal()` hör hemma i klassdiagrammet, inte här.
 
+Glöm inte att rita innan du skapar tabellerna. Att flytta ett streck är gratis, att flytta data är det inte.
+
 ## Övning
 
 Rita ett ER-diagram för ett bibliotek med entiteterna `Låntagare`, `Lån`, `Exemplar` och `Bok`:

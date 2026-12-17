@@ -172,6 +172,8 @@ Console.WriteLine(query.ToQueryString());   // visar exakt SQL utan att köra fr
 
 Praktiskt när en fråga är långsam och du behöver se vad EF Core faktiskt skickar till databasen, utan att slå på loggning för hela appen.
 
+Tänk på att frågan inte går iväg förrän du ber om svaret. Bygg klart först.
+
 ## Obligatorisk dad-joke
 
 Varför är LINQ så bra på dejting?

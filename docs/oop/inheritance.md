@@ -272,6 +272,8 @@ namespace Game;
 public class Character { }
 ```
 
+La du märke till hur lite kod den nya klassen behövde? Det mesta får den hemifrån.
+
 ## Obligatorisk dad-joke
 
 Varför älskar programmerare arv?

@@ -113,6 +113,8 @@ Välj `List<T>` när du:
 
 ---
 
+Tänk skattjakt: varje lapp säger bara var nästa lapp ligger.
+
 ## Vanliga misstag
 
 - **Tappa noder**: vid dubbel-länkning måste du uppdatera både `Next` och `Previous`, annars skapar du noder som aldrig nås.

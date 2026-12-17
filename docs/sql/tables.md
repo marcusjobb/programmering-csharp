@@ -107,3 +107,5 @@ Tabeller är byggstenen i en relationsdatabas. Genom att strukturera data i rade
 ### TL;DR
 
 En tabell = rader + kolumner. `CREATE TABLE` skapar den, `INSERT` lägger till data, `SELECT` hämtar den, `ALTER TABLE` ändrar strukturen, `DROP TABLE` tar bort den helt. Främmande nycklar kopplar ihop tabeller utan att du behöver duplicera data.
+
+Har du gjort en tabell i ett kalkylark? Då har du redan tänket, nu får det bara lite striktare regler.

@@ -60,3 +60,5 @@ div {
 ```
 
 Den här CSS-isoleringen är unik för Blazor jämfört med vanlig webbutveckling — ingen risk att en klass i en komponent råkar krocka med en likanämnd klass någon annanstans i appen.
+
+Tänk legobitar: bygg en gång, använd var du vill.

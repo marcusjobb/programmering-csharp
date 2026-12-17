@@ -59,6 +59,8 @@ Console.WriteLine(ljus.AktuellFärg);   // Grön
 
 Varje tillstånd vet själv vilket tillstånd som kommer härnäst — `Trafikljus` behöver aldrig en `switch` som räknar upp alla övergångar.
 
+La du märke till att den stora `switch`-satsen bara... försvann?
+
 ## TL;DR
 
 State flyttar tillståndsberoende beteende till egna klasser — en per tillstånd — istället för en stor `switch` upprepad överallt objektet används. Övergångarna blir en del av varje tillstånds egen kod.

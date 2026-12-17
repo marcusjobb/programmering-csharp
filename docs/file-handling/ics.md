@@ -174,6 +174,8 @@ Så gå vidare och utforska den spännande världen av ICS-filer och skapa dina 
 
 - ICS: ICS (iCalendar) är ett filformat för att lagra och dela kalenderhändelser och schema mellan olika kalenderapplikationer och plattformar.
 
+Skapa en händelse och öppna filen i din egen kalender. Dyker den upp? Hur coolt som helst!
+
 ## Obligatorisk Dad-joke
 
 Varför var julkalendern orolig?

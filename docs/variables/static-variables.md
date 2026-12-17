@@ -123,6 +123,8 @@ Föredra att returnera värden från metoder framför att lagra dem i statiska v
 
 **Statiska variabler lever hela programmets livstid.** De rensas inte när ett objekt förstörs — de finns kvar tills programmet avslutas.
 
+Tänk anslagstavlan i korridoren: alla ser samma, och alla påverkas när någon ändrar.
+
 ## TL;DR
 
 Statiska variabler tillhör klassen, inte instansen — alla objekt delar på samma värde. Använd dem för delad konfiguration, räknare och hjälpmetoder. Undvik att lagra föränderligt tillstånd i dem utan genomtänkt anledning.

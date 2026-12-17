@@ -126,6 +126,8 @@ x=7, y=3
 - `ref` krävs vid *både* definition och anrop
 - Fungerar med value types (`int`, `struct`) — ger faktisk referenssemantik
 
+Skickar du en kopia av nyckeln eller hela nyckelknippan? Tänk efter före.
+
 ## TL;DR
 
 `ref` = skicka originalvariabeln. Metoden kan läsa och ändra den. Använd sparsamt — föredra returvärden.

@@ -255,6 +255,8 @@ Total omsättning: 26 700,00 kr
 Obetald: 2
 ```
 
+Tänk på att bara för att du kan hänga på allt möjligt på `string` så måste du inte.
+
 ## TL;DR
 
 ```csharp

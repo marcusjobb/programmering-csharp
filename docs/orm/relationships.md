@@ -258,6 +258,8 @@ public class Student
 
 Bryt loopen med `[JsonIgnore]` på den sida du inte behöver i just det svaret, eller — bättre i en riktig API — mappa till en DTO som bara innehåller det klienten faktiskt ska se.
 
+Snurrigt med alla "många"? Säg det högt: en författare har många böcker, en bok har en författare. Sen kommer koden.
+
 ## Obligatorisk dad-joke
 
 Varför var många-till-många-relationen så eftertraktad på festen?

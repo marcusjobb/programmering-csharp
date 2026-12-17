@@ -142,6 +142,8 @@ void UpdateData(List<int> data, int value)
 
 Håll lås-block så korta som möjligt.
 
+Tänk toalettnyckeln på en bensinmack: en i taget, och lämna tillbaka den direkt efteråt.
+
 ## TL;DR
 
 ```csharp

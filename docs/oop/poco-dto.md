@@ -215,6 +215,8 @@ Tar man idén ett steg längre och separerar läsningar och skrivningar i hela a
 | **Livstid** | Länge (används i hela appen) | Kort (skapas för en request/response) |
 | **Källa** | Databasen, affärslagret | Domänklassen (mappas från den) |
 
+Tänk på en DTO som ett paket: packa bara det mottagaren ska få. Lösenordet stannar hemma!
+
 ## Obligatorisk dad-joke
 
 Varför gick DTO:n aldrig ut på en lång resa?

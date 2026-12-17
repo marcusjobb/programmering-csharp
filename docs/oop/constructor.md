@@ -174,6 +174,8 @@ Console.WriteLine($"X={p.X}, Y={p.Y}");  // X=3, Y=7
 
 > **✨ C# 12 — Primary constructors:** Kortare och tydligare när konstruktorn bara sätter properties. Fungerar på vanliga klasser och structs — inte bara records.
 
+Glöm inte att konstruktorn är dörrvakten: släpp aldrig in ett halvfärdigt objekt.
+
 ## TL;DR
 
 | Variant | Syntax | Används när |

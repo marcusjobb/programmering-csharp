@@ -96,6 +96,8 @@ catch
 
 ---
 
+Vad har vi lärt oss? Allt eller inget. Inga pengar som försvinner halvvägs.
+
 ## Träna vidare
 
 | Resurs | Vad |

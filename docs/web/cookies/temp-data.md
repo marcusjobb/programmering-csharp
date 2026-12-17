@@ -59,6 +59,8 @@ Och här är hur du kan använda TempData i en view:
 <p>@TempData["Message"]</p>
 ```
 
+En lapp på kylskåpet som slängs så fort någon läst den.
+
 ## Obligatorisk Dad-joke
 
 Varför hade cookien svårt att sova?

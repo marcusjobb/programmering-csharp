@@ -14,3 +14,5 @@ Några användbara verktyg för att underlätta utvecklingen av C#-program:
 3. [Webbtjänster](web-services/index.md) — anteckningsverktyg, Miro, Goblin Tools och kommunikationsverktyg som du möter under utbildningen
 
 Genom att använda dessa verktyg kan du öka din produktivitet och förbättra kvaliteten på din kod. Det är viktigt att välja verktyg som bäst passar dina behov och att utforska och använda dem på rätt sätt.
+
+Du behöver inte installera allt på en gång. Börja med en editor och Git.

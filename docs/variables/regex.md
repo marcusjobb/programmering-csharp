@@ -92,6 +92,8 @@ public partial class Validering
 bool ärGiltigt = Validering.PostnummerRegex().IsMatch("412 63");
 ```
 
+Ser mönstret ut som om någon somnat på tangentbordet? Ta det en bit i taget. Ingen läser regex i ett svep.
+
 ## TL;DR
 
 `Regex.IsMatch` testar om text matchar ett mönster, `Regex.Match`/`Matches` plockar ut matchningar (namngivna grupper är läsbarast), `Regex.Replace` byter ut matchande text. Använd `@"..."` för mönstret, och `[GeneratedRegex]` när samma mönster körs ofta.

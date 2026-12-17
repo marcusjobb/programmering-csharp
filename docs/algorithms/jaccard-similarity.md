@@ -81,6 +81,8 @@ Console.WriteLine(likhet);   // 0.5
 
 Jaccard bryr sig bara om **förekomst**, inte om **frekvens** eller **ordning**. "Kunden köpte 10 st Skor" och "kunden köpte 1 st Skor" räknas identiskt — bägge har bara "Skor" i sin mängd. Behöver du väga in hur *mycket* av något, är Jaccard fel verktyg; titta då på cosinus-likhet med viktade vektorer istället.
 
+Så nu kan du räkna ut hur lika din och din kompis spellista är. Vetenskapligt!
+
 ## TL;DR
 
 Jaccard-similaritet mäter hur lika två mängder är: gemensamma element delat på totalt unika element, ett tal mellan 0 och 1. Trivialt att implementera med `HashSet<T>.IntersectWith`/`UnionWith` — och förvånansvärt användbart för enkla rekommendationer och dubblettdetektering.

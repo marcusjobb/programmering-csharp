@@ -106,6 +106,8 @@ Console.WriteLine(allCategories.Count);     // 4
 Console.WriteLine(allCategories[^1]);       // Övrigt
 ```
 
+Färre ord, samma samling. Sånt gillar vi.
+
 ## TL;DR
 
 | Syntax | Vad den gör |

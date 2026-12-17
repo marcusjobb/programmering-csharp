@@ -117,6 +117,8 @@ int  Compute(int x) => x * 2;
 void Compute(int x) { }       // ERROR
 ```
 
+Du har redan använt det: `Console.WriteLine` tar emot både text, tal och sant eller falskt utan att klaga.
+
 ## TL;DR
 
 Samma metodnamn, olika parametrar. C# väljer version baserat på argumenten. Logiken för "det grundliga" bör ligga i en version — övriga anropar den.

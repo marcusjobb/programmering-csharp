@@ -95,6 +95,8 @@ Path-klassen i C# är ett användbart verktyg för hantering av sökvägar till 
 
 Path-klassen i C# erbjuder verktyg för att hantera sökvägar till filer och mappar. Den gör det möjligt att slå ihop sökvägar, ändra filändelser, extrahera filnamn och utföra andra operationer relaterade till hantering av sökvägar. Path-klassen är användbar för att skapa robusta applikationer som arbetar med filsystemet.
 
+Glöm det där med att klistra ihop snedstreck för hand. `Path.Combine` gör det, och klagar aldrig.
+
 ## Obligatorisk Dad-joke
 
 Varför gillar programmerare att ta promenader längs filsystemet?

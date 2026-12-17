@@ -36,3 +36,5 @@ CREATE TABLE IF NOT EXISTS users (
     PRIMARY KEY (id)
 );
 ```
+
+Glöm inte `WHERE` när du ändrar eller tar bort. Jo, jag tjatar. Med flit.

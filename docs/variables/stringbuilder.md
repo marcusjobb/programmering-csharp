@@ -113,6 +113,8 @@ string joined = string.Join(", ", words);
 Console.WriteLine(joined);  // ett, två, tre
 ```
 
+Några få `+` gör ingenting. Tusen i en loop, då börjar det märkas.
+
 ## TL;DR
 
 Strängar är oföränderliga — sammanslagning med `+` i loopar är ineffektivt. `StringBuilder` bygger strängen i en buffert och skapar ett enda objekt när du anropar `.ToString()`. Använd det i loopar. Använd interpolation för enkla fall.

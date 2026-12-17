@@ -174,6 +174,8 @@ Fråga dig:
 
 Det tar fem minuter. Det sparar timmar av debugging.
 
+Fastnar du så rita. Prickar och streck på en servett räcker långt.
+
 ## TL;DR
 
 | Algoritm | Datastruktur | Hittar | Kanter |

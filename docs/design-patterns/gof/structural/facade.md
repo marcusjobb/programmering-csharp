@@ -44,6 +44,8 @@ db.SparaKund("INSERT INTO Kunder ...");   // Anroparen ser bara ETT anrop
 
 Du har redan sett det här mönstret i praktiken — `DbContext` i [Entity Framework](../../../orm/index.md) *är* en facade framför hela ADO.NET:s anslutnings- och kommandologik.
 
+En knapp på kaffeautomaten, och bakom luckan händer femton saker som du slipper.
+
 ## TL;DR
 
 Facade samlar interaktionen med ett komplext subsystem bakom ett litet, enkelt gränssnitt — subsystemets komplexitet finns kvar, men bara facaden behöver känna till den.

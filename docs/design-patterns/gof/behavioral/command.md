@@ -72,6 +72,8 @@ fjärr.ÅngraSenaste();                          // Lampan är av
 
 `Action` och `Func<T>` är lättviktiga versioner av samma idé — ett anrop paketerat som ett värde du kan skicka runt, lagra i en lista och köra senare, utan en fullständig klasshierarki.
 
+Tänk beställningslappen på en restaurang: den går att köa, spara och riva.
+
 ## TL;DR
 
 Command gör en begäran till ett objekt istället för ett direkt metodanrop — det gör den möjlig att köa, logga och ångra. `Action`/`Func<T>` är .NETs lättviktiga motsvarighet för enklare fall.

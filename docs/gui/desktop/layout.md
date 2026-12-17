@@ -37,3 +37,5 @@ Vanligt mönster: en meny till vänster (`Left`) och ett innehållsområde som f
 Sätts i Properties-panelen under **Anchor** — klicka på pilarna i det lilla diagrammet.
 
 `Dock` och `Anchor` löser besläktade men olika problem: `Dock` bestämmer var en kontroll sitter i förhållande till sin container just nu, `Anchor` bestämmer hur den *reagerar* när containerns storlek ändras senare. En docked kontroll behöver sällan en anchor-inställning — den fyller redan sin kant oavsett storlek.
+
+Dra i fönstrets hörn och se vad som händer. Flyger knapparna all världens väg? Lugnt, justera `Anchor` och prova igen.

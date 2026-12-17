@@ -118,6 +118,8 @@ for (int i = 0; i < 5; i++)
 }
 ```
 
+Kasta några tärningar i koden och se vad som händer. Perfekt ursäkt för att bygga ett spel.
+
 ## TL;DR
 
 `Random.Shared.Next(min, max)` för enkel slump — övre gränsen exkluderas. Skapa en enda instans och återanvänd den. Sätt ett seed om du vill ha reproducerbara resultat.

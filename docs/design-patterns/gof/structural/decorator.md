@@ -66,6 +66,8 @@ stream = new CryptoStream(stream, decryptor, CryptoStreamMode.Read);   // Wrappa
 
 Varje lager omsluter det förra och lägger till en egen funktion, precis som `SmsDecorator` gjorde ovan.
 
+Lager på lager, som när man klär sig i november.
+
 ## TL;DR
 
 Decorator wrappar ett objekt i ett annat objekt med samma interface, lägger till beteende, och skickar vidare — funktionalitet byggs upp genom att kombinera lager vid körning, inte genom en fast klasshierarki. `Stream`-wrappning i .NET är samma mönster.

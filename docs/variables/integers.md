@@ -69,6 +69,8 @@ Console.WriteLine(result);         // 3.5 — nu räknas det som decimaltal
 
 Delar du två heltal med `/` får du ett heltal tillbaka — decimaldelen trunkeras bort, den avrundas inte. Vill du ha ett exakt svar måste minst en av operanderna vara ett decimaltal (`double`/`decimal`), därav castningen ovan.
 
+Tänk bilens vägmätare: slår den i taket så börjar den om. Lurigt om det är ditt saldo.
+
 ## Obligatorisk dad-joke
 
 Varför blev `byte` orolig inför sin femtioförsta födelsedag?

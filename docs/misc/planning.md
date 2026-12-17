@@ -124,6 +124,8 @@ Det här kallas "API-first thinking" och ger renare, mer användbar kod.
 
 Svar på de tre frågorna klara → öppna editorn.
 
+Det tar emot att inte börja koda direkt, eller hur? Tio minuter med papper brukar spara en eftermiddag.
+
 ## TL;DR
 
 ```

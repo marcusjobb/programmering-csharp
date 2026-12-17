@@ -125,6 +125,8 @@ Outside: 5
 
 Vill du påverka originalet? Använd `ref` eller `out` — se respektive sida.
 
+Tänk bakform: formen är parametern, smeten du häller i är argumentet. Mumsig liknelse!
+
 ## TL;DR
 
 | | Syntax |

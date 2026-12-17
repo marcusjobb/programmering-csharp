@@ -239,6 +239,8 @@ classDiagram
     BankAccount --> Customer : ägs av
 ```
 
+Det behöver inte bli snyggt. En servett och tre rutor har startat många bra program.
+
 ## TL;DR
 
 UML-klassdiagram = ritning av klasser. Rita den innan du kodar — inte efter.

@@ -50,6 +50,8 @@ Lägg märke till skillnaden mot en riktig matris: inre loopens gräns är `tria
 
 Om alla rader **ska** vara lika långa — ett rutnät, ett schackbräde, en bild — välj den [tvådimensionella arrayen](two-dimensional-arrays.md). Den är enklare att skapa, enklare att loopa igenom, och kompilatorn hjälper dig undvika buggar där rader råkar bli olika långa av misstag. Jagged array är rätt val bara när radlängden faktiskt **ska** variera som en del av datan du representerar.
 
+Tänk bokhylla där varje hyllplan får vara olika långt. Snyggt? Nej. Praktiskt? Ibland.
+
 ## TL;DR
 
 | Vad | Syntax |

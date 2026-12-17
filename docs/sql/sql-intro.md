@@ -114,6 +114,8 @@ FROM customers;
 
 ---
 
+Läs en fråga högt så märker du att den nästan är engelska. Det är halva hemligheten.
+
 ## Träna vidare
 
 | Resurs | Vad |

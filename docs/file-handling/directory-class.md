@@ -6,7 +6,7 @@ nav_order: 30
 ---
 # Directory-klassen
 
-Välkommen till en fantastisk artikel om Directory-klassen i C#! Vi kommer att utforska denna kraftfulla klass och lära oss hur den kan hjälpa oss att hantera kataloger och filer på ett smidigt sätt. Häng med, det här blir superkul!
+Har du någonsin skapat mappar för hand, en efter en, och tänkt att datorn borde kunna göra det själv? Det kan den. Vi tittar på Directory-klassen i C#.
 
 
 ## TL;DR

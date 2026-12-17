@@ -117,6 +117,8 @@ Checklista för AI-kod
 
 Tre nej på listan → kasta det och försök igen med bättre instruktioner.
 
+Glöm inte: kan du inte förklara raden så är den inte din ännu. Fråga, testa, ta reda på.
+
 ## TL;DR
 
 - AI svarar på frågan du ställde — du ansvarar för att ställa rätt fråga

@@ -148,6 +148,8 @@ bool exists = name.Contains("Kalle"); // O(1)
 
 ---
 
+Har du slagit upp ett ord i en pappersordbok? Du öppnade mitt i och bläddrade åt rätt håll. Binär sökning, utan att du visste om det.
+
 ## Vanliga misstag
 
 - **Glömmer att sortera** innan binär sökning — resultatet är odefinierat.

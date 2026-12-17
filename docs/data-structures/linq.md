@@ -246,6 +246,8 @@ foreach (var (l, r) in full)
 | `FullJoin` | Alla rader från båda sidor, oavsett matchning |
 | `GroupJoin` | Vänster sida med en grupp av matchande rader från höger |
 
+Glöm inte att frågan inte körs förrän du ber om svaret. Lurigt första gången, grymt sen.
+
 ## TL;DR
 
 LINQ = deklarativt arbete med samlingar. `Where` filtrerar, `Select` transformerar, `OrderBy` sorterar, aggregatmetoderna räknar ihop. Kedja metoderna för läsbar, kompakt kod. Kom ihåg `ToList()` när du vill ha ett fast resultat.

@@ -4,7 +4,7 @@ description: "Ett pluginsystem för att lägga till nya funktioner till en appli
 parent: Interfaces
 nav_order: 10
 ---
-Jag har skapat en artikel baserad på den givna mallen. Här är den:
+Har du installerat ett tillägg i webbläsaren eller en mod till ett spel? Då har du redan använt plugins. Nu bygger vi ett eget system.
 
 # Exempel på Pluginsystem med interfaces
 
@@ -217,6 +217,8 @@ Detta är ett grundläggande exempel på hur man kan implementera ett pluginsyst
 
 projekt och referera till PluginTemplate-projektet. När du kör PluginManager-applikationen kommer den att ladda och exekvera de tillgängliga plugins som finns i mappen du har angett.
 
+Coolt va? Programmet kan lära sig nya trick utan att du öppnar det och skriver om.
+
 ## Sammanfattning
 
 I denna artikel har vi utforskat hur man kan implementera ett pluginsystem med hjälp av interfaces i C#. Vi har diskuterat fördelar och begränsningar med pluginsystem och gett exempel på användningsområden. Vi har också sett ett kodexempel som visar hur man kan bygga ett pluginsystem med en PluginTemplate och PluginManager. Genom att använda interfaces kan vi skapa en modulär och flexibel applikationsarkitektur som enkelt kan utökas med nya plugins.
@@ -248,4 +250,4 @@ Här är några källor som du kan utforska för att få mer information om ämn
 - [Creating a Plugin System in C#](https://www.c-sharpcorner.com/article/creating-a-plugin-system-in-c-sharp/)
 - [Creating a Plugin System in C# - CodeProject](https://www.codeproject.com/Articles/11805/Creating-a-Plugin-System-in-C)
 
-Jag hoppas att du har haft en trevlig läsning och att du känner dig inspirerad att utforska och implementera pluginsystem i dina egna C#-projekt. Lycka till och fortsätt utforska den fantastiska världen av programmering!
+Nu är det din tur: skriv ett eget litet plugin och se om programmet hittar det. Dyker det upp? Då får du se riktigt nöjd ut.

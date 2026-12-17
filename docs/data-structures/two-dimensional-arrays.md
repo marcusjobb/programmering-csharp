@@ -82,6 +82,8 @@ bool RadVinner(char[,] bräde, int rad)
 
 Samma mönster upprepas för kolumner (`bräde[0, kol] == bräde[1, kol] == bräde[2, kol]`) och de två diagonalerna (`bräde[0,0]/[1,1]/[2,2]` respektive `bräde[0,2]/[1,1]/[2,0]`) — åtta kontroller totalt, alla samma idé: tre celler, samma markering, ingen av dem tom.
 
+Coolt va, ett helt spelbräde i en variabel.
+
 ## TL;DR
 
 | Vad | Syntax |

@@ -72,6 +72,8 @@ scoreBoard.RegistreraPoäng(100);   // Ny highscore: 100
 
 `event` är Observer-mönstret inbyggt i språket — `+=` prenumererar, `Invoke` (eller det implicita anropet) notifierar alla prenumeranter. Varje knapp-klick (`Button.Click`) du någonsin hanterat i .NET är exakt det här mönstret.
 
+Prenumerera, få en plopp när något händer. Du slipper fråga "har det hänt något?" var femte sekund.
+
 ## TL;DR
 
 Observer skapar ett en-till-många-beroende: när ett objekt ändras notifieras alla som prenumererar, utan att objektet behöver känna till exakt vilka de är. C#s `event`-nyckelord *är* Observer-mönstret, inbyggt i språket.

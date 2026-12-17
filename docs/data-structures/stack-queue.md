@@ -199,6 +199,8 @@ void BFS(TreeNode rot)
 
 ---
 
+Stacken är tallrikshögen i skåpet, kön är kön på ICA. Tränger du dig i den ena blir det dålig stämning.
+
 ## Vanliga misstag
 
 - **Anropa `Pop`/`Dequeue` på en tom samling**: kastar `InvalidOperationException`. Använd `TryPop`/`TryDequeue` när du inte är säker.

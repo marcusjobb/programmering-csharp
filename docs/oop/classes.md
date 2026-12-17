@@ -372,6 +372,8 @@ Samma begrepp går under flera namn i olika sammanhang och böcker. Här är de 
 
 Fastnar du på ett ord i en artikel eller ett annat lärmedel — det är troligen ett av dessa, bara en annan författares val av ord för samma sak.
 
+Tänk pepparkaksform: klassen är formen, objekten är kakorna. En form, hur många kakor du vill.
+
 ## Obligatorisk dad-joke
 
 Varför ville objektet inte gå på festen?

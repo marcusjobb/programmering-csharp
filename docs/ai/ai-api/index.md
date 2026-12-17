@@ -34,3 +34,5 @@ string apiKey = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
 ```
 
 Lägg nyckeln i en miljövariabel eller använd `dotnet user-secrets` under utveckling.
+
+En läckt nyckel på GitHub är en inbjudan att shoppa på ditt kort. Oh noes! Håll den utanför koden, så slipper vi lösa det sen.

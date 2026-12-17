@@ -244,6 +244,8 @@ var t2 = t with { Amount = 1000 };   // kopia med ett ändrat värde, originalet
 
 En `record` är immutable som standard — samma idé som `init`, men för hela objektet på en gång. Se [Records, structs och klasser](records-structs-classes.md) för hela jämförelsen.
 
+Vad har vi lärt oss? Godisskålen står framme, men det är du som delar ut.
+
 ## Obligatorisk dad-joke
 
 Varför älskar programmerare inkapsling?

@@ -15,6 +15,8 @@ I C# bygger alla villkor på ett **bool-uttryck**: ett uttryck som antingen är 
 
 ---
 
+Vi börjar lätt med ett enda villkor, och bygger på efterhand.
+
 ## if — enklaste formen
 
 `if` är det enklaste sättet att ställa en fråga i kod. Om villkoret är sant körs blocket inuti klamrarna. Om det är falskt händer ingenting och programmet fortsätter vidare.

@@ -29,6 +29,8 @@ Lite kuriosa innan du går vidare: objektorienterad programmering är äldre än
 
 C#, som du läser om i den här boken, kom 2000 och tog samma grundidé vidare — se [Varför C# ser ut som det gör](../basics/csharp-origin.md) för hur C# specifikt byggde vidare på Javas och andra språks lärdomar.
 
+Så när du skriver en klass står du på ganska gamla axlar.
+
 ## TL;DR
 
 OOP föddes i Norge (Simula, 1967), fick sitt namn i Kalifornien (Smalltalk, 1970-tal), spreds brett via C++ (1979) och Java (1995) — och C# är ett av de senaste stegen i samma över 50 år långa linje.

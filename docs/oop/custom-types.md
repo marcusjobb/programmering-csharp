@@ -167,6 +167,8 @@ Console.WriteLine($"{boiling} = {fahrenheit}");   // 100.0 °C = 212.0 °F
 
 ---
 
+Tänk på den som läser efter dig: betyder `+` något självklart för din typ? Annars skriv en metod.
+
 ## TL;DR
 
 Skapa en `struct` (eller `record struct` för värdesemantik) med:

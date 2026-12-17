@@ -59,6 +59,8 @@ foreach (var shape in shapes)
 
 Båda tvingar subklasser att implementera vissa medlemmar, men de skiljer sig på en viktig punkt: en abstrakt klass kan innehålla **delad, färdig kod** utöver de abstrakta metoderna, ett interface kan inte innehålla någon implementation alls. Behöver dina subklasser dela på faktisk logik (inte bara ett gemensamt kontrakt), och räcker det med att ärva från en enda basklass, är abstrakt klass ofta rätt val. Behöver du att helt orelaterade klasser ska kunna lova samma kontrakt — en `Circle` och en helt annan typ av objekt som råkar också ha en area — är ett interface flexiblare, eftersom en klass kan implementera flera interfaces men bara ärva från en klass.
 
+"En form" går inte att rita, men en cirkel gör det. Precis därför får `Shape` vara abstrakt.
+
 ## Obligatorisk dad-joke
 
 Varför fick den abstrakta klassen aldrig gå på egen hand?

@@ -109,6 +109,8 @@ static bool Logga(Exception ex)
 
 Undantaget bubblar vidare, men du har loggat det. Använd sparsamt — det är ett trick, inte ett mönster för vardagsbruk.
 
+Coolt va? Du kan säga "det här felet, men bara när...".
+
 ## TL;DR
 
 `when` filtrerar ett `catch`-block på ett villkor — matchar inte villkoret körs blocket aldrig och undantaget bubblar vidare med stacktracen intakt. Bättre än att fånga och kasta vidare, och gör det möjligt att ha flera `catch`-block för samma exception-typ.

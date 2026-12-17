@@ -42,6 +42,8 @@ Från och med **.NET 5** (2020) tog Microsoft bort "Core" ur namnet, för att ma
 
 Allt du bygger idag ska vara **.NET** (tidigare "Core") — versionsnumret räcker, ordet "Core" behövs inte längre. Ser du ett gammalt projekt riktat mot ".NET Framework 4.x" vet du nu varför: det är från innan omstarten, låst till Windows, och kommer inte få fler språkfunktioner.
 
+Förvirrad? Det är inte du, det är namnen.
+
 ## TL;DR
 
 .NET Framework = det gamla, Windows-bundna spåret, avslutat vid 4.8. .NET Core → .NET 5+ = omstarten, cross-platform, det som gäller idag. "Core" i namnet är historia sedan .NET 5.

@@ -72,3 +72,5 @@ Så sammanfattningsvis, stacken är som en hög med pappersark där vi snabbt ka
 | Värde            | En bit av information som lagras i en variabel.                                                   |
 | Värdestyp        | En typ som lagrar ett värde.                                                                      |
 | Variabel         | En behållare som används för att lagra data.                                                      |
+
+Snurrigt med stack och heap? Det räcker att ha hört talas om dem än så länge.

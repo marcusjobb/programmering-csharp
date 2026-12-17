@@ -278,6 +278,8 @@ Exakt hur "publikt" fungerar skiljer sig mellan leverantörerna, men *diagrammet
 - **Blandade detaljnivåer.** Varje patchkabel i ett diagram och "molnet" som en enda ruta i ett annat. Bestäm vad läsaren behöver veta.
 - **Inaktuellt diagram.** Ett nätverksdiagram som inte stämmer är farligare än inget, eftersom någon kommer att lita på det. Uppdatera när du ändrar regler eller subnät.
 
+"Internet ligger nere!" Med en ritning framför dig vet du åtminstone var du ska börja leta.
+
 ## Övning
 
 Rita en molnmiljö för en skolans bokningsapp med ett virtuellt nätverk `10.1.0.0/16`:

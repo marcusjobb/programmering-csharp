@@ -31,6 +31,8 @@ Design är lika mycket vad man **inte** gör som vad man gör. Ett par exempel d
 
 Det här mönstret har fortsatt långt efter 2000. Många funktioner i C#-historiken — pattern matching, records, nullable reference types — är svar på problem andra språk (Scala, F#, Kotlin) redan löst, anpassade till C#:s syntax. Se [Språkhistorik](language-history.md) för en version-för-version-lista.
 
+Så nästa gång någon säger att C# "bara är Java", kan du le lite och berätta en längre historia.
+
 ## TL;DR
 
 C# är inget urspråk — det är ett medvetet destillat: C/C++:s syntax, Javas hanterade körningsmodell, Delphis properties, och en löpande ström av lärdomar från andra språk som fortsätter än idag.

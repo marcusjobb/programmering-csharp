@@ -125,6 +125,8 @@ app.MapGet("/api/produkter/{id}", (int id) =>
 record Product(int Id, string Name, decimal Price);
 ```
 
+La du märke till att du fick en hel testsida nästan gratis? Hur coolt som helst!
+
 ## Development eller alltid?
 
 Internt API som bara ni använder — visa bara i Development:

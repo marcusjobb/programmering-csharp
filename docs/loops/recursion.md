@@ -95,6 +95,8 @@ Ingen kod är fel — men de har olika prestandaegenskaper. Rekursion är ofta d
 - Sök- och sorteringsalgoritmer som delar upp problemet (se [Sökalgoritmer](../data-structures/search-algorithms.md))
 - Matematiska definitioner som redan är rekursiva (fakultet, Fibonacci, största gemensamma delare)
 
+Snurrar det? Bra, då är du på rätt plats. Rita anropen som en hög tallrikar och plocka av dem en i taget.
+
 ## Obligatorisk dad-joke
 
 Varför gick funktionen till terapeuten?

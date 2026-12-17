@@ -52,6 +52,8 @@ Varje `With...`-metod returnerar `this`, vilket gör att anropen kan kedjas. Ord
 
 `StringBuilder` (se [StringBuilder](../../../variables/stringbuilder.md)) är ett builder-mönster för strängar — bygg upp innehållet steg för steg, hämta resultatet med `.ToString()` när du är klar, istället för att skapa massor av mellanliggande strängar.
 
+Som att beställa en hamburgare: extra ost, ingen lök, klart.
+
 ## TL;DR
 
 Builder bryter ner konstruktionen av ett komplext objekt i namngivna, kedjebara steg — läsbarare och säkrare än en lång positionsberoende konstruktor.

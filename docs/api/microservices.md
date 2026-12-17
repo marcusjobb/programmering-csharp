@@ -81,6 +81,8 @@ Det låter mer skalbart, men priset betalas direkt: nätverksanrop kan misslycka
 
 Tumregeln de flesta erfarna utvecklare landar på: **börja med en monolit.** Dela upp den i microservices först när du faktiskt känner smärtan av att den är en enda enhet — olika delar som behöver skalas olika mycket, olika team som krockar i samma kodbas. Att dela upp för tidigt kostar komplexitet du inte har nytta av än.
 
+Tänk på det innan du delar upp: två tjänster som måste pratas vid hela tiden är oftast en tjänst som råkat gå isär.
+
 ## Obligatorisk dad-joke
 
 Varför gick microservicen i terapi ensam, utan de andra tjänsterna?

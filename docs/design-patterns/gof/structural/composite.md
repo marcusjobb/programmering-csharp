@@ -54,6 +54,8 @@ grupp.Draw();   // Ritar alla fyra cirklarna, oavsett nästlingsdjup
 
 Anroparen skriver `grupp.Draw()` en gång — den bryr sig aldrig om huruvida `grupp` innehåller enstaka objekt eller djupt nästlade undergrupper.
 
+Ryska dockor, fast i kod.
+
 ## TL;DR
 
 Composite låter enskilda objekt och sammansättningar av objekt implementera samma interface, så att kod som använder dem aldrig behöver skilja på "ett objekt" och "en hel gren av trädet".

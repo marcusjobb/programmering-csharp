@@ -102,6 +102,8 @@ Constraints i SQL är kraftfulla verktyg som används för att begränsa datan i
 - Foreign Key: Värde i en tabell som är kopplat till ett värde i en annan tabell för att skapa relationer och referenser.
 - Dataintegritet: Säkerställer att datan i en databas är korrekt och konsekvent.
 
+Tänk dörrvakt: hellre ett nej vid insättningen än skräpdata som du hittar ett halvår senare.
+
 ## Obligatorisk Dad-joke
 
 Varför gillar databaser att festa?
