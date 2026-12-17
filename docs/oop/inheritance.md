@@ -2,7 +2,7 @@
 title: "Arv"
 description: "Arv (inheritance) låter dig bygga nya klasser som återanvänder kod från befintliga klasser — utan att kopiera den."
 parent: "Objektorienterad programmering (OOP)"
-nav_order: 22
+nav_order: 80
 ---
 
 # Arv

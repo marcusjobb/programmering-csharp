@@ -2,7 +2,7 @@
 title: "Grunderna — for, while, do-while"
 description: "Tänk dig att du ska skriva ut räknetabellen för 3. Du skulle kunna skriva tio separata Console.WriteLine-rader. Men vad händer när du behöver 100 rader?…"
 parent: "Loopar"
-nav_order: 10
+nav_order: 20
 ---
 
 # Grunderna — for, while, do-while

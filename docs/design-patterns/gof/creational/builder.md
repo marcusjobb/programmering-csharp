@@ -2,7 +2,7 @@
 title: Builder
 description: "Ett objekt med många valfria delar blir snabbt en konstruktor med för många parametrar — svårt att läsa, lätt att kasta om argument i fel ordning av…"
 parent: "Skapande mönster (Creational)"
-nav_order: 30
+nav_order: 20
 ---
 
 # Builder

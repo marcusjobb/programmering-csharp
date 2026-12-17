@@ -2,7 +2,7 @@
 title: "INSERT"
 description: "INSERT lägger till rader. Om kolumnlistor, standardvärden, NOT NULL och flera rader på en gång."
 parent: "SQL-kommandon"
-nav_order: 80
+nav_order: 100
 ---
 
 # INSERT: lägg till rader

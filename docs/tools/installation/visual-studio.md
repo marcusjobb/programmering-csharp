@@ -2,7 +2,7 @@
 title: Visual Studio
 description: "Installera Visual Studio Visual Studio är ett IDE för C# och .NET. Det är främst den som används när man arbetar med C#."
 parent: Installation
-nav_order: 40
+nav_order: 30
 ---
 # Visual Studio installation
 

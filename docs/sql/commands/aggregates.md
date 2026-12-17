@@ -2,7 +2,7 @@
 title: "Aggregatfunktioner"
 description: "COUNT, SUM, AVG, MIN och MAX gör många rader till ett värde. Om skillnaden mellan COUNT(*) och COUNT(kolumn)."
 parent: "SQL-kommandon"
-nav_order: 40
+nav_order: 50
 ---
 
 # Aggregatfunktioner: många rader blir ett värde

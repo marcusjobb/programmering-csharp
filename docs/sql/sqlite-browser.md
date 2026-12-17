@@ -2,7 +2,7 @@
 title: DB Browser for SQLite
 description: "Installera och använd DB Browser for SQLite — det visuella verktyget för att se och redigera .db-filer på Windows, Mac och Linux."
 parent: SQL
-nav_order: 3
+nav_order: 50
 ---
 
 # DB Browser for SQLite

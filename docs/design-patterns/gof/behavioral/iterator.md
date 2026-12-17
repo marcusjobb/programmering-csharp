@@ -2,7 +2,7 @@
 title: Iterator
 description: "Du vill gå igenom elementen i en samling en i taget, utan att den kod som gör det behöver veta om samlingen är en array, en länkad lista eller ett träd…"
 parent: "Beteendemönster (Behavioral)"
-nav_order: 30
+nav_order: 40
 ---
 
 # Iterator

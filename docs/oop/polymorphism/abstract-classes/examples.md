@@ -2,7 +2,7 @@
 title: Exempel — webscraper
 description: "En abstrakt klass med både färdig kod och abstrakta metoder — och en subklass som fyller i det som saknas."
 parent: Abstrakta klasser
-nav_order: 20
+nav_order: 10
 ---
 # Exempel — webscraper
 
@@ -93,7 +93,7 @@ var html = client.GetStringAsync(url).Result;
 var html = await client.GetStringAsync(url);
 ```
 
-En nätverksanrop är I/O, precis som en databasfråga (se [async i EF Core](../../../orm/linq-queries.md#async-är-standard-inte-ett-tillägg)) — `await` genom hela kedjan, inte `.Result` på en enda rad, är vad som faktiskt ger dig fördelen.
+En nätverksanrop är I/O, precis som en databasfråga (se [async i EF Core](../../../orm/queries.md#async-är-standard-inte-ett-tillägg)) — `await` genom hela kedjan, inte `.Result` på en enda rad, är vad som faktiskt ger dig fördelen.
 
 ## Obligatorisk dad-joke
 

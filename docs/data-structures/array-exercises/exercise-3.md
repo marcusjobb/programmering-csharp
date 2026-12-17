@@ -2,7 +2,7 @@
 title: Invertera en array
 description: "Skriv en metod som tar emot en array av strängar och inverterar ordningen på elementen i arrayen. Metoden ska returnera den resulterande inverterade…"
 parent: Array övningar
-nav_order: 50
+nav_order: 40
 ---
 # Invertera en array
 

@@ -2,7 +2,7 @@
 title: "CRUD-kodexempel"
 description: "Färdiga kodexempel för Create, Read, Update och Delete med Entity Framework Core mot SQL-databaser."
 parent: "SQL"
-nav_order: 58
+nav_order: 190
 ---
 
 # CRUD-kodexempel

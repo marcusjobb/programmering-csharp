@@ -9,7 +9,7 @@ school: Nion Education
 date: "2026-09-30"
 updated: "2026-09-30"
 parent: Loopar
-nav_order: 47
+nav_order: 100
 ---
 # Namngivna loopar
 

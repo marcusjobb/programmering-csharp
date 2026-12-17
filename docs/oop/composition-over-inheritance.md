@@ -2,7 +2,7 @@
 title: "Komposition över arv"
 description: "Arv modellerar \"är en\". Komposition modellerar \"har en\". När du blandar ihop beteenden som inte hänger ihop hierarkiskt, är komposition ofta den enklare vägen."
 parent: "Objektorienterad programmering (OOP)"
-nav_order: 50
+nav_order: 110
 ---
 
 # Komposition över arv

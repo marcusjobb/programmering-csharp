@@ -2,7 +2,7 @@
 title: Partial class
 description: "Med partial kan du dela upp definitionen av en klass i flera filer. Kompilatorn sätter ihop dem till en klass när koden byggs."
 parent: Objektorienterad programmering (OOP)
-nav_order: 36
+nav_order: 160
 ---
 # Partial class
 

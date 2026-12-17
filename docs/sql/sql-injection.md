@@ -2,7 +2,7 @@
 title: SQL injection
 description: "SQL injection är en av de äldsta och farligaste säkerhetsbristerna inom webbutveckling — och en av de enklaste att undvika, om man vet vad man ska se upp…"
 parent: SQL
-nav_order: 50
+nav_order: 140
 ---
 # SQL injection
 

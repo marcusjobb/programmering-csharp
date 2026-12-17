@@ -2,7 +2,7 @@
 title: Enum
 description: "Föreställ dig att du skriver ett program som hanterar årstider. Du behöver lagra vilken årstid det är."
 parent: Variabler
-nav_order: 25
+nav_order: 160
 ---
 # Enum
 

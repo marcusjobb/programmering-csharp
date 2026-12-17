@@ -2,7 +2,7 @@
 title: Strategy
 description: "Du har redan sett grunderna i det här mönstret på Factory och Strategy — den här sidan går lite djupare med ett fullständigt exempel och sätter det i sitt…"
 parent: "Beteendemönster (Behavioral)"
-nav_order: 65
+nav_order: 90
 ---
 
 # Strategy

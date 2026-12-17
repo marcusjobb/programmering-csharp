@@ -2,7 +2,7 @@
 title: REST
 description: "REST (Representational State Transfer) är den arkitekturstil de flesta moderna webb-API:er bygger på. Det är inte ett protokoll eller ett bibliotek — det…"
 parent: APIer
-nav_order: 1
+nav_order: 10
 ---
 # REST
 

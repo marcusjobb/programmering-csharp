@@ -2,7 +2,7 @@
 title: Properties
 description: "En property är ett kontrollerat fönster in till ett objekts data. Istället för att exponera ett fält direkt kan du styra vad som får läsas och skrivas."
 parent: Objektorienterad programmering (OOP)
-nav_order: 14
+nav_order: 50
 ---
 # Properties
 

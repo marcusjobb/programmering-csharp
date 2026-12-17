@@ -62,4 +62,4 @@ La du märke till att det du ritar i designern blir vanliga objekt i koden? Inge
 - [Kontroller](controls.md) — de vanligaste komponenterna och deras viktigaste properties
 - [Layout](layout.md) — `Dock` och `Anchor`, så gränssnittet håller ihop när fönstret ändrar storlek
 - [Events](events.md) — kod som körs som svar på klick, textändringar och formulärets livscykel
-- [OOP i Windows Forms](oop-in-winforms.md) — dina klasser, `List` och `Dictionary` fungerar exakt likadant här
+- [OOP i Windows Forms](oop-in-gui.md) — dina klasser, `List` och `Dictionary` fungerar exakt likadant här

@@ -2,7 +2,7 @@
 title: Decimaltal
 description: "float, double och decimal lagrar alla tal med decimaler — men på olika sätt, och skillnaden avgör om du väljer rätt för pengar, fysik eller grafik."
 parent: Variabler
-nav_order: 13
+nav_order: 100
 ---
 # Decimaltal
 

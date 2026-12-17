@@ -2,7 +2,7 @@
 title: "SQL från C# — en rymdmanga"
 description: "Piratmetoden och handlarmetoden: ExecuteNonQuery, ExecuteReader och DataTable berättade av besättningen på fraktskeppet Kometen."
 parent: "SQL"
-nav_order: 53
+nav_order: 170
 ---
 
 # SQL från C# till databasen — en rymdmanga
@@ -214,14 +214,14 @@ System.InvalidOperationException: Must add values for the following parameters: 
 
 Felmeddelandet talar om vilken parameter i SQL-satsen som saknar värde. Läs det, så vet du var du ska leta.
 
-> I [SQLite i C#](sqlite-in-csharp.md) skriver vi parametrarna som `$name`. `Microsoft.Data.Sqlite` förstår både `@`, `$` och `:`, så välj ett av dem och håll fast vid det.
+> I [SQLite i C#](sqlite-in-code.md) skriver vi parametrarna som `$name`. `Microsoft.Data.Sqlite` förstår både `@`, `$` och `:`, så välj ett av dem och håll fast vid det.
 
 ## Sammanfattning
 
 **Piratmetoden** använder du när du ska *manipulera* data (skapa, ändra eller radera) och inte behöver ta emot några rader:
 
 - Du kör `ExecuteNonQuery()`, och den returnerar antalet påverkade rader.
-- Vill du ha id:t på en rad du nyss har lagt in (`INSERT`) frågar du efter det med `SELECT last_insert_rowid()` och `ExecuteScalar()`. Det visas i [SQLite i C#, avsnitt 8](sqlite-in-csharp.md#8-vilket-id-fick-vi).
+- Vill du ha id:t på en rad du nyss har lagt in (`INSERT`) frågar du efter det med `SELECT last_insert_rowid()` och `ExecuteScalar()`. Det visas i [SQLite i C#, avsnitt 8](sqlite-in-code.md#8-vilket-id-fick-vi).
 
 **Handlarmetoden** använder du när du *söker* data och vill ha den tillbaka:
 

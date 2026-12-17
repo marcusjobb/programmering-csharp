@@ -2,7 +2,7 @@
 title: "Ordförklaringar"
 description: "Termer du möter när du arbetar med databaser i C# — SQL, NoSQL, EF Core och Docker."
 parent: "SQL"
-nav_order: 59
+nav_order: 240
 ---
 
 # Ordförklaringar

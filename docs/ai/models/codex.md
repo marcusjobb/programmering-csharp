@@ -2,7 +2,7 @@
 title: Codex och kodnings-AI
 description: "OpenAI Codex var den första specialiserade kodnings-AI:n — tränad specifikt på kod. Den drev GitHub Copilot och inspirerade en generation av…"
 parent: AI-modeller
-nav_order: 50
+nav_order: 60
 ---
 # Codex och kodnings-AI
 

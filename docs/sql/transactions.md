@@ -2,7 +2,7 @@
 title: Transaktioner och ACID
 description: "Vad transaktioner är, varför de behövs och vad ACID-garantierna innebär — med kodexempel i C# och SQLite."
 parent: SQL
-nav_order: 5
+nav_order: 130
 ---
 
 # Transaktioner och ACID

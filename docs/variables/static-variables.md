@@ -2,7 +2,7 @@
 title: Statiska variabler
 description: "Vanliga variabler tillhör ett objekt. Varje instans av en klass har sin egen kopia. En statisk variabel tillhör klassen själv — alla instanser delar på…"
 parent: Variabler
-nav_order: 30
+nav_order: 180
 ---
 # Statiska variabler
 

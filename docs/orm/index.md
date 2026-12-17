@@ -62,7 +62,7 @@ Kontexten konfigureras utifrån via DI — den ska aldrig hårdkoda en anslutnin
 - [Relationer](relationships.md) — 1:1, 1:M och M:M
 - [Migrationer](migrations.md) — versionshantera databasstrukturen
 - [Seeding](seeding.md) — få in testdata utan att skriva INSERT-satser för hand
-- [LINQ-frågor](linq-queries.md) — hämta data utan att skriva SQL
+- [LINQ-frågor](queries.md) — hämta data utan att skriva SQL
 - [Prestanda](performance.md) — N+1-problemet, tracking och när du ska gå runt EF helt
 
 Glöm inte att det fortfarande är SQL under huven. Tjuvkika på den ibland, det brukar vara lärorikt.

@@ -189,7 +189,7 @@ public class OrderService
 }
 ```
 
-Hade du skrivit `await _payment.ChargeAsync(order);` följt av `await _warehouse.PickAsync(order);` hade koden blivit ett *flödesschema* — ett steg i taget. Med `Task.WhenAll` blir den aktivitetsdiagrammet. Mer om `Task.WhenAll` finns i [Trådar och TPL](../async/threading-tpl.md).
+Hade du skrivit `await _payment.ChargeAsync(order);` följt av `await _warehouse.PickAsync(order);` hade koden blivit ett *flödesschema* — ett steg i taget. Med `Task.WhenAll` blir den aktivitetsdiagrammet. Mer om `Task.WhenAll` finns i [Trådar och TPL](../async/threading.md).
 
 ## När ska du välja ett aktivitetsdiagram?
 

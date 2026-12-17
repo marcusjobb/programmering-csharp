@@ -2,7 +2,7 @@
 title: out-parametrar
 description: "out låter en metod returnera extra värden utöver det vanliga returvärdet. Metoden måste tilldela parametern ett värde innan den returnerar."
 parent: Metoder
-nav_order: 30
+nav_order: 50
 ---
 # out — utparametrar
 

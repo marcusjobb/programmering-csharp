@@ -2,7 +2,7 @@
 title: AI-modeller
 description: "Det finns flera stora AI-modeller och verktyg. Här är en översikt av de vanligaste — vad de är bra på, vad de kostar och hur de används av programmerare."
 parent: AI
-nav_order: 10
+nav_order: 20
 has_children: true
 ---
 # AI-modeller

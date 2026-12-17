@@ -2,7 +2,7 @@
 title: Visitor
 description: "Du har en objektstruktur (filer och mappar, olika sorters element i ett dokument) och vill lägga till nya operationer på den (beräkna total storlek…"
 parent: "Beteendemönster (Behavioral)"
-nav_order: 80
+nav_order: 110
 ---
 
 # Visitor

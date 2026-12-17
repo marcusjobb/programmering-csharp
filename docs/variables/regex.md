@@ -2,7 +2,7 @@
 title: Regex
 description: "Regex (regular expressions, reguljära uttryck) är ett mini-språk för att beskriva textmönster — \"en sträng som börjar med tre siffror, följt av ett…"
 parent: Variabler
-nav_order: 43
+nav_order: 260
 ---
 
 # Regex

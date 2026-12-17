@@ -2,7 +2,7 @@
 title: "Inkapsling"
 description: "Inkapsling handlar om att skydda ett objekts data så att bara klassen själv kan bestämma vad som händer med den."
 parent: "Objektorienterad programmering (OOP)"
-nav_order: 18
+nav_order: 60
 ---
 
 # Inkapsling

@@ -2,7 +2,7 @@
 title: Interpreter
 description: "Du behöver tolka och utvärdera uttryck i ett litet, avgränsat eget språk — t.ex. matematiska uttryck, sökfilter eller enkla regler. Att skriva om texten…"
 parent: "Beteendemönster (Behavioral)"
-nav_order: 15
+nav_order: 30
 ---
 
 # Interpreter

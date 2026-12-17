@@ -2,7 +2,7 @@
 title: Array övningar
 description: "Här finns lite övningar som du kan göra för att träna på att använda arrayer."
 parent: Datastrukturer
-nav_order: 20
+nav_order: 30
 has_children: True
 ---
 # Array övningar

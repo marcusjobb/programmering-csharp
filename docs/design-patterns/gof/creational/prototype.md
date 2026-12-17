@@ -46,7 +46,7 @@ Console.WriteLine(kopia.Color);     // Blå — egen kopia
 
 ## Inbyggt i .NET
 
-`ICloneable`-gränssnittet i .NET Framework var en direkt inbyggd version av det här mönstret (mindre använt i modern .NET, delvis för att det inte gör tydligt om det är en djup eller ytlig kopia — se hellre [records](../../../oop/records.md) och `with`-uttryck för en modernare variant av samma idé: skapa en ny instans baserad på en befintlig).
+`ICloneable`-gränssnittet i .NET Framework var en direkt inbyggd version av det här mönstret (mindre använt i modern .NET, delvis för att det inte gör tydligt om det är en djup eller ytlig kopia — se hellre [records](../../../data-structures/records.md) och `with`-uttryck för en modernare variant av samma idé: skapa en ny instans baserad på en befintlig).
 
 ## TL;DR
 

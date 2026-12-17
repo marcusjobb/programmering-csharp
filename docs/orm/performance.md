@@ -2,7 +2,7 @@
 title: Prestanda
 description: "Change tracking, N+1, och hur en oskyldig loop kan bli hundra databasanrop utan att en enda rad kod ser fel ut."
 parent: Entity Framework
-nav_order: 45
+nav_order: 70
 ---
 # Prestanda
 
@@ -156,7 +156,7 @@ För verkligt stora volymer (tiotusentals rader) är även `AddRange` + `SaveCha
 
 ## Async — se även LINQ-frågor
 
-[LINQ-frågor mot EF Core](linq-queries.md#async-är-standard-inte-ett-tillägg) går igenom async/await som standardval. Värt att upprepa specifikt här: i ASP.NET Core blockerar ett synkront databasanrop tråden som annars kunde hantera ett annat request. Det är inte bara "lite snabbare" — det är skillnaden mellan en app som skalar och en som kör slut på trådar under belastning.
+[LINQ-frågor mot EF Core](queries.md#async-är-standard-inte-ett-tillägg) går igenom async/await som standardval. Värt att upprepa specifikt här: i ASP.NET Core blockerar ett synkront databasanrop tråden som annars kunde hantera ett annat request. Det är inte bara "lite snabbare" — det är skillnaden mellan en app som skalar och en som kör slut på trådar under belastning.
 
 ## Anslutningspooling
 

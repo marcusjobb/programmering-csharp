@@ -2,7 +2,7 @@
 title: Heltal
 description: "int, long, short, byte — samma idé (ett heltal, inga decimaler) i olika storlekar, med olika gränser för hur stort talet får bli."
 parent: Variabler
-nav_order: 12
+nav_order: 60
 ---
 # Heltal
 

@@ -2,7 +2,7 @@
 title: Threading och Task Parallel Library
 description: "async/await (se Asynkron) löser väntan — att inte blockera medan något annat tar tid (en fil läses, ett nätverkssvar väntas in). Det är inte samma sak som…"
 parent: Asynkron
-nav_order: 20
+nav_order: 30
 ---
 
 # Threading och Task Parallel Library

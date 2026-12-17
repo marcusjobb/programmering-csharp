@@ -2,7 +2,7 @@
 title: "Lästext — Metoder"
 description: "Program upprepar sig. Hälsa användaren. Beräkna summan. Kontrollera om ett tal är jämnt. Utan metoder skriver du samma logik om och om igen — och varje…"
 parent: "Metoder"
-nav_order: 15
+nav_order: 11
 ---
 
 # Lästext — Metoder

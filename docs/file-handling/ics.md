@@ -2,7 +2,7 @@
 title: "ICS-filer i C#"
 description: "En ICS-fil är ett vanligt filformat för att lagra kalenderhändelser och schema. I C# kan vi enkelt skapa och manipulera ICS-filer med hjälp av lämpliga…"
 parent: Filhantering
-nav_order: 60
+nav_order: 130
 ---
 # ICS-filer i C\#
 

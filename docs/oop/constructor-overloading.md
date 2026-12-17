@@ -2,7 +2,7 @@
 title: Konstruktoröverlagring
 description: "En klass kan ha flera konstruktorer med olika parametrar — precis som metoder kan överlagras. Det låter dig skapa objekt på olika sätt utan att tvinga…"
 parent: Objektorienterad programmering (OOP)
-nav_order: 16
+nav_order: 40
 ---
 # Konstruktoröverlagring
 

@@ -2,7 +2,7 @@
 title: Interfaces
 description: "Ett interface är ett kontrakt: en lista av medlemmar en klass lovar att implementera, utan att säga något om hur."
 parent: Polymorfism
-nav_order: 20
+nav_order: 30
 has_children: True
 ---
 # Interfaces

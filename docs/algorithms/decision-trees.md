@@ -2,7 +2,7 @@
 title: "Decision trees och beslutsalgoritmer"
 description: "Ett decision tree (beslutsträd) är precis vad namnet säger: en trädstruktur där varje nod är en fråga, varje gren är ett svar, och varje löv är ett…"
 parent: Algoritmer
-nav_order: 50
+nav_order: 60
 ---
 
 # Decision trees och beslutsalgoritmer

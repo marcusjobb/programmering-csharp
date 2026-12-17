@@ -2,7 +2,7 @@
 title: Mappar
 description: "I denna artikel kommer vi att utforska ämnet \"Mappar\" och hur de används inom C#-programmering. Vi kommer att undersöka olika typer av mappar…"
 parent: Filhantering
-nav_order: 80
+nav_order: 100
 ---
 # Mappar
 

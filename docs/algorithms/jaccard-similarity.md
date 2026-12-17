@@ -2,7 +2,7 @@
 title: Jaccard-similaritet
 description: "Hur lika är två kundvagnar? Två taggade artiklar? Två dokument? Jaccard-similaritet (uppkallad efter Paul Jaccard, 1901) svarar på precis den frågan med…"
 parent: Algoritmer
-nav_order: 40
+nav_order: 50
 ---
 
 # Jaccard-similaritet

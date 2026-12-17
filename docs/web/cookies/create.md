@@ -2,7 +2,7 @@
 title: Skapa
 description: "Hur skapar man cookies? Det ska jag visa dig!"
 parent: Cookies
-nav_order: 70
+nav_order: 10
 ---
 # Skapa
 

@@ -2,7 +2,7 @@
 title: Endpoints
 description: "En endpoint är som en speciell webbadress som används för att prata med en webbapplikation. Tänk på det som en dörr till webbapplikationen där du kan…"
 parent: APIer
-nav_order: 4
+nav_order: 40
 ---
 # Endpoints
 

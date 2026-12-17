@@ -2,7 +2,7 @@
 title: Kontext
 description: "DbContext är porten mellan din kod och databasen — en klass som representerar dina tabeller som samlingar av vanliga C#-objekt."
 parent: Entity Framework
-nav_order: 20
+nav_order: 10
 has_children: True
 ---
 # Kontext

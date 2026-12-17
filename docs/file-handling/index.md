@@ -19,7 +19,7 @@ Filhantering är en viktig del av programmerandet. Man ska kunna läsa och skriv
 
 ## Filformat
 
-- [Textfiler](text.md) — läsa och skriva vanlig text
+- [Textfiler](text-files.md) — läsa och skriva vanlig text
 - [Binär](binary.md) — läsa och skriva rådata byte för byte
 - [CSV](csv.md) — kommaseparerade värden, vanligt för kalkylark
 - [JSON](json.md) — det vanligaste utbytesformatet i moderna applikationer

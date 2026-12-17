@@ -2,7 +2,7 @@
 title: Relationer
 description: "En-till-en, en-till-många, många-till-många — hur EF Core kopplar ihop tabeller via navigation properties, och vad som händer när du raderar en av dem."
 parent: Entity Framework
-nav_order: 28
+nav_order: 30
 ---
 # Relationer
 

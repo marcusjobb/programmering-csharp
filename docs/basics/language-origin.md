@@ -2,7 +2,7 @@
 title: Varför C# ser ut som det gör
 description: "C# är inte det första objektorienterade, C-liknande språket. Det designades 2000 av ett team lett av Anders Hejlsberg, som tidigare låg bakom Turbo Pascal…"
 parent: Grunder
-nav_order: 7
+nav_order: 30
 ---
 
 # Varför C# ser ut som det gör

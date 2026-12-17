@@ -2,7 +2,7 @@
 title: "Klasser och objekt"
 description: "Innan du kan förstå hur en klass fungerar i kod behöver du förstå varför den finns."
 parent: "Objektorienterad programmering (OOP)"
-nav_order: 15
+nav_order: 20
 ---
 
 # Klasser och objekt

@@ -2,7 +2,7 @@
 title: Summera element i en array
 description: "Skriv en metod som tar emot en array av heltal och summerar alla element i arrayen. Returnera den resulterande summan."
 parent: Array övningar
-nav_order: 30
+nav_order: 20
 ---
 # Summera element i en array
 

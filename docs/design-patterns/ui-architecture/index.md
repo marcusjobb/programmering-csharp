@@ -2,7 +2,7 @@
 title: "UI-arkitektur"
 description: "Hur delar man upp ett program med ett användargränssnitt? Översikt och jämförelse av MVC, MVP, MVVM, Flux/Redux och MVU — med tidslinje, gemensamt exempel och en tabell över när du väljer vilket."
 parent: Designmönster
-nav_order: 25
+nav_order: 30
 has_children: true
 ---
 

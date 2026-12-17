@@ -2,7 +2,7 @@
 title: "JOIN"
 description: "JOIN kopplar ihop tabeller via nycklar. Om INNER JOIN, LEFT JOIN, alias och varför en JOIN också är ett filter."
 parent: "SQL-kommandon"
-nav_order: 60
+nav_order: 70
 ---
 
 # JOIN: koppla ihop tabeller

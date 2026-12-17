@@ -2,7 +2,7 @@
 title: params
 description: "params låter en metod ta emot hur många argument du vill — utan att anroparen behöver skapa en array. Inuti metoden är de ett vanligt array."
 parent: Metoder
-nav_order: 50
+nav_order: 70
 ---
 # params — variabelt antal argument
 

@@ -2,7 +2,7 @@
 title: StringBuilder
 description: "Strängar i C# är oföränderliga. Varje gång du lägger ihop strängar med + skapas ett nytt strängobjekt i minnet. Gör du det hundra gånger skapas hundra…"
 parent: Variabler
-nav_order: 42
+nav_order: 240
 ---
 # StringBuilder
 

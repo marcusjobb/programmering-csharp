@@ -2,7 +2,7 @@
 title: Statiska klasser och metoder
 description: "En statisk klass eller metod tillhör typen — inte ett enskilt objekt. Du behöver inte skapa ett objekt för att använda den."
 parent: Objektorienterad programmering (OOP)
-nav_order: 35
+nav_order: 130
 ---
 # Statiska klasser och metoder
 

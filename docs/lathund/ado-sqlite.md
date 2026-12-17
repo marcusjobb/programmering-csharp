@@ -6,9 +6,9 @@ nav_order: 101
 ---
 # Lathund: ADO.NET med SQLite
 
-ADO.NET är lägsta lagret. Du skriver SQL själv och hanterar anslutningen själv. EF Core gör samma saker bakom kulisserna, så det är bra att kunna det här först. Se även [SQLite i C#](../sql/sqlite-in-csharp.md).
+ADO.NET är lägsta lagret. Du skriver SQL själv och hanterar anslutningen själv. EF Core gör samma saker bakom kulisserna, så det är bra att kunna det här först. Se även [SQLite i C#](../sql/sqlite-in-code.md).
 
-Läs mer: [SQLite i C#](../sql/sqlite-in-csharp.md) och [SQL-injektion](../sql/sql-injection.md).
+Läs mer: [SQLite i C#](../sql/sqlite-in-code.md) och [SQL-injektion](../sql/sql-injection.md).
 
 ## Skapa projektet
 

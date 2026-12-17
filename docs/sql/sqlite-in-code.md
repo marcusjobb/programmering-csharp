@@ -2,7 +2,7 @@
 title: "SQLite i C#"
 description: "Från tom konsolapplikation till en SQLite-databas i C#: NuGet-paketet, projektfilen, ExecuteNonQuery, ExecuteScalar, ExecuteReader och parametrar."
 parent: "SQL"
-nav_order: 51
+nav_order: 150
 ---
 
 # SQLite i C#

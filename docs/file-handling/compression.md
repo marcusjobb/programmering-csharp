@@ -9,7 +9,7 @@ school: Nion Education
 date: "2026-09-30"
 updated: "2026-09-30"
 parent: Filhantering
-nav_order: 115
+nav_order: 60
 ---
 # Komprimering
 

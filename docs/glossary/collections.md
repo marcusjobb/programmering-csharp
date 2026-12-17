@@ -2,7 +2,7 @@
 title: Samlingar
 description: "Samlingar i Ordlista — C#-boken av Marcus Ackre Medina"
 parent: Ordlista
-nav_order: 23
+nav_order: 60
 ---
 ## Samlingar
 

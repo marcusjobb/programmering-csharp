@@ -2,7 +2,7 @@
 title: Jagged arrays
 description: "En tvådimensionell array kräver att alla rader har exakt samma längd — ett riktigt rutnät. Men ibland varierar radlängden: en triangel av tal, en lista…"
 parent: Datastrukturer
-nav_order: 23
+nav_order: 60
 ---
 # Jagged arrays
 

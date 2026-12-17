@@ -2,7 +2,7 @@
 title: Metodöverlagring
 description: "Metodöverlagring innebär att du har flera metoder med samma namn men olika parametrar. C# väljer rätt version baserat på argumenten du skickar."
 parent: Metoder
-nav_order: 60
+nav_order: 40
 ---
 # Metodöverlagring (Method Overloading)
 

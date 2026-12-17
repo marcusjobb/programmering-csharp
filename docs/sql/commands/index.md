@@ -2,7 +2,7 @@
 title: "SQL-kommandon"
 description: "Ett SQL-kommando i taget: SELECT, WHERE, ORDER BY, aggregat, GROUP BY, JOIN, subquery, COALESCE, INSERT, UPDATE och DELETE, med samma lilla tabell genom hela vägen."
 parent: "SQL"
-nav_order: 8
+nav_order: 100
 has_children: true
 ---
 

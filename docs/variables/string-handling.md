@@ -2,7 +2,7 @@
 title: Stränghantering
 description: "Strängar i C# är objekt av typen string (alias för System.String). De är immutabla — du kan inte ändra en sträng, bara skapa en ny. Klassen har dock…"
 parent: Variabler
-nav_order: 40
+nav_order: 190
 ---
 # Stränghantering
 

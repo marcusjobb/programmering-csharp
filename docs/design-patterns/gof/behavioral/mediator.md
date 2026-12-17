@@ -2,7 +2,7 @@
 title: Mediator
 description: "Många objekt som pratar direkt med varandra (varje deltagare i en chatt känner till alla andra deltagare) skapar ett nät av beroenden — lägg till en ny…"
 parent: "Beteendemönster (Behavioral)"
-nav_order: 40
+nav_order: 50
 ---
 
 # Mediator

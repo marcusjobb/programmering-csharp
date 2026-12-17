@@ -2,7 +2,7 @@
 title: "Datatyper"
 description: "En datatyp talar om för C# vad för slags data som ska lagras i en variabel — och hur mycket plats det tar i minnet. Utan det vet kompilatorn ingenting…"
 parent: "Variabler"
-nav_order: 10
+nav_order: 20
 ---
 
 # Datatyper

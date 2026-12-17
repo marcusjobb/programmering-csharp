@@ -2,7 +2,7 @@
 title: Datum och tid
 description: "Datum och tid är svårare än de ser ut. Tidszoner, skottår, sommartid, antalet dagar i månader — allt detta hanterar .NET åt dig om du använder rätt typer."
 parent: Variabler
-nav_order: 62
+nav_order: 300
 ---
 # Datum och tid
 

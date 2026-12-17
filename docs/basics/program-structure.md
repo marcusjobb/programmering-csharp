@@ -2,7 +2,7 @@
 title: Programstruktur
 description: "Varje C#-program börjar med samma kod — men vad betyder den egentligen?"
 parent: Grunder
-nav_order: 10
+nav_order: 40
 ---
 
 # Programstruktur

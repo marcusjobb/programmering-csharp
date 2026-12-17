@@ -2,7 +2,7 @@
 title: SQL — grunder
 description: "SELECT, FROM, WHERE, ORDER BY, LIMIT och COUNT — de sex nyckelorden du behöver för att börja ställa frågor till en databas."
 parent: SQL
-nav_order: 4
+nav_order: 20
 ---
 
 # SQL — grunder

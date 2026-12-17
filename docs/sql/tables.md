@@ -2,7 +2,7 @@
 title: Tabeller
 description: "Tabeller är en grundläggande del av databashantering och används för att lagra och organisera data i en strukturerad form. Varje tabell består av rader…"
 parent: SQL
-nav_order: 30
+nav_order: 80
 ---
 # Tabeller
 

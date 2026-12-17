@@ -2,7 +2,7 @@
 title: "WHERE"
 description: "WHERE väljer vilka rader som ska visas. Om jämförelser, AND, OR, IN, LIKE, BETWEEN och NULL."
 parent: "SQL-kommandon"
-nav_order: 20
+nav_order: 30
 ---
 
 # WHERE: välj rader

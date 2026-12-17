@@ -2,7 +2,7 @@
 title: Funktionell programmering
 description: "C# är objektorienterat i grunden, men LINQ, lambdas och immutable data lånar rakt av från funktionell programmering — ett annat sätt att tänka på kod."
 parent: Övrigt
-nav_order: 31
+nav_order: 40
 ---
 # Funktionell programmering
 
@@ -46,7 +46,7 @@ void AddToTotal(int x) => total += x;
 
 ## Immutability — data som aldrig ändras
 
-Istället för att mutera ett objekt skapar funktionell kod en **ny** kopia med den ändring du ville göra. Du har redan sett det här mönstret i [Records](../oop/records.md):
+Istället för att mutera ett objekt skapar funktionell kod en **ny** kopia med den ändring du ville göra. Du har redan sett det här mönstret i [Records](../data-structures/records.md):
 
 ```csharp
 public record Point(int X, int Y);
@@ -58,7 +58,7 @@ Console.WriteLine(p1);   // Point { X = 1, Y = 2 }
 Console.WriteLine(p2);   // Point { X = 99, Y = 2 }
 ```
 
-Fördelen är spårbarhet: `p1` kan aldrig ha ändrats bakom din rygg av kod någon annanstans i programmet, eftersom ingen kod kan mutera den. Se [Records](../oop/records.md) för hela resonemanget om varför det spelar roll i till exempel bankapplikationer.
+Fördelen är spårbarhet: `p1` kan aldrig ha ändrats bakom din rygg av kod någon annanstans i programmet, eftersom ingen kod kan mutera den. Se [Records](../data-structures/records.md) för hela resonemanget om varför det spelar roll i till exempel bankapplikationer.
 
 ## Funktioner som värden — lambdas och delegater
 
@@ -91,7 +91,7 @@ var sum     = numbers.Aggregate((a, b) => a + b);   // ett värde: 21
 Console.WriteLine(string.Join(", ", numbers));   // 1, 2, 3, 4, 5, 6 — orörd
 ```
 
-`Select` (transformera varje element), `Where` (filtrera), och `Aggregate` (kombinera allt till ett värde — kallas ofta *reduce* eller *fold* i andra funktionella språk) är tre av de vanligaste byggstenarna i funktionell programmering, färdigimplementerade i .NET. Se [LINQ](../data-structures/linq.md) för hela metodkatalogen.
+`Select` (transformera varje element), `Where` (filtrera), och `Aggregate` (kombinera allt till ett värde — kallas ofta *reduce* eller *fold* i andra funktionella språk) är tre av de vanligaste byggstenarna i funktionell programmering, färdigimplementerade i .NET. Se [LINQ](../data-structures/linq-streams.md) för hela metodkatalogen.
 
 ## Funktionskomposition — bygg stort av litet
 

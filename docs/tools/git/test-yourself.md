@@ -2,7 +2,7 @@
 title: Testa dig själv
 description: "Testa dig själv i Git — C#-boken av Marcus Ackre Medina"
 parent: Git
-nav_order: 30
+nav_order: 50
 ---
 
 # Testa dig själv — Git

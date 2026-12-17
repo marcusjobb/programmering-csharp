@@ -2,7 +2,7 @@
 title: Attribut och Reflection
 description: "Du har redan använt attribut — [Required], [Key], [JsonPropertyName] — utan att nödvändigtvis veta hur de faktiskt får effekt. Den här sidan förklarar…"
 parent: Objektorienterad programmering (OOP)
-nav_order: 67
+nav_order: 240
 ---
 
 # Attribut och Reflection

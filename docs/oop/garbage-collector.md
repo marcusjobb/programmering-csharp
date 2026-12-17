@@ -2,7 +2,7 @@
 title: Garbage Collector
 description: "Garbage Collector är .NETs automatiska minneshanterar. Den spårar vilka objekt som används och frigör minnet för dem som inte längre nås."
 parent: Objektorienterad programmering (OOP)
-nav_order: 62
+nav_order: 220
 ---
 # Garbage Collector (GC)
 

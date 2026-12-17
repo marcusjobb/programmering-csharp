@@ -2,7 +2,7 @@
 title: Delegater
 description: "Delegater är en typ av referenstyp som kan användas för att referera till metoder med en viss signatur. Detta gör det möjligt för oss att skapa metoder…"
 parent: Objektorienterad programmering (OOP)
-nav_order: 20
+nav_order: 140
 has_children: True
 ---
 # Delegater

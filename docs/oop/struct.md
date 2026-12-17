@@ -2,7 +2,7 @@
 title: Struct
 description: "Du har redan sett struct nämnd i förbifarten — int, double och bool är alla structs under huven. Det här är sidan som förklarar vad det faktiskt betyder…"
 parent: Objektorienterad programmering (OOP)
-nav_order: 11
+nav_order: 270
 ---
 
 # Struct
@@ -96,7 +96,7 @@ Boxing kostar prestanda (en heap-allokering du annars hade sluppit) och är en v
 
 ## readonly struct
 
-Vill du garantera att en struct aldrig muteras efter skapandet — vilket ofta är en bra idé, se resonemanget om oföränderlighet i [Records](records.md) — markera hela structen `readonly`:
+Vill du garantera att en struct aldrig muteras efter skapandet — vilket ofta är en bra idé, se resonemanget om oföränderlighet i [Records](../data-structures/records.md) — markera hela structen `readonly`:
 
 ```csharp
 readonly struct Point
@@ -123,7 +123,7 @@ I praktiken: `class` är standardvalet. Ta till `struct` när du medvetet vill h
 
 ## record struct
 
-Vill du ha en struct med samma bekvämligheter som [records](records.md) — automatisk `Equals`, `ToString()`, `with`-uttryck — men med värdesemantik, finns `record struct` (C# 10):
+Vill du ha en struct med samma bekvämligheter som [records](../data-structures/records.md) — automatisk `Equals`, `ToString()`, `with`-uttryck — men med värdesemantik, finns `record struct` (C# 10):
 
 ```csharp
 public record struct Point(int X, int Y);

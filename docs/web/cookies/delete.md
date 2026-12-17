@@ -2,7 +2,7 @@
 title: Radera
 description: "Man kan radera cookien när användaren loggar ut eller när användaren har varit inaktiv under en viss tid."
 parent: Cookies
-nav_order: 50
+nav_order: 20
 ---
 # Radera
 

@@ -2,7 +2,7 @@
 title: "NuGet-paket för databaser"
 description: "Vilka NuGet-paket du behöver för SQLite, MySQL, SQL Server och MongoDB — med ADO.NET och Entity Framework Core."
 parent: "SQL"
-nav_order: 56
+nav_order: 200
 ---
 
 # NuGet-paket för databaser

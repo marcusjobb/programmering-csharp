@@ -2,7 +2,7 @@
 title: "Nästlade loopar"
 description: "En loop inuti en annan loop — den yttre styr hur många gånger den inre körs helt och hållet, om och om igen."
 parent: "Loopar"
-nav_order: 30
+nav_order: 60
 ---
 
 # Nästlade loopar

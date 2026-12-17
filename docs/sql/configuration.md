@@ -2,7 +2,7 @@
 title: "appsettings.json och connection strings"
 description: "Hur du strukturerar connection strings för SQLite, MySQL, SQL Server och MongoDB i appsettings.json och läser dem i C#."
 parent: "SQL"
-nav_order: 57
+nav_order: 210
 ---
 
 # appsettings.json och connection strings

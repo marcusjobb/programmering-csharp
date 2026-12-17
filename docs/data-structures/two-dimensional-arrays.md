@@ -2,7 +2,7 @@
 title: Tvådimensionella arrayer
 description: "En vanlig array är en rad av platser. Ibland räcker inte det — ett schackbräde, ett rutnät i ett spel, eller en tabell med rader och kolumner behöver två…"
 parent: Datastrukturer
-nav_order: 21
+nav_order: 40
 ---
 # Tvådimensionella arrayer
 

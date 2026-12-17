@@ -9,7 +9,7 @@ school: Nion Education
 date: "2026-09-30"
 updated: "2026-09-30"
 parent: Variabler
-nav_order: 44
+nav_order: 270
 ---
 # Raw string literals
 

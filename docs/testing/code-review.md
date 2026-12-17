@@ -2,7 +2,7 @@
 title: Kodgranskning
 description: "Tester fångar buggar. Kodgranskningar fångar problemen innan de ens blir buggar. När kollegor läser din kod innan den går ut blir resultatet bättre kod…"
 parent: Testa din kod
-nav_order: 20
+nav_order: 60
 ---
 
 # Kodgranskning i praktiken

@@ -2,7 +2,7 @@
 title: TempData
 description: "Tempdata används i ASP.NET Core för att överföra data mellan olika sidor."
 parent: Cookies
-nav_order: 20
+nav_order: 50
 ---
 # TempData
 

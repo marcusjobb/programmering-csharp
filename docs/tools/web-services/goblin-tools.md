@@ -2,7 +2,7 @@
 title: Goblin Tools — ToDo
 description: "Öppna Goblin Tools ToDo Goblin Tools \"Magic ToDo\" tar en uppgift du beskriver med egna ord och bryter ner den i mindre delsteg åt dig. Skriv in vad du ska…"
 parent: Webbtjänster
-nav_order: 25
+nav_order: 30
 ---
 
 # Goblin Tools — ToDo

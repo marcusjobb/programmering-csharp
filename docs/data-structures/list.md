@@ -2,7 +2,7 @@
 title: List
 description: "En array är bra när du vet exakt hur många element du behöver. List<T> är samma idé, men den kan växa och krympa medan programmet kör."
 parent: Datastrukturer
-nav_order: 15
+nav_order: 70
 ---
 # List\<T\>
 
@@ -89,7 +89,7 @@ numbers.Sort();
 Console.WriteLine(string.Join(", ", numbers));   // 17, 42, 56, 73, 88
 ```
 
-`IndexOf` returnerar `-1` om värdet inte finns — kolla alltid det innan du använder returvärdet som ett index. `Sort()` sorterar listan på plats; vill du behålla originalordningen, sortera en kopia istället (`numbers.OrderBy(n => n).ToList()`, se [LINQ](linq.md)).
+`IndexOf` returnerar `-1` om värdet inte finns — kolla alltid det innan du använder returvärdet som ett index. `Sort()` sorterar listan på plats; vill du behålla originalordningen, sortera en kopia istället (`numbers.OrderBy(n => n).ToList()`, se [LINQ](linq-streams.md)).
 
 ## Array vs List — snabb jämförelse
 

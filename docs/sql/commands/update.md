@@ -2,7 +2,7 @@
 title: "UPDATE"
 description: "UPDATE ändrar rader. Om SET, WHERE, den gyllene regeln och transaktioner som skyddsnät."
 parent: "SQL-kommandon"
-nav_order: 90
+nav_order: 110
 ---
 
 # UPDATE: ändra rader

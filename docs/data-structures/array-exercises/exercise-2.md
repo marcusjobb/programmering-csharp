@@ -2,7 +2,7 @@
 title: Hitta det största elementet i en array
 description: "Skriv en metod som tar emot en array av heltal och returnerar det största elementet i arrayen."
 parent: Array övningar
-nav_order: 40
+nav_order: 30
 ---
 # Hitta det största elementet i en array
 

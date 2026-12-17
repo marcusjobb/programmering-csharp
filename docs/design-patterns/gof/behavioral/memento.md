@@ -2,7 +2,7 @@
 title: Memento
 description: "Du vill kunna spara ett objekts tillstånd och återställa det senare (Ångra-funktionalitet) — men utan att exponera objektets interna fält publikt bara för…"
 parent: "Beteendemönster (Behavioral)"
-nav_order: 45
+nav_order: 60
 ---
 
 # Memento

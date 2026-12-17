@@ -2,7 +2,7 @@
 title: "Rekursion"
 description: "En metod som anropar sig själv — ett annat sätt att upprepa något, för problem som naturligt delar upp sig i mindre likadana deluppgifter."
 parent: "Loopar"
-nav_order: 35
+nav_order: 70
 ---
 
 # Rekursion
@@ -92,7 +92,7 @@ Ingen kod är fel — men de har olika prestandaegenskaper. Rekursion är ofta d
 ## När passar rekursion bra?
 
 - Trädstrukturer — mappar i mappar, kommentarer med svar på svar, familjeträd
-- Sök- och sorteringsalgoritmer som delar upp problemet (se [Sökalgoritmer](../data-structures/search-algorithms.md))
+- Sök- och sorteringsalgoritmer som delar upp problemet (se [Sökalgoritmer](../algorithms/search-algorithms.md))
 - Matematiska definitioner som redan är rekursiva (fakultet, Fibonacci, största gemensamma delare)
 
 Snurrar det? Bra, då är du på rätt plats. Rita anropen som en hög tallrikar och plocka av dem en i taget.

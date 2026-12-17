@@ -2,7 +2,7 @@
 title: MVC och API
 description: "I dagens digitala era är det viktigt att kunna skapa webbapplikationer som är både användbara och effektiva. För att uppnå detta använder sig många…"
 parent: APIer
-nav_order: 6
+nav_order: 60
 ---
 # MVC och API
 

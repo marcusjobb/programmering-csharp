@@ -2,7 +2,7 @@
 title: Stack och Queue
 description: "Stack och Queue är specialiserade samlingar med en enkel regel: du kan bara lägga till och ta bort element på ett bestämt ställe. Regeln är det som gör…"
 parent: Datastrukturer
-nav_order: 55
+nav_order: 160
 ---
 
 # Stack och Queue

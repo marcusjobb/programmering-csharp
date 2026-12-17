@@ -2,7 +2,7 @@
 title: SQLite
 description: "SQLite är en filbaserad databas utan server — hela databasen bor i en enda .db-fil. Passar perfekt för lokal utveckling och mindre applikationer."
 parent: SQL
-nav_order: 2
+nav_order: 40
 ---
 
 # SQLite
@@ -34,7 +34,7 @@ SQLite är troligen den mest använda databasen i världen. Firefox, Android och
 
 ## Skapa en databas i C#
 
-> Vill du ha det steg för steg, med projektfil och NuGet förklarade? Läs [SQLite i C#](sqlite-in-csharp.md) och sedan [SQLite-handler](sqlite-handler.md).
+> Vill du ha det steg för steg, med projektfil och NuGet förklarade? Läs [SQLite i C#](sqlite-in-code.md) och sedan [SQLite-handler](sqlite-handler.md).
 
 Installera paketet:
 

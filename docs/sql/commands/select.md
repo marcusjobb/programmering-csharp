@@ -2,7 +2,7 @@
 title: "SELECT"
 description: "SELECT väljer vilka kolumner som ska visas. Om *, kolumnlistor, AS och DISTINCT."
 parent: "SQL-kommandon"
-nav_order: 10
+nav_order: 20
 ---
 
 # SELECT: välj kolumner

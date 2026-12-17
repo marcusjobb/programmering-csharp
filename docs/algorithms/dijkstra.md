@@ -2,7 +2,7 @@
 title: Dijkstras algoritm
 description: "Hur hittar Google Maps den snabbaste vägen mellan två adresser, av miljontals möjliga vägar? Dijkstras algoritm (uppkallad efter Edsger Dijkstra, 1956) är…"
 parent: Algoritmer
-nav_order: 30
+nav_order: 40
 ---
 
 # Dijkstras algoritm

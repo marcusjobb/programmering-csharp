@@ -2,7 +2,7 @@
 title: "Rita databasen med dbdiagram.io"
 description: "Skriv tabellerna som text i DBML och låt dbdiagram.io rita upp databasen, med kopplingstabeller och främmande nycklar."
 parent: "SQL"
-nav_order: 41
+nav_order: 110
 ---
 
 # Rita databasen med dbdiagram.io

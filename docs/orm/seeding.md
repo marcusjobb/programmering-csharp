@@ -2,7 +2,7 @@
 title: Seeding
 description: "Förifylld databas utan att skriva INSERT-satser för hand — via migrationer, en startup-rutin, eller genererad testdata med Bogus."
 parent: Entity Framework
-nav_order: 42
+nav_order: 60
 ---
 # Seeding
 

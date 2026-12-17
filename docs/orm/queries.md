@@ -2,11 +2,11 @@
 title: LINQ-frågor mot EF Core
 description: "Samma LINQ du redan känner från listor och arrayer — men EF Core översätter den till SQL istället för att köra den i minnet."
 parent: Entity Framework
-nav_order: 35
+nav_order: 40
 ---
 # LINQ-frågor mot EF Core
 
-Grunderna i LINQ — `Where`, `Select`, `OrderBy`, `GroupBy` — är redan gånger genomgångna i [Datastrukturer → LINQ](../data-structures/linq.md). Det som är annorlunda när du kör LINQ mot en `DbContext` är att uttrycket inte körs i minnet mot en lista — EF Core översätter det till SQL och skickar det till databasen. Det ger dig samma syntax men helt andra spelregler.
+Grunderna i LINQ — `Where`, `Select`, `OrderBy`, `GroupBy` — är redan gånger genomgångna i [Datastrukturer → LINQ](../data-structures/linq-streams.md). Det som är annorlunda när du kör LINQ mot en `DbContext` är att uttrycket inte körs i minnet mot en lista — EF Core översätter det till SQL och skickar det till databasen. Det ger dig samma syntax men helt andra spelregler.
 
 ## När du läst detta ska du kunna
 

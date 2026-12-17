@@ -2,7 +2,7 @@
 title: Klasskomposition
 description: "En klass kan innehålla objekt av andra klasser som medlemmar — och bygga sitt beteende genom att delegera till dem, istället för att göra allt själv."
 parent: Objektorienterad programmering (OOP)
-nav_order: 5
+nav_order: 100
 ---
 # Klasskomposition
 
@@ -111,7 +111,7 @@ public class Car
 
 ## Komposition vs arv — vilken hör hit?
 
-Klasskomposition (den här sidan) och [Komposition över arv](composition-before-inheritance.md) svarar på två olika frågor:
+Klasskomposition (den här sidan) och [Komposition över arv](composition-over-inheritance.md) svarar på två olika frågor:
 
 - **Den här sidan:** "Hur bygger jag en klass av mindre, samarbetande delar?" — en generell teknik, oavsett om arv alls är inblandat.
 - **Komposition över arv:** "Jag överväger att ärva för att återanvända beteende — är komposition ett bättre val här?" — ett specifikt designbeslut när alternativet är en klasshierarki.

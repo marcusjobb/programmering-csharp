@@ -2,7 +2,7 @@
 title: Events
 description: "En händelse en klass sänder ut, som andra delar av koden kan välja att lyssna på — utan att klassen som sänder behöver veta vem som lyssnar."
 parent: Objektorienterad programmering (OOP)
-nav_order: 20
+nav_order: 150
 has_children: True
 ---
 # Events

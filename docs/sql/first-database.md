@@ -2,7 +2,7 @@
 title: "Din första databas"
 description: "Steg för steg från en tom SQLite-fil till en databas med många-till-många: CREATE, INSERT, SELECT, WHERE, UPDATE och uppdelning i flera tabeller."
 parent: "SQL"
-nav_order: 7
+nav_order: 60
 ---
 
 # Din första databas

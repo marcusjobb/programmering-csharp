@@ -2,7 +2,7 @@
 title: "MySQL med Docker"
 description: "Installera MySQL med Docker och docker-compose, starta phpMyAdmin, anslut från C# med ADO.NET och Entity Framework Core."
 parent: "SQL"
-nav_order: 62
+nav_order: 230
 ---
 
 # MySQL med Docker

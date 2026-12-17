@@ -2,7 +2,7 @@
 title: ref-parametrar
 description: "ref skickar en referens till originalet istället för en kopia. Det metoden gör med parametern påverkar direkt den variabel du skickade in."
 parent: Metoder
-nav_order: 40
+nav_order: 60
 ---
 # ref — referensparametrar
 

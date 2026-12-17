@@ -2,7 +2,7 @@
 title: "Span<T> och Memory<T>"
 description: "Det här är en avancerad, prestandafokuserad sida — du behöver den inte för att skriva vanlig applikationskod, men den förklarar varför viss modern…"
 parent: Variabler
-nav_order: 66
+nav_order: 320
 ---
 
 # Span&lt;T&gt; och Memory&lt;T&gt;

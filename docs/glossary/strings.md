@@ -2,7 +2,7 @@
 title: Strängar
 description: "Strängar i Ordlista — C#-boken av Marcus Ackre Medina"
 parent: Ordlista
-nav_order: 24
+nav_order: 70
 ---
 ## Strängar
 

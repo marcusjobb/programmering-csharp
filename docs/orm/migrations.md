@@ -2,7 +2,7 @@
 title: Migrationer
 description: "Beskriv databasändringen i kod, låt EF Core generera SQL:en — och checka in resultatet så hela teamet delar samma schema."
 parent: Entity Framework
-nav_order: 40
+nav_order: 50
 ---
 # Migrationer
 

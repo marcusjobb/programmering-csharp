@@ -2,7 +2,7 @@
 title: Directory-klassen
 description: "Välkommen till en fantastisk artikel om Directory-klassen i C#! Vi kommer att utforska denna kraftfulla klass och lära oss hur den kan hjälpa oss att…"
 parent: Filhantering
-nav_order: 30
+nav_order: 80
 ---
 # Directory-klassen
 

@@ -41,7 +41,7 @@ public class Logger
 Logger.Instance.Log("Applikationen startade.");
 ```
 
-Den privata konstruktorn stoppar `new Logger()` utanför klassen. `lock` skyddar mot att två trådar skapar varsin instans samtidigt vid första anropet — se [Threading](../../../async/threading-tpl.md).
+Den privata konstruktorn stoppar `new Logger()` utanför klassen. `lock` skyddar mot att två trådar skapar varsin instans samtidigt vid första anropet — se [Threading](../../../async/threading.md).
 
 ## Varför inte bara en `static class`?
 

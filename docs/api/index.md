@@ -21,7 +21,7 @@ Ett API (Application Programming Interface) är ett gränssnitt som låter din a
 
 4. [Endpoints](endpoints/)
 5. [Cors](cors/)
-6. [MVC och API](api-mvc.md)
+6. [MVC och API](mvc-and-api.md)
 
 ## Dokumentera API:et
 

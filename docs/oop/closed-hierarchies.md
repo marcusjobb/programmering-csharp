@@ -9,7 +9,7 @@ school: Nion Education
 date: "2026-09-30"
 updated: "2026-09-30"
 parent: Objektorienterad programmering (OOP)
-nav_order: 68
+nav_order: 250
 ---
 # Slutna hierarkier
 

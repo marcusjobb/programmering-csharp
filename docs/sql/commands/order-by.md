@@ -2,7 +2,7 @@
 title: "ORDER BY"
 description: "ORDER BY sorterar resultatet och LIMIT begränsar det. Om ASC, DESC, flera kolumner, NULL och OFFSET."
 parent: "SQL-kommandon"
-nav_order: 30
+nav_order: 40
 ---
 
 # ORDER BY: sortera och begränsa

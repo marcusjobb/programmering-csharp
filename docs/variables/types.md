@@ -2,7 +2,7 @@
 title: Typer
 description: "En typ är en klassificering av data som används för att bestämma vilken typ av värde en variabel kan lagra. I C# finns det två typer av typer: värdestyper…"
 parent: Variabler
-nav_order: 15
+nav_order: 30
 ---
 # Typer
 

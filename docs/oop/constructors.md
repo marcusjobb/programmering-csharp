@@ -2,7 +2,7 @@
 title: Konstruktorer
 description: "En konstruktor är den metod som körs när ett objekt skapas. Den ser till att objektet startar i ett giltigt tillstånd."
 parent: Objektorienterad programmering (OOP)
-nav_order: 12
+nav_order: 30
 ---
 # Konstruktorer
 

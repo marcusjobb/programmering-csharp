@@ -2,7 +2,7 @@
 title: Session
 description: "En session är en tillfällig lagring av data som är kopplad till en användare. Sessionen lagras på servern och är inte tillgänglig för andra användare…"
 parent: Cookies
-nav_order: 60
+nav_order: 40
 ---
 # Session
 

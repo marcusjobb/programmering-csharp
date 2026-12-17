@@ -2,7 +2,7 @@
 title: Textfiler
 description: "Textfiler är en vanlig filtyp som används för att lagra text. Det är ett textbaserat filformat som används för att lagra data rent allmänt."
 parent: Filhantering
-nav_order: 110
+nav_order: 10
 ---
 # Textfiler
 

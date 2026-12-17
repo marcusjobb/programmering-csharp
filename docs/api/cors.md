@@ -2,7 +2,7 @@
 title: Cors
 description: "Låt oss ta en titt på Cors, och nej, jag pratar inte om tjejgruppen Cors från 90-talet. Jag pratar om Cross-Origin Resource Sharing (Cors), en kraftfull…"
 parent: APIer
-nav_order: 5
+nav_order: 50
 ---
 # Cors
 

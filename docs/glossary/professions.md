@@ -2,7 +2,7 @@
 title: Yrken
 description: "Yrken i Ordlista — C#-boken av Marcus Ackre Medina"
 parent: Ordlista
-nav_order: 60
+nav_order: 110
 ---
 ## IT Yrken
 

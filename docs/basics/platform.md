@@ -2,7 +2,7 @@
 title: Hur .NET är uppbyggt
 description: "Innan du skriver din första rad kod är det värt att förstå vad som faktiskt händer när koden körs. Det gör flera senare begrepp — varför C# och F# kan…"
 parent: Grunder
-nav_order: 5
+nav_order: 10
 ---
 
 # Hur .NET är uppbyggt

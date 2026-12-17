@@ -2,7 +2,7 @@
 title: Olika typer av cookies i webbläsaren
 description: "En artikel som utforskar olika typer av cookies i webbläsaren inom programmering."
 parent: Cookies
-nav_order: 40
+nav_order: 30
 ---
 # Olika typer av cookies i webbläsaren
 

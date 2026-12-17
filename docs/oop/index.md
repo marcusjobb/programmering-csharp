@@ -15,7 +15,7 @@ Det löser ett konkret problem, inte ett abstrakt ett. [Klasser och objekt](clas
 
 - [Klasskomposition](class-composition.md) — en klass byggd av andra klassers objekt, innan vi går in på arv
 - [Struct](struct/) — värdetyper, och varför `int` egentligen är en liten struct
-- [Konstruktorer](constructor.md) och [Konstruktoröverlagring](constructor-overloading.md) — hur ett objekt startar i ett giltigt tillstånd
+- [Konstruktorer](constructors.md) och [Konstruktoröverlagring](constructor-overloading.md) — hur ett objekt startar i ett giltigt tillstånd
 - [Properties](properties/) — kontrollerade fönster in till ett objekts data
 - [Klasser och objekt](classes.md) — allt ovan satt ihop i ett komplett exempel
 - [Åtkomstmoderator](access-modifiers/index.md) — `private`, `public`, `protected`, `internal`
@@ -28,16 +28,16 @@ Det löser ett konkret problem, inte ett abstrakt ett. [Klasser och objekt](clas
 ## Bygga vidare på klasser
 
 - [Arv](inheritance.md) — återanvänd kod genom en basklass, utan att kopiera den
-- [Komposition över arv](composition-before-inheritance.md) — när "har en" är ett bättre val än "är en"
+- [Komposition över arv](composition-over-inheritance.md) — när "har en" är ett bättre val än "är en"
 - [Polymorfism](polymorphism/index.md), [Interfaces](polymorphism/interfaces/index.md), [Abstrakta klasser](polymorphism/abstract-classes/index.md) — olika objekt, samma gränssnitt
 - [Delegater](delegates/index.md) och [Events](events/index/) — metoder som data
 - [Sealed](sealed/) — stänga en klasshierarki medvetet
-- [Static-klasser och metoder](static-class.md) — när något tillhör typen, inte ett objekt
+- [Static-klasser och metoder](static-classes-and-methods.md) — när något tillhör typen, inte ett objekt
 - [Partial class](partial-class.md) — dela en klassdefinition över flera filer
 
 ## Data, värden och när du väljer vad
 
-- [Records](records/) — värdelikhet och oföränderlighet, gratis
+- [Records](../data-structures/records.md) — värdelikhet och oföränderlighet, gratis
 - [Class, struct eller record — vilken?](records-structs-classes/) — beslutstabellen som samlar alla fyra
 - [POCO och DTO](poco-dto/) — enkla dataklasser i praktiken, t.ex. i EF Core och API:er
 - [Egna datatyper](custom-types.md) — operator-överlagring, när din typ ska bete sig som en inbyggd

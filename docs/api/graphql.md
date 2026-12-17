@@ -2,7 +2,7 @@
 title: GraphQL
 description: "GraphQL är ett frågespråk för API:er, utvecklat av Facebook 2012 och öppen källkod sedan 2015. Till skillnad från REST, som sprider ut resurser på många…"
 parent: APIer
-nav_order: 2
+nav_order: 20
 ---
 # GraphQL
 

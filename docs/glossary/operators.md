@@ -2,7 +2,7 @@
 title: Operatorer
 description: "Operatorer i Ordlista — C#-boken av Marcus Ackre Medina"
 parent: Ordlista
-nav_order: 25
+nav_order: 80
 ---
 ## Operatorer
 

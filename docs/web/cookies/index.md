@@ -2,7 +2,7 @@
 title: Cookies
 description: "Cookies är en liten fil som sparas på en användares dator."
 parent: ASP.net Core
-nav_order: 10
+nav_order: 30
 has_children: True
 ---
 # Cookies

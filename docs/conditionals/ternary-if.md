@@ -2,7 +2,7 @@
 title: Ternary if
 description: "Ibland är ett villkor så enkelt att en hel if/else-sats känns som overkill. Ternary-operatorn låter dig skriva det på en rad."
 parent: If
-nav_order: 30
+nav_order: 40
 ---
 # Ternary if
 

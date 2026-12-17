@@ -2,7 +2,7 @@
 title: GoF-mönster
 description: "\"GoF\" står för Gang of Four — Erich Gamma, Richard Helm, Ralph Johnson och John Vlissides, författarna till boken Design Patterns: Elements of Reusable…"
 parent: Designmönster
-nav_order: 30
+nav_order: 40
 has_children: true
 ---
 

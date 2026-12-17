@@ -2,7 +2,7 @@
 title: Grunderna — virtual och override
 description: "Innan interfaces och abstrakta klasser: den enklaste formen av polymorfism bygger bara på vanligt arv, virtual och override. Det här är fundamentet resten…"
 parent: Polymorfism
-nav_order: 5
+nav_order: 10
 ---
 # Grunderna — virtual och override
 

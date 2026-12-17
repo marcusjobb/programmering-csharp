@@ -2,7 +2,7 @@
 title: Generics
 description: "Du har redan använt generics — varje gång du skrivit List<string> eller Dictionary<string, int> har det <T>-liknande innehållet varit generics i…"
 parent: Datastrukturer
-nav_order: 5
+nav_order: 10
 ---
 
 # Generics

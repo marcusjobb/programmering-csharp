@@ -2,12 +2,12 @@
 title: "Class, struct eller record — vilken?"
 description: "Du har nu läst om alla fyra — Klasser, Struct och Records — separat. Den här sidan samlar dem i en beslutstabell."
 parent: Objektorienterad programmering (OOP)
-nav_order: 39
+nav_order: 280
 ---
 
 # Class, struct eller record — vilken?
 
-Du har nu läst om alla fyra — [Klasser](classes.md), [Struct](struct.md) och [Records](records.md) — separat. Den här sidan samlar dem i en beslutstabell.
+Du har nu läst om alla fyra — [Klasser](classes.md), [Struct](struct.md) och [Records](../data-structures/records.md) — separat. Den här sidan samlar dem i en beslutstabell.
 
 ## De fyra alternativen
 
@@ -55,7 +55,7 @@ struct RGB { public byte R, G, B; }  // Litet, enkelt, sällan behöver Equals/w
 
 | Typ | Vad den var | Val |
 |---|---|---|
-| `Person` (i [Records](records.md)) | Data som jämförs på innehåll, ska inte muteras | `record` |
+| `Person` (i [Records](../data-structures/records.md)) | Data som jämförs på innehåll, ska inte muteras | `record` |
 | `Point` (i [Struct](struct.md)) | Litet värde, kopieras billigt | `struct` eller `record struct` |
 | `Konto` (i [Undantagshantering](../exceptions/custom-exceptions.md)) | Har beteende och muterbart tillstånd (`TaUt`) | `class` |
 | `Kronor` (i [Egna datatyper](custom-types.md)) | Litet numeriskt värde med aritmetik | `record struct` |

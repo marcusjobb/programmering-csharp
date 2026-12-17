@@ -9,7 +9,7 @@ school: Nion Education
 date: "2026-09-30"
 updated: "2026-09-30"
 parent: Asynkron
-nav_order: 20
+nav_order: 40
 ---
 # Asynkron validering
 

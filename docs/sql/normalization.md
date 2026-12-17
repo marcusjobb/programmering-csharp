@@ -2,7 +2,7 @@
 title: Normalisering
 description: "Normalisering är processen att strukturera en databas så att data lagras på ett ställe, inte flera. Det handlar om att ta bort redundans och förhindra att…"
 parent: SQL
-nav_order: 45
+nav_order: 120
 ---
 
 # Normalisering

@@ -2,7 +2,7 @@
 title: File klassen
 description: "File-klassen innehåller metoder för att hantera filer. Den tillhör namespace System.IO och erbjuder olika funktioner för att skapa, skriva, läsa och ta…"
 parent: Filhantering
-nav_order: 50
+nav_order: 70
 ---
 # File klassen
 

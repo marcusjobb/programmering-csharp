@@ -2,7 +2,7 @@
 title: "Lastmanifestet"
 description: "Klasser till databasen: en klass per tabell, en handler som tar emot och returnerar objekt i stället för lösa värden."
 parent: "SQL"
-nav_order: 54
+nav_order: 180
 ---
 
 # Lastmanifestet — klasser till databasen
@@ -11,7 +11,7 @@ nav_order: 54
 
 Besättningen på **Kometen** är tillbaka. Den här gången får de lära sig varför man skickar **objekt** till databasen i stället för en lång rad lösa värden.
 
-> Det här bygger på [SQLite-handler](sqlite-handler.md), där vi samlade databaskoden i en egen klass. Figurerna känner du igen från [SQL från C# — en rymdmanga](sql-from-csharp-space-manga.md).
+> Det här bygger på [SQLite-handler](sqlite-handler.md), där vi samlade databaskoden i en egen klass. Figurerna känner du igen från [SQL från C# — en rymdmanga](sql-from-code-space-manga.md).
 
 | | | |
 |---|---|---|
@@ -53,7 +53,7 @@ dotnet add package Microsoft.Data.Sqlite
 **I Rider:**
 *New Solution* → **Console Application** → döp projektet till `SQLite_Lastmanifest` → **net10.0** → *Create*. Högerklicka sedan på projektet → *Manage NuGet Packages* → `Microsoft.Data.Sqlite` → **+**.
 
-Projektfilen får samma `<ItemGroup>` med `Microsoft.Data.Sqlite` som förut. Vad raderna betyder står i [SQLite i C#, avsnitt 3](sqlite-in-csharp.md#3-projektfilen-csproj).
+Projektfilen får samma `<ItemGroup>` med `Microsoft.Data.Sqlite` som förut. Vad raderna betyder står i [SQLite i C#, avsnitt 3](sqlite-in-code.md#3-projektfilen-csproj).
 
 ## Kapitel 3 — Lösa värden
 

@@ -2,7 +2,7 @@
 title: Scalar och OpenAPI
 description: "Du bygger ett API. Någon annan ska använda det — kanske en kollega, kanske en frontend-utvecklare, kanske du själv om tre månader."
 parent: APIer
-nav_order: 10
+nav_order: 80
 ---
 
 # Scalar och OpenAPI

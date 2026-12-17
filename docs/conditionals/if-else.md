@@ -2,7 +2,7 @@
 title: "if / else"
 description: "Program behöver fatta beslut. Ska rabatt ges eller inte? Är användaren inloggad? Är poängen tillräcklig för ett godkänt betyg? Det är just det ett villkor…"
 parent: "If"
-nav_order: 5
+nav_order: 10
 ---
 
 # Lästext — if / else

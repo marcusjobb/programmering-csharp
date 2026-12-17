@@ -2,7 +2,7 @@
 title: Datatyper
 description: "Datatyper i Ordlista — C#-boken av Marcus Ackre Medina"
 parent: Ordlista
-nav_order: 21
+nav_order: 40
 ---
 ## Datatyper
 

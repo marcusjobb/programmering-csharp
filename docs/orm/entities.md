@@ -2,7 +2,7 @@
 title: Entiteter
 description: "En entitet är bara en vanlig C#-klass — men properties den har blir kolumner, och varje instans blir en rad."
 parent: Entity Framework
-nav_order: 25
+nav_order: 20
 ---
 # Entiteter
 

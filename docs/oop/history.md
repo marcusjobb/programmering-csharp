@@ -2,7 +2,7 @@
 title: OOP — en kort historik
 description: "Lite kuriosa innan du går vidare: objektorienterad programmering är äldre än de flesta tror, och kommer inte från något av de språk man först tänker på."
 parent: Objektorienterad programmering (OOP)
-nav_order: 2
+nav_order: 10
 ---
 
 # OOP — en kort historik
@@ -27,7 +27,7 @@ Lite kuriosa innan du går vidare: objektorienterad programmering är äldre än
 
 ## C# — nästa steg i samma linje
 
-C#, som du läser om i den här boken, kom 2000 och tog samma grundidé vidare — se [Varför C# ser ut som det gör](../basics/csharp-origin.md) för hur C# specifikt byggde vidare på Javas och andra språks lärdomar.
+C#, som du läser om i den här boken, kom 2000 och tog samma grundidé vidare — se [Varför C# ser ut som det gör](../basics/language-origin.md) för hur C# specifikt byggde vidare på Javas och andra språks lärdomar.
 
 Så när du skriver en klass står du på ganska gamla axlar.
 

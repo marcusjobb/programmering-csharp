@@ -2,7 +2,7 @@
 title: Databas
 description: "Databas i SQL — C#-boken av Marcus Ackre Medina"
 parent: SQL
-nav_order: 20
+nav_order: 70
 ---
 Databaser
 

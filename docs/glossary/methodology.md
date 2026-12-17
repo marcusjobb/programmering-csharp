@@ -2,7 +2,7 @@
 title: Metodik
 description: "Metodik i Ordlista — C#-boken av Marcus Ackre Medina"
 parent: Ordlista
-nav_order: 55
+nav_order: 90
 ---
 ## Metodik
 

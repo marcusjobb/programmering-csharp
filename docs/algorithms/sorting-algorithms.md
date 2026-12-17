@@ -2,14 +2,14 @@
 title: Sorteringsalgoritmer
 description: "Du har redan använt .Sort() och .OrderBy() (se LINQ) utan att tänka på vad som faktiskt händer under huven. Den här sidan öppnar upp den svarta lådan."
 parent: Algoritmer
-nav_order: 20
+nav_order: 10
 ---
 
 # Sorteringsalgoritmer
 
 Ge någon en blandad kortlek och säg "sortera". Hur skulle du göra? Grattis, du har just börjat designa en algoritm.
 
-Du har redan använt `.Sort()` och `.OrderBy()` (se [LINQ](../data-structures/linq.md)) utan att tänka på vad som faktiskt händer under huven. Den här sidan öppnar upp den svarta lådan.
+Du har redan använt `.Sort()` och `.OrderBy()` (se [LINQ](../data-structures/linq-streams.md)) utan att tänka på vad som faktiskt händer under huven. Den här sidan öppnar upp den svarta lådan.
 
 > **Se dem i rörelse:** [Sorteringsalgoritmer som folkdans — spellista](https://www.youtube.com/playlist?list=PLKz9ISqcKAGDRVYAlEpWwbOwQTvLLPDq1). Varje algoritm visualiserad som en dans — det låter absurt, men att *se* jämförelserna och bytena ske i rörelse gör komplexiteten mycket mer konkret än att bara läsa kod.
 

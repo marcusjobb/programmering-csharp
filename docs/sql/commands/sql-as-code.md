@@ -2,7 +2,7 @@
 title: "SQL som C#-kod"
 description: "Varje SQL-kommando bredvid samma sak skriven i C#: INSERT blir Add, SELECT blir foreach, WHERE blir if."
 parent: "SQL-kommandon"
-nav_order: 111
+nav_order: 140
 ---
 
 # SQL som C#-kod

@@ -2,7 +2,7 @@
 title: AI-exempel
 description: "Tre konkreta applikationer som visar hur du integrerar AI i C#-program. Alla bygger på samma mönster — HttpClient + JSON — men löser olika problem."
 parent: AI
-nav_order: 40
+nav_order: 50
 has_children: true
 ---
 # AI-exempel

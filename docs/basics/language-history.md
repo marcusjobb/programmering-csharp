@@ -2,12 +2,12 @@
 title: Språkhistorik — C# 4 till C# 15
 description: "Referenssida över vad som tillkommit i C# sedan version 4.0 (2010). Tänkt som komplement till ämnessidorna — inte en ersättning. Se Varför C# ser ut som…"
 parent: Grunder
-nav_order: 20
+nav_order: 50
 ---
 
 # Språkhistorik
 
-Referenssida över vad som tillkommit i C# sedan version 4.0 (2010). Tänkt som komplement till ämnessidorna — inte en ersättning. Se [Varför C# ser ut som det gör](csharp-origin.md) för sammanhanget bakom varför språket utvecklas som det gör.
+Referenssida över vad som tillkommit i C# sedan version 4.0 (2010). Tänkt som komplement till ämnessidorna — inte en ersättning. Se [Varför C# ser ut som det gör](language-origin.md) för sammanhanget bakom varför språket utvecklas som det gör.
 
 ## C# 4.0 — 2010 (.NET Framework 4)
 

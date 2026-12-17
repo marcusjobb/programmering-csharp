@@ -8,8 +8,8 @@ author_url: "https://www.linkedin.com/in/marcusmedina/"
 school: Nion Education
 date: "2026-09-30"
 updated: "2026-09-30"
-parent: Objektorienterad programmering (OOP)
-nav_order: 38
+parent: Datastrukturer
+nav_order: 170
 ---
 # Records
 

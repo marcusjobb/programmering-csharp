@@ -2,7 +2,7 @@
 title: Observer
 description: "Flera delar av ditt program behöver veta när något ändras (en ny highscore sätts, ett lager tar slut) — utan att det objekt som ändras behöver känna till…"
 parent: "Beteendemönster (Behavioral)"
-nav_order: 50
+nav_order: 70
 ---
 
 # Observer

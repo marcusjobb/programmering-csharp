@@ -2,7 +2,7 @@
 title: Varför databaser?
 description: "Vad en databas är, vad den löser och när du behöver en — med CSI-exemplet som startpunkt."
 parent: SQL
-nav_order: 1
+nav_order: 10
 ---
 
 # Varför databaser?

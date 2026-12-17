@@ -2,7 +2,7 @@
 title: Abstract Factory
 description: "Factory Method skapar en produkt. Ibland behöver du skapa flera produkter som måste höra ihop — t.ex. en knapp och en scrollbar som båda matchar samma…"
 parent: "Skapande mönster (Creational)"
-nav_order: 20
+nav_order: 10
 ---
 
 # Abstract Factory

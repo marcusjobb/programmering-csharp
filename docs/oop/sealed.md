@@ -2,7 +2,7 @@
 title: Sealed
 description: "sealed är ett nyckelord som låser arv — antingen för en hel klass, eller för en specifik metod. Det är ett sätt att säga: \"Designen slutar här. Inga fler…"
 parent: Objektorienterad programmering (OOP)
-nav_order: 45
+nav_order: 200
 ---
 # Sealed
 

@@ -2,7 +2,7 @@
 title: XML
 description: "XML (Extensible Markup Language) är ett filformat som används för att lagra data i en strukturerad form."
 parent: Filhantering
-nav_order: 120
+nav_order: 40
 ---
 # XML
 

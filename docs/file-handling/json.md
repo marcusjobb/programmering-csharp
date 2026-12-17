@@ -2,7 +2,7 @@
 title: JSON
 description: "Nu ska vi kolla på ett fantastiskt verktyg för datahantering: JSON! Du kanske undrar vad JSON är och hur det kan hjälpa dig i din C#-programmering. Oroa dig…"
 parent: Filhantering
-nav_order: 70
+nav_order: 30
 ---
 # JSON
 

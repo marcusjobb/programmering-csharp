@@ -2,7 +2,7 @@
 title: AI-API
 description: "Du kan anropa AI-modeller direkt från din C#-applikation via HTTP. Det är samma mönster som alla andra REST-API:er — en POST-förfrågan med JSON-body, ett…"
 parent: AI
-nav_order: 30
+nav_order: 40
 has_children: true
 ---
 # AI-API

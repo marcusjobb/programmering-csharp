@@ -2,7 +2,7 @@
 title: SQLite, MySQL och PostgreSQL
 description: "Jämförelse av tre vanliga databasmotorer — när SQLite räcker, när MySQL behövs och när PostgreSQL är rätt val."
 parent: SQL
-nav_order: 6
+nav_order: 30
 ---
 
 # SQLite, MySQL och PostgreSQL

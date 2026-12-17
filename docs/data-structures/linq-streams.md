@@ -2,7 +2,7 @@
 title: LINQ
 description: "LINQ är ett av C#:s kraftfullaste verktyg. Det låter dig filtrera, transformera och aggregera samlingar med en konsekvent syntax — oavsett om du jobbar…"
 parent: Datastrukturer
-nav_order: 40
+nav_order: 130
 ---
 # LINQ — Language Integrated Query
 

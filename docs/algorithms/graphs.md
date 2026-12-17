@@ -8,8 +8,8 @@ author_url: "https://www.linkedin.com/in/marcusmedina/"
 school: Nion Education
 date: "2026-09-30"
 updated: "2026-09-30"
-parent: Datastrukturer
-nav_order: 65
+parent: Algoritmer
+nav_order: 30
 ---
 # Grafer och BFS
 

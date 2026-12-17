@@ -2,7 +2,7 @@
 title: Polymorfism
 description: "Polymorfism kommer från grekiskans poly = många och morphe = form. Det är en av de viktigaste egenskaperna i objektorienterad programmering."
 parent: Objektorienterad programmering (OOP)
-nav_order: 10
+nav_order: 90
 has_children: True
 ---
 # Polymorfism

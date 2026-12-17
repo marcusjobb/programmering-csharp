@@ -2,7 +2,7 @@
 title: Dictionary
 description: "En lista är bra för att hålla en sekvens av värden. Men ibland behöver du inte en rad med data — du behöver en uppslagstabell."
 parent: Datastrukturer
-nav_order: 25
+nav_order: 90
 ---
 # Dictionary
 

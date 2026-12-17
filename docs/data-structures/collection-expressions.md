@@ -9,7 +9,7 @@ school: Nion Education
 date: "2026-09-30"
 updated: "2026-09-30"
 parent: Datastrukturer
-nav_order: 35
+nav_order: 120
 ---
 # Samlingsuttryck
 

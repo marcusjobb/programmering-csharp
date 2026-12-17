@@ -2,7 +2,7 @@
 title: Övning — Code-First dagbok
 description: "Bygg en liten konsol-dagbok från grunden: modell, DbContext, migration och en meny som läser och skriver via EF Core."
 parent: Entity Framework
-nav_order: 50
+nav_order: 80
 ---
 # Övning — Code-First dagbok
 
@@ -154,7 +154,7 @@ Skriv ett par inlägg, avsluta, kör igen — och se att de fortfarande finns d�
 ## Bygg vidare
 
 - Lägg till redigering och radering av inlägg (`context.DiaryEntries.Update(...)` / `.Remove(...)`)
-- Lägg till en `Mood`-property och gruppera inlägg efter humör med LINQ (se [LINQ-frågor](linq-queries.md))
+- Lägg till en `Mood`-property och gruppera inlägg efter humör med LINQ (se [LINQ-frågor](queries.md))
 - Byt `Console.ReadLine()`-menyn mot ett enkelt REST-API ovanpå samma `DiaryContext`
 
 Vad har vi lärt oss den här gången? Modell, context, migration, spara. Nu minns din dagbok vad du skrev.

@@ -2,7 +2,7 @@
 title: Blazor
 description: "Bygg webbappar med C# istället för JavaScript. Blazor är Microsofts ramverk för interaktiva webbappar — samma C# du kan, fast i webbläsaren."
 parent: ASP.net Core
-nav_order: 20
+nav_order: 40
 has_children: True
 ---
 

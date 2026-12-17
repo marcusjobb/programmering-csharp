@@ -2,7 +2,7 @@
 title: Dependency Injection
 description: "ASP.NET Core har en dependency injection-container inbyggd från grunden — du behöver inte lägga till något separat bibliotek för att komma igång. Se…"
 parent: ASP.net Core
-nav_order: 15
+nav_order: 20
 ---
 
 # Dependency Injection

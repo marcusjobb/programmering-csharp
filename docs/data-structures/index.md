@@ -32,8 +32,8 @@ En datastruktur är ett organiserat sätt att lagra flera värden tillsammans. N
 
 ## Fråga och bearbeta samlingar
 
-- [LINQ](linq.md) — filtrera, transformera och aggregera utan handskrivna loopar
-- [Sökalgoritmer](search-algorithms.md) — linjär sökning, binärsökning och skillnaden i hastighet
+- [LINQ](linq-streams.md) — filtrera, transformera och aggregera utan handskrivna loopar
+- [Sökalgoritmer](../algorithms/search-algorithms.md) — linjär sökning, binärsökning och skillnaden i hastighet
 
 ## Skriv din egen, återanvändbara struktur
 

@@ -2,7 +2,7 @@
 title: Konstanter
 description: "En konstant är ett värde som aldrig ändras under programmets körning. I C# finns två nyckelord för detta: const och readonly."
 parent: Variabler
-nav_order: 20
+nav_order: 150
 ---
 # Konstanter
 

@@ -2,7 +2,7 @@
 title: State
 description: "Ett objekts beteende beror på dess tillstånd (ett trafikljus beter sig olika i rött, gult, grönt) — utan mönstret blir koden en enda stor switch på ett…"
 parent: "Beteendemönster (Behavioral)"
-nav_order: 60
+nav_order: 80
 ---
 
 # State

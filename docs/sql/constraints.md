@@ -2,7 +2,7 @@
 title: Constraints
 description: "Constraints i SQL används för att begränsa datan i en tabell. Det finns två typer av constraints: primary key och foreign key. Primary key används för att…"
 parent: SQL
-nav_order: 10
+nav_order: 90
 ---
 # Constraints
 

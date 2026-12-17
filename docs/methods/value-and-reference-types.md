@@ -2,7 +2,7 @@
 title: Värde- och referenstyper
 description: "out och ref handlar om att skicka en referens istället för en kopia. Men innan de blir begripliga behöver du veta något mer grundläggande: vissa typer…"
 parent: Metoder
-nav_order: 28
+nav_order: 30
 ---
 # Värde- och referenstyper — vem skickas hur?
 

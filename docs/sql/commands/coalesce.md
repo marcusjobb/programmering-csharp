@@ -2,7 +2,7 @@
 title: "COALESCE"
 description: "COALESCE ger ett reservvärde när något är NULL. Om reservvärden i resultat, COALESCE(SUM(...), 0), text som försvinner och NULLIF."
 parent: "SQL-kommandon"
-nav_order: 75
+nav_order: 90
 ---
 
 # COALESCE: ett reservvärde för NULL

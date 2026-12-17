@@ -2,7 +2,7 @@
 title: Foreach
 description: "foreach är den vanligaste loopen i C# när du jobbar med samlingar. Den går igenom varje element ett i taget — du behöver aldrig hantera ett index."
 parent: Loopar
-nav_order: 25
+nav_order: 50
 ---
 # Foreach
 

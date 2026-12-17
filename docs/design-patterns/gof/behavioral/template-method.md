@@ -2,7 +2,7 @@
 title: Template Method
 description: "Flera algoritmer följer samma grundstruktur (t.ex. flera sorteringsalgoritmer: jämför, byt plats, upprepa) men skiljer sig i detaljer. Att kopiera hela…"
 parent: "Beteendemönster (Behavioral)"
-nav_order: 70
+nav_order: 100
 ---
 
 # Template Method

@@ -2,7 +2,7 @@
 title: Destruktor och Finalizer
 description: "En destruktor (eller finalizer) är kod som körs när ett objekt förstörs. I C# hanteras minnet automatiskt av Garbage Collector — destruktorn är sällan…"
 parent: Objektorienterad programmering (OOP)
-nav_order: 60
+nav_order: 210
 ---
 # Destruktor och Finalizer
 

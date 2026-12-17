@@ -2,7 +2,7 @@
 title: Abstrakta klasser
 description: "En abstrakt klass blandar färdig kod med metoder som saknar implementation — och tvingar varje subklass att fylla i resten."
 parent: Polymorfism
-nav_order: 10
+nav_order: 20
 has_children: True
 ---
 # Abstrakta klasser

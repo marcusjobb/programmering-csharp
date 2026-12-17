@@ -2,7 +2,7 @@
 title: "IList och IDictionary — gränssnitt vs konkret typ"
 description: "List<T> och Dictionary<TKey, TValue> är konkreta klasser. IList<T> och IDictionary<TKey, TValue> är kontrakten bakom dem — och valet mellan dem spelar roll i signaturer."
 parent: Datastrukturer
-nav_order: 27
+nav_order: 110
 ---
 # IList och IDictionary — gränssnitt vs konkret typ
 

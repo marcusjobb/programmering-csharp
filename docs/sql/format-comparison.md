@@ -2,7 +2,7 @@
 title: "Dataformat — JSON, XML, CSV, BSON"
 description: "Samma data i fyra format och en jämförelsetabell som visar när du väljer vilket."
 parent: "SQL"
-nav_order: 60
+nav_order: 250
 ---
 
 # Dataformat — JSON, XML, CSV, BSON

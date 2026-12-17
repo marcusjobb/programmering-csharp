@@ -2,7 +2,7 @@
 title: "Från tabell till klass"
 description: "Hur en tabell är uppbyggd, vad varje del motsvarar i koden, och var liknelsen mellan tabell och klass tar slut."
 parent: "SQL-kommandon"
-nav_order: 110
+nav_order: 130
 ---
 
 # Från tabell till klass
@@ -272,7 +272,7 @@ Läs mer om relationer i [Entity Framework: relationer](../../orm/relationships.
 
 ## SQL och LINQ
 
-När tabellen är en lista är frågorna nästan samma sak. Här är SQL-frågor från de andra sidorna, översatta till [LINQ](../../data-structures/linq.md):
+När tabellen är en lista är frågorna nästan samma sak. Här är SQL-frågor från de andra sidorna, översatta till [LINQ](../../data-structures/linq-streams.md):
 
 | SQL | LINQ |
 |---|---|

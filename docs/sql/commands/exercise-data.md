@@ -2,7 +2,7 @@
 title: "Övningsdata"
 description: "Skriptet som skapar tabellerna person och village som alla sidor om SQL-kommandon använder."
 parent: "SQL-kommandon"
-nav_order: 1
+nav_order: 10
 ---
 
 # Övningsdata

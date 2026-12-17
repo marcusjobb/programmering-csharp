@@ -2,7 +2,7 @@
 title: Swagger och Swashbuckle
 description: "Innan Scalar fanns Swagger UI via paketet Swashbuckle.AspNetCore. Det är fortfarande vanligt i äldre .NET-projekt och tutorials — och du kommer stöta på…"
 parent: APIer
-nav_order: 20
+nav_order: 90
 ---
 
 # Swagger och Swashbuckle

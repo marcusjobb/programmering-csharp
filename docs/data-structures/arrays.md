@@ -2,7 +2,7 @@
 title: Arrays
 description: "Ibland räcker det inte med en enda variabel. En array är en samling av värden av samma typ, ordnade i en rad, med en storlek som bestäms en gång och aldrig ändras."
 parent: Datastrukturer
-nav_order: 10
+nav_order: 20
 ---
 # Arrays
 

@@ -2,7 +2,7 @@
 title: GitHub Copilot
 description: "GitHub Copilot är den mest använda AI-kodningsassistenten bland professionella utvecklare. Den sitter direkt i din IDE och kompletterar kod medan du…"
 parent: AI-modeller
-nav_order: 45
+nav_order: 50
 ---
 # GitHub Copilot
 

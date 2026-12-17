@@ -109,7 +109,7 @@ KundvagnWebb/
 └── Program.cs
 ```
 
-Ett komplett exempel med ett riktigt externt API hittar du i [MVC och API](../../api/api-mvc.md) — den här sidan upprepar inte det.
+Ett komplett exempel med ett riktigt externt API hittar du i [MVC och API](../../api/mvc-and-api.md) — den här sidan upprepar inte det.
 
 ## Razor Pages — Page Controller
 

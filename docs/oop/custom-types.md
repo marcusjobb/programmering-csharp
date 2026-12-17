@@ -2,7 +2,7 @@
 title: Egna datatyper
 description: "Ibland räcker inte int, double och string. Du kanske vill ha en typ som representerar ett belopp, en temperatur eller en enhet — och som beter sig som en…"
 parent: Objektorienterad programmering (OOP)
-nav_order: 65
+nav_order: 230
 ---
 # Egna datatyper
 

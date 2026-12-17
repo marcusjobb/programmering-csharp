@@ -1,8 +1,8 @@
 ---
 title: Sökalgoritmer
 description: "Hur hittar du ett värde i en samling utan att kontrollera varje element i onödan? Det är frågan sökalgoritmer svarar på."
-parent: Datastrukturer
-nav_order: 60
+parent: Algoritmer
+nav_order: 20
 ---
 
 # Sökalgoritmer

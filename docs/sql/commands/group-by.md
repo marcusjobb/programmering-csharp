@@ -2,7 +2,7 @@
 title: "GROUP BY"
 description: "GROUP BY lägger rader i högar och räknar per hög. Om HAVING och skillnaden mot WHERE."
 parent: "SQL-kommandon"
-nav_order: 50
+nav_order: 60
 ---
 
 # GROUP BY: räkna per grupp

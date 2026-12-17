@@ -2,7 +2,7 @@
 title: Antipatterns
 description: "Ett antipattern är motsatsen till ett designmönster — en lösning som är vanlig, kanske till och med \"fungerar\", men som i praktiken skapar fler problem än…"
 parent: Designmönster
-nav_order: 40
+nav_order: 50
 ---
 
 # Antipatterns
@@ -60,7 +60,7 @@ public class UsernameValidator { public bool Validera(string s) => s.Length > 3;
 
 Hittar du en bugg i en av kopiorna måste du komma ihåg att fixa den i *alla* kopior — och det är precis det som glöms bort.
 
-**Fix:** Extrahera ett gemensamt interface eller basklass, använd [komposition eller arv](../oop/composition-before-inheritance.md) på riktigt istället för att duplicera.
+**Fix:** Extrahera ett gemensamt interface eller basklass, använd [komposition eller arv](../oop/composition-over-inheritance.md) på riktigt istället för att duplicera.
 
 ## Golden Hammer
 

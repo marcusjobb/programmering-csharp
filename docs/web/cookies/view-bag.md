@@ -2,7 +2,7 @@
 title: ViewBag
 description: "En ViewBag finns i ASP.NET Core MVC och används för att överföra data mellan olika sidor."
 parent: Cookies
-nav_order: 30
+nav_order: 60
 ---
 # ViewBag
 

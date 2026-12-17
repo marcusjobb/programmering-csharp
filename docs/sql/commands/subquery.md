@@ -2,7 +2,7 @@
 title: "Subquery"
 description: "En fråga inuti en fråga. Om subqueries som ger ett värde eller en lista, och korrelerade subqueries."
 parent: "SQL-kommandon"
-nav_order: 70
+nav_order: 80
 ---
 
 # Subquery: en fråga inuti en fråga

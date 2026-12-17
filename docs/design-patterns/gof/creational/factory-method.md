@@ -2,7 +2,7 @@
 title: Factory Method
 description: "Simple Factory samlar skapandet på ett ställe, men det stället måste fortfarande veta om alla konkreta klasser via sin switch. Factory Method flyttar…"
 parent: "Skapande mönster (Creational)"
-nav_order: 10
+nav_order: 30
 ---
 
 # Factory Method

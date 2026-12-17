@@ -2,7 +2,7 @@
 title: Tecken och text
 description: "char lagrar exakt ett tecken. string lagrar en sekvens av dem — och är, till skillnad från alla andra grundtyper i detta kapitel, en referenstyp."
 parent: Variabler
-nav_order: 14
+nav_order: 130
 ---
 # Tecken och text
 
@@ -64,7 +64,7 @@ Console.WriteLine(original);   // "hej" — orörd
 Console.WriteLine(versal);     // "HEJ" — en ny sträng
 ```
 
-Det är samma idé som [immutability hos records](../oop/records.md) — bara att `string` haft den egenskapen i C# sedan språket föddes. Bygger du en sträng i en loop med `+=` skapas en ny sträng för *varje* varv, vilket blir kostsamt vid många iterationer — se [StringBuilder](stringbuilder.md) för lösningen.
+Det är samma idé som [immutability hos records](../data-structures/records.md) — bara att `string` haft den egenskapen i C# sedan språket föddes. Bygger du en sträng i en loop med `+=` skapas en ny sträng för *varje* varv, vilket blir kostsamt vid många iterationer — se [StringBuilder](stringbuilder.md) för lösningen.
 
 ### Jämföra strängar
 

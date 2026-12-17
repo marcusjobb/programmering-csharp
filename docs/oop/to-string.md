@@ -2,7 +2,7 @@
 title: ToString-override
 description: "Alla klasser i C# ärver från object. Det ger alla objekt en ToString()-metod — men standardversionen returnerar bara typnamnet. Genom att overrida den kan…"
 parent: Objektorienterad programmering (OOP)
-nav_order: 19
+nav_order: 70
 ---
 # ToString — override av basobjektets metod
 

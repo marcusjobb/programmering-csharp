@@ -2,7 +2,7 @@
 title: Prompting
 description: "En prompt är instruktionen du skickar till ett AI. Kvaliteten på prompten avgör kvaliteten på svaret. Prompting är en professionell skill — inte magin det…"
 parent: AI
-nav_order: 20
+nav_order: 30
 has_children: true
 ---
 # Prompting

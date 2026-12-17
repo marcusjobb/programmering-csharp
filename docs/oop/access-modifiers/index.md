@@ -2,7 +2,7 @@
 title: Åtkomstmoderator
 description: "En åtkomstmoderator är en modifierare som används för att definiera åtkomsten till en klassmedlem. Detta innebär att du kan bestämma vilka klassmedlemmar…"
 parent: Objektorienterad programmering (OOP)
-nav_order: 50
+nav_order: 120
 has_children: True
 ---
 # Åtkomstmoderator

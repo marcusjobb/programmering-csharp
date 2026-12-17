@@ -2,7 +2,7 @@
 title: "DELETE"
 description: "DELETE tar bort rader. Om WHERE, transaktioner och främmande nycklar som stoppar felaktiga borttagningar."
 parent: "SQL-kommandon"
-nav_order: 100
+nav_order: 120
 ---
 
 # DELETE: ta bort rader

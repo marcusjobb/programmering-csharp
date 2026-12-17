@@ -2,7 +2,7 @@
 title: Binär
 description: "Vi ska nu utforska hur man skapar och läser binära filer i C#. Det är faktiskt ganska coolt!"
 parent: Filhantering
-nav_order: 10
+nav_order: 50
 ---
 ## Binär
 
