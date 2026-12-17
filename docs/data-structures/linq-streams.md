@@ -248,6 +248,27 @@ foreach (var (l, r) in full)
 
 Glöm inte att frågan inte körs förrän du ber om svaret. Lurigt första gången, grymt sen.
 
+## OfType — filtrera på typ
+
+I en lista med en basklass eller ett interface ligger objekt av olika slag. `OfType<T>()` plockar ut dem som är av typen `T`:
+
+```csharp
+List<Character> scene = new List<Character>
+{
+    new Hero("Mira", 100),
+    new Monster("Gruff", 60),
+    new Wizard("Zelda", 70)     // Wizard implementerar IHealer
+};
+
+foreach (Hero h in scene.OfType<Hero>())
+    Console.WriteLine($"Hjälte: {h.Name}");
+
+foreach (IHealer healer in scene.OfType<IHealer>())
+    healer.Heal(scene[0]);
+```
+
+Det fungerar lika bra på en klass som på ett [interface](../oop/inheritance.md). Resultatet är redan rätt typ, så du slipper både `is` och cast.
+
 ## TL;DR
 
 LINQ = deklarativt arbete med samlingar. `Where` filtrerar, `Select` transformerar, `OrderBy` sorterar, aggregatmetoderna räknar ihop. Kedja metoderna för läsbar, kompakt kod. Kom ihåg `ToList()` när du vill ha ett fast resultat.

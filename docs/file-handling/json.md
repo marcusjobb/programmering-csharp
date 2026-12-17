@@ -161,18 +161,19 @@ En vanlig metod för att läsa av JSON-data utan Newtonsoft.Json är att använd
 Här är ett exempel på hur du kan använda `System.Text.Json` för att läsa av JSON-data:
 
 ```csharp
-string json = @"
+string json = """
 {
-  ""name"":Darth Vader"",
-  ""age"": 45,
-  ""gender"":Male""
-}";
+  "name": "Darth Vader",
+  "age": 45,
+  "gender": "Male"
+}
+""";
 
 JsonDocument doc = JsonDocument.Parse(json);
 
-string name = doc.RootElement.GetProperty("namn").GetString();
-int age = doc.RootElement.GetProperty("ålder").GetInt32();
-string gender = doc.RootElement.GetProperty("kön").GetString();
+string name = doc.RootElement.GetProperty("name").GetString();
+int age = doc.RootElement.GetProperty("age").GetInt32();
+string gender = doc.RootElement.GetProperty("gender").GetString();
 ```
 
 I det här exemplet använder vi `JsonDocument.Parse()`-metoden från `System.Text.Json` för att analysera JSON-strängen och skapa ett `JsonDocument`-objekt. Sedan använder vi `GetProperty()`-metoden för att få tag på specifika egenskaper från JSON-data.
@@ -212,10 +213,54 @@ När du kör detta program kommer det att skapa en instans av `Character`-klasse
 Output:
 
 ```json
-{ "Namn": "Luke Skywalker", "Ålder": 25, "Kön": "Manlig" }
+{"Name":"Luke Skywalker","Age":25,"Gender":"Manlig"}
 ```
 
 Detta är det grundläggande exemplet på hur man serialiserar med `System.Text.Json`. Du kan anpassa och använda det i din egen kod för att serialisera olika objekt till JSON.
+
+### Fält ger tom JSON
+
+`System.Text.Json` ser properties, inte fält. Ett fält är `public string Name;`. En property är `public string Name { get; set; }`. Med fält blir resultatet tomt:
+
+```csharp
+class FieldHero
+{
+    public string Name = "";
+    public int Health;
+}
+
+Console.WriteLine(JsonSerializer.Serialize(new FieldHero { Name = "Mira", Health = 100 }));
+```
+
+### Output
+
+```
+{}
+```
+
+Byt till properties så kommer allt med. Vill du ha läsbar text med radbrytningar och indrag, skicka med `WriteIndented`:
+
+```csharp
+class PropHero
+{
+    public string Name { get; set; } = "";
+    public int Health { get; set; }
+}
+
+var options = new JsonSerializerOptions { WriteIndented = true };
+Console.WriteLine(JsonSerializer.Serialize(new PropHero { Name = "Mira", Health = 100 }, options));
+```
+
+### Output
+
+```
+{
+  "Name": "Mira",
+  "Health": 100
+}
+```
+
+Det går också att be serialiseraren ta med fält med `IncludeFields = true`, men properties är det vanliga.
 
 ## Fördelar och Nackdelar med JSON
 

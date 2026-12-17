@@ -115,6 +115,25 @@ Läser: hämta `person.Address.City` — om något längs vägen är null, anvä
 
 `null` är inte noll och inte tom text. Det är en tom hylla där lådan borde stå.
 
+## Kolla inputen först
+
+Operatorerna ovan hanterar `null` som du **förväntar** dig. Ibland är `null` helt enkelt fel, och då är det bättre att stoppa direkt än att låta det krypa vidare. Som när du bakar: titta i skafferiet innan du smälter chokladen.
+
+```csharp
+decimal CalculateTotal(Order? order)
+{
+    // 1. Kolla ingredienserna
+    ArgumentNullException.ThrowIfNull(order);
+    if (order.Items.Count == 0)
+        return 0;
+
+    // 2. Nu kan vi baka
+    return order.Items.Sum(i => i.Price);
+}
+```
+
+`ArgumentNullException.ThrowIfNull(order)` kastar ett undantag med parameterns namn (`order`) om värdet är `null`. Kompilatorn förstår dessutom att `order` inte är `null` på raderna efter, så du får ingen varning och behöver inget `!`. Felet kommer direkt och tydligt, i stället för långt därifrån och svårt att spåra.
+
 ## TL;DR
 
 | Syntax | Vad det gör |

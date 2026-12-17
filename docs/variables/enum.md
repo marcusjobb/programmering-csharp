@@ -276,6 +276,53 @@ Varje gång du ser dig själv skriva en sträng som ett av ett begränsat antal 
 
 Slipp gissa om det stavas "Sommar", "sommar" eller "Somar". Kompilatorn håller ordning åt dig.
 
+## Från text till enum — Parse och TryParse
+
+Användaren skriver in text och du vill ha ett enum-värde. Ta en labyrint där spelaren väljer väg:
+
+```csharp
+enum Riktning
+{
+    Upp,
+    Ner,
+    Norr,
+    Söder,
+    Öst,
+    Väst,
+}
+```
+
+```csharp
+string input = "norr";
+Riktning val = Enum.Parse<Riktning>(input, true);
+Console.WriteLine(val + " " + (int)val);   // Norr 2
+```
+
+Andra argumentet, `true`, gör att skiftläget inte spelar roll: `norr`, `NORR` och `Norr` blir alla `Riktning.Norr`. Skriver användaren något som inte finns kastar `Parse` ett `ArgumentException`. När texten kommer från en människa är `TryParse` det säkra valet:
+
+```csharp
+foreach (var s in new[] { "VÄST", "sydost" })
+{
+    if (Enum.TryParse<Riktning>(s, true, out Riktning r))
+        Console.WriteLine("Du går " + r);
+    else
+        Console.WriteLine("Okänd riktning: " + s);
+}
+```
+
+### Output
+
+```
+Du går Väst
+Okänd riktning: sydost
+```
+
+`TryParse` svarar `true` eller `false` och lägger resultatet i `out`-variabeln. Inget undantag, och programmet bestämmer själv vad som händer. Tumregel: `Parse` när du vet att texten är rätt, `TryParse` när användaren skriver fritt.
+
+Lägg märke till att `Norr` skrevs ut som `2`, inte `0`. Heltalen räknas från toppen av deklarationen, och `Upp` och `Ner` kom först. Sätt värdena själv (`Norr = 0`) om siffrorna spelar roll.
+
+En fälla: `TryParse` godkänner även siffror, så `Enum.TryParse<Riktning>("42", out var x)` ger `true` fast ingen riktning har värdet 42. Kontrollera med `Enum.IsDefined(x)` om du vill vara säker.
+
 ## TL;DR
 
 Enum ger namn åt fasta heltalsvärden. Bättre än magiska siffror och strängar — kompilatorn kontrollerar att du använder giltiga värden. Passar perfekt med `switch`. Använd `[Flags]` när värden kan kombineras.

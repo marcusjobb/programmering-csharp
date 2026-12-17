@@ -122,6 +122,41 @@ Reflection är långsammare än direkt kod — att slå upp properties och attri
 
 Ett attribut är en post-it på koden. Lappen gör inget förrän någon läser den.
 
+## Skapa objekt och sätta värden utan att känna klassen
+
+Reflection kan också skapa objekt och skriva till properties via namnet:
+
+```csharp
+Type type = typeof(Customer);
+object? obj = Activator.CreateInstance(type);   // new Customer(), via typen
+
+if (obj != null)
+{
+    type.GetProperty("Name")?.SetValue(obj, "Ada");              // obj.Name = "Ada"
+    Console.WriteLine(type.GetProperty("Name")?.GetValue(obj));  // Ada
+}
+```
+
+Skriver du fel namn, `GetProperty("Nmae")`, ger det `null` och ingenting händer. Med `new Customer { Nmae = ... }` hade kompilatorn stoppat dig. Det är priset: reflection går förbi kompilatorns kontroller.
+
+### En metod som fungerar på vilken klass som helst
+
+Eftersom allt ärver från `object` kan en [extension method](../methods/extension-methods.md) på `object` använda reflection mot alla typer. Här ett litet felsökningsverktyg:
+
+```csharp
+public static string ToDebugString(this object obj)
+{
+    var parts = obj.GetType().GetProperties()
+        .Select(p => $"{p.Name} = {p.GetValue(obj) ?? "saknas"}");
+    return string.Join(", ", parts);
+}
+
+var ada = new Customer { Name = "Ada" };
+Console.WriteLine(ada.ToDebugString());   // Name = Ada, Phone = saknas, Age = saknas
+```
+
+Det här kräver att `Customer` har properties `Name`, `Phone` och `Age`. Metoden skriver ut det som finns, utan att känna klassen i förväg. Använd reflection när typen är okänd i förväg, inte när du kan skriva `new`.
+
 ## TL;DR
 
 Attribut är metadata som i sig inte gör något — det är kod som läser attributen via reflection (`GetCustomAttribute`, `GetProperties`, `typeof`) som ger dem effekt. Det är exakt den mekaniken som gör att EF Core och System.Text.Json kan förstå dina klasser bara genom att titta på dem, utan att du skriver separat konfiguration.

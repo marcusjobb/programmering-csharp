@@ -156,6 +156,49 @@ Några vanliga användningsfall för dictionary:
 
 Glöm inte att fråga om nyckeln finns innan du sliter upp lådan.
 
+## Dictionary med objekt som värde
+
+Värdet i en dictionary kan vara en egen klass, inte bara `int` eller `string`. Nyckeln är det du söker på, värdet är ett helt objekt:
+
+```csharp
+class Hero
+{
+    public string Name { get; set; } = "";
+    public string Alias { get; set; } = "";
+    public Hero? Cousin { get; set; }
+}
+
+var flying = new Dictionary<string, Hero>();
+
+Hero superman = new Hero() { Name = "Clark Kent", Alias = "Superman" };
+Hero supergirl = new Hero()
+    { Name = "Kara Danvers", Alias = "Supergirl", Cousin = superman };
+superman.Cousin = supergirl;
+
+flying.Add("Superman", superman);
+flying.Add("Supergirl", supergirl);
+
+Console.WriteLine(flying["Supergirl"].Cousin!.Name);          // Clark Kent
+Console.WriteLine(flying["Supergirl"].Cousin!.Cousin!.Name);  // Kara Danvers
+```
+
+`Hero superman = new Hero() { Name = ..., Alias = ... }` är en objektinitierare, och är samma sak som att skapa objektet och sätta varje property på egen rad.
+
+Titta på ordningen. `Cousin = superman` kan stå direkt när supergirl skapas, för `superman` finns redan. Men `superman.Cousin = supergirl` måste sättas efteråt, eftersom supergirl inte fanns när superman skapades.
+
+Nu pekar de två på varandra, en så kallad cirkulärreferens. Det är lagligt och kraschar inte, men en `while`-loop som följer `.Cousin` utan stoppvillkor snurrar för evigt.
+
+### Dictionary håller referenser
+
+Variabeln `supergirl` och dictionaryns värde är **samma objekt**, inte två kopior:
+
+```csharp
+flying["Supergirl"].Name = "Kara Zor-El";
+Console.WriteLine(supergirl.Name);   // Kara Zor-El
+```
+
+Ändrar du via dictionaryn ändras objektet överallt. Läs mer i [värde- och referenstyper](../methods/value-and-reference-types.md).
+
 ## Obligatorisk dad-joke
 
 Varför blev dictionary aldrig avvisat på en fest?
