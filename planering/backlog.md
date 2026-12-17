@@ -44,40 +44,40 @@ Rekommendationen är redan inräknad i punkterna nedan, men de är inte bekräft
 
 ## Fas 1: Struktur och ordning (bara index, ingen import)
 
-*2026-12-17: Marcus godkände masterindexet och rekommendationerna ("bara kör"). Flyttar, namnbyten, nav_order, parent vid kapitelbyte, länkar och redirects gjorda i båda böckerna med skript (0 trasiga länkar, bygge ok). **Sammanslagningar av innehåll är inte gjorda** (else/else-if, double/float, methods, overloading, ER-diagram, microservices): de hör till fas 2. Titlar är inte ändrade (språkspecifika titlar behålls). Återstår: F1-24 slutkontrollskript. Marcus granskar.*
+*2026-12-17: Marcus godkände masterindexet och rekommendationerna ("bara kör"). Flyttar, namnbyten, nav_order, parent vid kapitelbyte, länkar och redirects gjorda i båda böckerna med skript (0 trasiga länkar, bygge ok). **Sammanslagningar av innehåll är inte gjorda** (else/else-if, double/float, methods, overloading, ER-diagram, microservices): de hör till fas 2. Titlar är inte ändrade (språkspecifika titlar behålls). Slutkontroll: `planering/check-structure.py` (körs från vilken mapp som helst, böckerna ligger bredvid varandra). Utfall 2026-12-17: C# 7 och Java 6 avvikelser, alla väntade: 6 sammanslagningar som hör till fas 2 (er-diagram, methods, overloading; double/float, else, microservices) och sidor som aldrig fanns i indexet (`exception-filter`, `static`, mysql-sidorna, `choice-format`) som beslutas i F2-08/F2-09/F2-15. Kapitelnivån (F1-01) var redan lika i båda böckerna; Java-titlarna på `orm` och `web` är nu JPA och Spring Data / Spring Boot. Marcus granskar.*
 
 Målet är att kapitel och sidor ligger i samma ordning, med samma mappnamn, filnamn och titlar, i båda böckerna. En punkt per kapitel, i bokens ordning. **Namnbytet till engelska är redan gjort (F0-04, F0-05).** Det som återstår i fas 1 är att flytta sidor mellan kapitel, ge dem sluggen från `struktur.md` (som nu är engelsk) och sätta `nav_order`. Varje flytt behöver en redirect i `redirects.json`.
 
-- [~] **F1-00** **Masterindexet. UTKAST KLART 2026-10-15, väntar på Marcus godkännande.** *Uppdaterad 2026-10-21 till engelska sluggar och omräknade ✔/↪ efter F0-04 och F0-05.* Se `struktur.md` (alla 350 + 143 sidor placerade, 0 oplacerade; avsnittet *Beslut kvar* listar 10 saker att titta på). F1-01 och framåt startar först när indexet är godkänt. Skapa `planering/struktur.md`: en tabell per kapitel med alla sidor i beslutad ordning, med kolumnerna *Sidtitel, Slug, C#, Java, Python, Språkspecifik, Paritet* (finns / saknas / stub / "–"). *Paritet* är tom i fas 1 och fylls i vid F3B-00. Ta här beslut om vilket kapitel varje sida hör hemma i (n72, n74, n75, n94 och Java-sidan `github/`). Alla senare punkter bygger på detta, så Marcus godkänner indexet innan F1-01. 🔶 D4
-- [ ] **F1-01** Kapitelnivån. Samma `nav_order` för kapitlen i båda böckerna. Mappnamnen är redan lika (F0-04, F0-05). Bokens förstasida (`index.md`) listar kapitlen i samma ordning.
+- [x] **F1-00** **Masterindexet. UTKAST KLART 2026-10-15, väntar på Marcus godkännande.** *Uppdaterad 2026-10-21 till engelska sluggar och omräknade ✔/↪ efter F0-04 och F0-05.* Se `struktur.md` (alla 350 + 143 sidor placerade, 0 oplacerade; avsnittet *Beslut kvar* listar 10 saker att titta på). F1-01 och framåt startar först när indexet är godkänt. Skapa `planering/struktur.md`: en tabell per kapitel med alla sidor i beslutad ordning, med kolumnerna *Sidtitel, Slug, C#, Java, Python, Språkspecifik, Paritet* (finns / saknas / stub / "–"). *Paritet* är tom i fas 1 och fylls i vid F3B-00. Ta här beslut om vilket kapitel varje sida hör hemma i (n72, n74, n75, n94 och Java-sidan `github/`). Alla senare punkter bygger på detta, så Marcus godkänner indexet innan F1-01. 🔶 D4
+- [x] **F1-01** Kapitelnivån. Samma `nav_order` för kapitlen i båda böckerna. Mappnamnen är redan lika (F0-04, F0-05). Bokens förstasida (`index.md`) listar kapitlen i samma ordning.
 
 Kapitelordningen (lika i båda böckerna) är, med mappnamn: Grunder `basics` 15, Variabler `variables` 20, If `conditionals` 30, Diagram `diagrams` 40, Loopar `loops` 50, Metoder `methods` 60, Undantagshantering `exceptions` 62, Datastrukturer `data-structures` 70, Algoritmer `algorithms` 75, OOP `oop` 80, Designmönster `design-patterns` 85, Filhantering `file-handling` 90, SQL `sql` 100, ORM `orm` 110, Testa din kod `testing` 115, APIer `api` 120, GUI `gui` 125, Webb `web` 130, Asynkron `async` 140, AI `ai` 150, Verktyg `tools` 970, Övrigt `misc` 980, Ordlista `glossary` 985, Andra e-böcker `other-books` 990, Licens `license` 999.
 
 Per kapitel gäller samma sak: sidorna som redan finns får samma ordning, filnamn och titel enligt masterindexet i båda böckerna. Saknade sidor lämnas som "saknas" i masterindexet, och inga stubbar skapas (D2).
 
-- [ ] **F1-02** Grunder (n1–6; Java har bara en sida, `Java.md`, som får bli n3)
-- [ ] **F1-03** Variabler (n7–31; störst skillnad: Java har en sida per typ, C# har samlingssidor)
-- [ ] **F1-04** If (n32–36) och Diagram (n37–40). ER-diagrammets hemvist beslutas i F1-00 (n39 mot n131)
-- [ ] **F1-05** Loopar (n41–47)
-- [ ] **F1-06** Metoder (n48–56)
-- [ ] **F1-07** Undantagshantering (n57–59)
-- [ ] **F1-08** Datastrukturer (n60–76). Här flyttar Records (n72) in och Sökalgoritmer/Grafer (n74, n75) ut till Algoritmer
-- [ ] **F1-09** Algoritmer (n77–80)
-- [ ] **F1-10** OOP (n81–107). Det största kapitlet, så dela i två commits: sidor på nivå 1, sedan underkapitlen (Åtkomstmoderator, Polymorfism, Delegater, Events). Static flyttas ut ur Åtkomstmoderator (n94)
-- [ ] **F1-11** Designmönster (n108–112)
-- [ ] **F1-12** Filhantering (n113–123)
-- [ ] **F1-13** SQL (n124–133). Java har `sql/kommandon` redan likt C#. Resten ordnas efter masterindexet, och ER-diagram-dubbletten löses
-- [ ] **F1-14** ORM (n134–137)
-- [ ] **F1-15** Testa din kod (n138–141)
-- [ ] **F1-16** APIer (n142–149)
-- [ ] **F1-17** GUI (n150)
-- [ ] **F1-18** Webb: ASP.NET Core / Spring (n151–154)
-- [ ] **F1-19** Asynkron (n155–158)
-- [ ] **F1-20** AI (n159–160)
-- [ ] **F1-21** Verktyg: Installation, Git, GitHub Actions, Webbtjänster, Testa dig själv (n161–164). Javas `github/` flyttas in under Verktyg
-- [ ] **F1-22** Övrigt (n165–169)
-- [ ] **F1-23** Ordlista (n170–171) samt rotsidorna Om sidan, Andra e-böcker och Licens
-- [ ] **F1-24** **Slutkontroll av fas 1.** Ett skript jämför mappar, slugs, titlar och `nav_order` i båda böckerna mot masterindexet och listar alla avvikelser. Skriptet dokumenteras och kan återanvändas för Python-boken
+- [x] **F1-02** Grunder (n1–6; Java har bara en sida, `Java.md`, som får bli n3)
+- [x] **F1-03** Variabler (n7–31; störst skillnad: Java har en sida per typ, C# har samlingssidor)
+- [x] **F1-04** If (n32–36) och Diagram (n37–40). ER-diagrammets hemvist beslutas i F1-00 (n39 mot n131)
+- [x] **F1-05** Loopar (n41–47)
+- [x] **F1-06** Metoder (n48–56)
+- [x] **F1-07** Undantagshantering (n57–59)
+- [x] **F1-08** Datastrukturer (n60–76). Här flyttar Records (n72) in och Sökalgoritmer/Grafer (n74, n75) ut till Algoritmer
+- [x] **F1-09** Algoritmer (n77–80)
+- [x] **F1-10** OOP (n81–107). Det största kapitlet, så dela i två commits: sidor på nivå 1, sedan underkapitlen (Åtkomstmoderator, Polymorfism, Delegater, Events). Static flyttas ut ur Åtkomstmoderator (n94)
+- [x] **F1-11** Designmönster (n108–112)
+- [x] **F1-12** Filhantering (n113–123)
+- [x] **F1-13** SQL (n124–133). Java har `sql/kommandon` redan likt C#. Resten ordnas efter masterindexet, och ER-diagram-dubbletten löses
+- [x] **F1-14** ORM (n134–137)
+- [x] **F1-15** Testa din kod (n138–141)
+- [x] **F1-16** APIer (n142–149)
+- [x] **F1-17** GUI (n150)
+- [x] **F1-18** Webb: ASP.NET Core / Spring (n151–154)
+- [x] **F1-19** Asynkron (n155–158)
+- [x] **F1-20** AI (n159–160)
+- [x] **F1-21** Verktyg: Installation, Git, GitHub Actions, Webbtjänster, Testa dig själv (n161–164). Javas `github/` flyttas in under Verktyg
+- [x] **F1-22** Övrigt (n165–169)
+- [x] **F1-23** Ordlista (n170–171) samt rotsidorna Om sidan, Andra e-böcker och Licens
+- [x] **F1-24** **Slutkontroll av fas 1.** Ett skript jämför mappar, slugs, titlar och `nav_order` i båda böckerna mot masterindexet och listar alla avvikelser. Skriptet dokumenteras och kan återanvändas för Python-boken
 
 ## Fas 2: Städa sidstruktur i varje bok (SLÅ, DELA, FLYTTA)
 
