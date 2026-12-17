@@ -33,7 +33,7 @@ public class App
 
 En ändring i e-postleverantören rör samma klass som en ändring i skatteberäkningen. Sammanslagningskonflikter i git blir vanliga eftersom alla ändrar samma fil. Går inte att testa isolerat — vill du testa `CalculateTax` drar du med dig hela klassens övriga beroenden. Klassen växer och växer, ingen vågar röra den.
 
-**Fix:** Bryt isär enligt Single Responsibility-principen (se [Interfaces](../oop/polymorphism/interfaces/index.md), [Repository](repository-dependency-inversion.md)) — en klass, ett ansvar.
+**Fix:** Bryt isär enligt Single Responsibility-principen (se [SRP — vem ringer?](solid/srp.md), [Interfaces](../oop/polymorphism/interfaces/index.md), [Repository](repository-dependency-inversion.md)) — en klass, ett ansvar.
 
 ## Spaghetti Code
 
@@ -64,7 +64,7 @@ Hittar du en bugg i en av kopiorna måste du komma ihåg att fixa den i *alla* k
 
 ## Golden Hammer
 
-Redan täckt i detalj på [Generics-sidan](../data-structures/generics.md#vanliga-antipatterns) — att använda samma verktyg eller mönster på allt, oavsett om det passar. Värt att nämna här igen: det gäller inte bara generics. Att tvinga in Singleton, Factory eller Observer överallt "för att det är ett mönster" är samma antipattern, bara med ett annat verktyg i handen.
+Redan täckt i detalj på [Generics-sidan](../data-structures/generics.md#vanliga-antipatterns) — att använda samma verktyg eller mönster på allt, oavsett om det passar. Värt att nämna här igen: det gäller inte bara generics. Att tvinga in Singleton (se [Singleton-fällan](singleton-trap.md)), Factory eller Observer överallt "för att det är ett mönster" är samma antipattern, bara med ett annat verktyg i handen.
 
 ## Magic Numbers och Magic Strings
 

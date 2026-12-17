@@ -33,11 +33,11 @@ public class EfKundRepository : IKundRepository
 }
 ```
 
-Resten av applikationen pratar bara med `IKundRepository`. Vid test kan du ge den en `FakeKundRepository` som håller sina kunder i en vanlig `List<T>` — ingen databas krävs.
+Resten av applikationen pratar bara med `IKundRepository`. Vid test kan du ge den en `FakeKundRepository` som håller sina kunder i en vanlig `List<T>` — ingen databas krävs. Hur du vet att en fake och en riktig lagring beter sig lika visar [Kontraktstester för repositories](repository-contract-tests.md), och [Unit of Work](unit-of-work.md) tar upp hur flera ändringar sparas tillsammans.
 
 ## Dependency Inversion — principen bakom
 
-Det här är "D" i SOLID, och det är en **princip**, inte kod: *högnivåkod ska bero på abstraktioner (interfaces), inte på konkreta lågnivådetaljer.*
+Det här är "D" i [SOLID](solid/isp-dip.md), och det är en **princip**, inte kod: *högnivåkod ska bero på abstraktioner (interfaces), inte på konkreta lågnivådetaljer.*
 
 ```csharp
 // Fel väg — OrderService beror direkt på en konkret EF-klass
@@ -65,7 +65,7 @@ De här två termerna blandas ofta ihop, men de svarar på olika frågor:
 | **Dependency Inversion** | En designprincip | *Vem ska en klass bero på — konkreta klasser eller interfaces?* |
 | **Dependency Injection** | En teknik | *Hur får klassen tag i den instans den behöver?* |
 
-`OrderService`-exemplet ovan följer Dependency Inversion — konstruktorn tar ett interface. Men *någon* måste fortfarande skapa och skicka in den konkreta instansen (`new EfKundRepository(...)` eller `new OrderService(new EfKundRepository(...))`). Det steget — att koppla ihop interfacet med en konkret implementation, ofta automatiskt via en container — är Dependency Injection. Se [Dependency Injection i ASP.NET Core](../web/dependency-injection.md) för hur det görs i praktiken.
+`OrderService`-exemplet ovan följer Dependency Inversion — konstruktorn tar ett interface. Men *någon* måste fortfarande skapa och skicka in den konkreta instansen (`new EfKundRepository(...)` eller `new OrderService(new EfKundRepository(...))`). Det steget — att koppla ihop interfacet med en konkret implementation, ofta automatiskt via en container — är Dependency Injection. Se [Composition root](composition-root.md) för var objekten sätts ihop, och [Dependency Injection i ASP.NET Core](../web/dependency-injection.md) för hur det görs i praktiken.
 
 Tänk vägguttag: lampan bryr sig inte om var strömmen kommer ifrån, bara att kontakten passar.
 

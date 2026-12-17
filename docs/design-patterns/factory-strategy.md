@@ -49,7 +49,7 @@ INotifier notifier = NotifierFactory.Create("email");
 notifier.Send("Din beställning har skickats.");
 ```
 
-Anroparen bryr sig bara om `INotifier` — vilken konkret klass som faktiskt skapas är factoryns beslut, inte anroparens. Lägger du till en `PushNotifier` senare ändrar du bara factoryn, aldrig koden som använder notifiers.
+Anroparen bryr sig bara om `INotifier` — vilken konkret klass som faktiskt skapas är factoryns beslut, inte anroparens. Lägger du till en `PushNotifier` senare ändrar du bara factoryn, aldrig koden som använder notifiers. När det lönar sig att skriva en factory, och när det är för tidigt, står på [Factory när new sprids](factory-shotgun-surgery.md).
 
 ## Strategy — byt algoritm vid körning
 
@@ -61,7 +61,7 @@ public interface IRabattStrategi
     decimal BeräknaRabatt(decimal pris);
 }
 
-public class ingenRabatt : IRabattStrategi
+public class IngenRabatt : IRabattStrategi
 {
     public decimal BeräknaRabatt(decimal pris) => 0;
 }
@@ -76,7 +76,7 @@ public class ProcentRabatt : IRabattStrategi
 public class Order
 {
     public decimal Pris { get; set; }
-    public IRabattStrategi Rabatt { get; set; } = new ingenRabatt();
+    public IRabattStrategi Rabatt { get; set; } = new IngenRabatt();
 
     public decimal SlutPris() => Pris - Rabatt.BeräknaRabatt(Pris);
 }

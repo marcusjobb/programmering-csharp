@@ -173,3 +173,9 @@ Ett rött test först känns bakvänt. Det är meningen: nu vet du att testet fa
 1. Implementera en metod `IsPrimeNumber(int n)` med TDD — skriv testerna först för: `1` (ej primtal), `2` (primtal), `4` (ej primtal), `17` (primtal).
 2. Bygg en miniräknare med TDD som stöder addition, subtraktion, multiplikation och division (inklusive division med noll).
 3. Skriv tester för en metod som tar en lista med heltal och returnerar den med alla dubletter borttagna — implementera sedan metoden.
+
+## Vidare
+
+- [Enhetstester från grunden](unit-tests.md): arbetet med xUnit steg för steg.
+- [TDD i praktiken](tdd-in-practice.md): testlista, fake it och buggen först.
+- [Testdubbletter](test-doubles.md): när koden pratar med något du inte vill köra på riktigt.

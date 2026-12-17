@@ -7,7 +7,7 @@ nav_order: 20
 
 # Dependency Injection
 
-ASP.NET Core har en dependency injection-container inbyggd från grunden — du behöver inte lägga till något separat bibliotek för att komma igång. Se [Dependency Inversion](../design-patterns/repository-dependency-inversion.md) för principen bakom, den här sidan handlar om själva mekaniken.
+ASP.NET Core har en dependency injection-container inbyggd från grunden — du behöver inte lägga till något separat bibliotek för att komma igång. Se [Dependency Inversion](../design-patterns/repository-dependency-inversion.md) för principen bakom, den här sidan handlar om själva mekaniken. Var objekten sätts ihop står på [Composition root](../design-patterns/composition-root.md).
 
 ## När du läst detta ska du kunna
 
@@ -72,6 +72,8 @@ builder.Services.AddScoped<AppDbContext>();
 Faktiskt registrerar `builder.Services.AddDbContext<AppDbContext>(...)` (den vanliga EF Core-hjälpmetoden) automatiskt med `Scoped`-livslängd — just för att undvika det här misstaget.
 
 Tänk restaurang: du beställer en sked och får en. Du går inte ut i köket och smider den själv.
+
+Vad händer när en singleton tar emot en scoped tjänst? Det visar [Livstider och captive dependency](../design-patterns/di-lifetimes.md).
 
 ## TL;DR
 
