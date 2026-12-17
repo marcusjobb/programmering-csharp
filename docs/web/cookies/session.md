@@ -6,7 +6,7 @@ nav_order: 60
 ---
 # Session
 
-En session är en tillfällig lagring av data som är kopplad till en användare. Sessionen lagras på servern och är inte tillgänglig för andra användare. Sessionen lagras som en cookie på användarens dator och kan användas för att spara användarinställningar eller temporära värden som används under en session, till exempel varukorgsinformation eller aktuell sida i ett forum.
+En session är en tillfällig lagring av data som är kopplad till en användare. Sessionen lagras på servern och är inte tillgänglig för andra användare. Sessionen kopplas till användaren med en cookie på användarens dator och kan användas för att spara användarinställningar eller temporära värden som används under en session, till exempel varukorgsinformation eller aktuell sida i ett forum.
 
 
 ## TL;DR
@@ -23,9 +23,9 @@ Genom att använda sessionen kan vi erbjuda en mer anpassad och personlig använ
 
 ### Konfigurering av ASP.NET Core för att använda session
 
-För att använda sessionen i ASP.NET Core måste vi först konfigurera applikationen för att stödja sessionen. Detta kan göras genom att lägga till följande kod i `Startup.cs`:
+För att använda sessionen i ASP.NET Core måste vi först konfigurera applikationen för att stödja sessionen. Detta kan göras genom att lägga till följande kod i `Program.cs`:
 
-Efter raden `services.AddControllersWithViews();`:
+Efter raden `builder.Services.AddControllersWithViews();`:
 ```csharp
 builder.Services.AddDistributedMemoryCache();
 
@@ -51,7 +51,7 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
-        Session["SessionName"] = "SessionValue";
+        HttpContext.Session.SetString("SessionName", "SessionValue");
         return View();
     }
 }
@@ -68,12 +68,10 @@ I en vy kan vi använda sessionen för att visa lagrade värden eller genomföra
 
 <h1>Index</h1>
 
-<p>Session: @Session["SessionName"]</p>
+<p>Session: @Context.Session.GetString("SessionName")</p>
 ```
 
-I exemplet ovan har vi en
-
- vy som visar värdet av `Session["SessionName"]`. Genom att använda `@Session["SessionName"]` kan vi hämta och visa värdet som tidigare har tilldelats till sessionen.
+I exemplet ovan har vi en vy som visar värdet av `SessionName`. Genom att använda `@Context.Session.GetString("SessionName")` kan vi hämta och visa värdet som tidigare har tilldelats till sessionen.
 
 ## Obligatorisk Dad-joke
 

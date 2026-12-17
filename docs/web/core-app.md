@@ -1,12 +1,12 @@
 ---
 title: Asp.Net Core Hangman
-description: "Nu ska vi bygga en enkel Hangman-spel med ASP.NET Core och JSON-lagring."
+description: "Nu ska vi bygga ett enkelt Hangman-spel med ASP.NET Core och JSON-lagring."
 parent: ASP.net Core
 nav_order: 10
 ---
 # Asp.Net Core Hangman
 
-Nu ska vi bygga en enkel Hangman-spel med ASP.NET Core och JSON-lagring.
+Nu ska vi bygga ett enkelt Hangman-spel med ASP.NET Core och JSON-lagring.
 
 I denna artikel kommer vi att utforska hur du kan skapa en liten Hangman-spelapplikation utan grafik med hjälp av ASP.NET Core. Spelet kommer att använda en ordlista med 100 ord som sparas i en JSON-fil. Låt oss komma igång!
 

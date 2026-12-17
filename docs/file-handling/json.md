@@ -1,12 +1,12 @@
 ---
 title: JSON
-description: "Nu ska kolla på ett fantastiskt verktyg för datahantering: JSON! Du kanske undrar vad JSON är och hur det kan hjälpa dig i din C#-programmering. Oroa dig…"
+description: "Nu ska vi kolla på ett fantastiskt verktyg för datahantering: JSON! Du kanske undrar vad JSON är och hur det kan hjälpa dig i din C#-programmering. Oroa dig…"
 parent: Filhantering
 nav_order: 70
 ---
 # JSON
 
-Nu ska kolla på ett fantastiskt verktyg för datahantering: JSON! Du kanske undrar vad JSON är och hur det kan hjälpa dig i din C#-programmering. Oroa dig inte, jag kommer att förklara allt på ett enkelt och vardagligt sätt.
+Nu ska vi kolla på ett fantastiskt verktyg för datahantering: JSON! Du kanske undrar vad JSON är och hur det kan hjälpa dig i din C#-programmering. Oroa dig inte, jag kommer att förklara allt på ett enkelt och vardagligt sätt.
 
 ## TL;DR
 
