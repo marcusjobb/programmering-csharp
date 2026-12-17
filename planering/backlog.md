@@ -85,14 +85,14 @@ Fortfarande ingen import. Det här är jobb inom en enda bok, så att sidlistan 
 
 **Java**
 - [ ] **F2-01** Index som bara ska vara navigation: flytta innehållet till egna sidor. `variables/index` (n7), `oop/index` (n82), `filhantering/index` med 468 rader (n113–115) och `aualityassurance/index` (n138). *Dela upp i fyra delpunkter, en per index.*
-- [ ] **F2-02** Slå ihop Else och Else if till "if / else" (n32)
-- [ ] **F2-03** Decimaltal: slå ihop Float, Double, Float Double Decimal till "Decimaltal", "double och float", "BigDecimal" (n12)
+- [x] **F2-02** Slå ihop Else och Else if till "if / else" (n32) *Klar 2026-12-17 (else + else-if i `if-else.md`).*
+- [x] **F2-03** Decimaltal: slå ihop Float, Double, Float Double Decimal till "Decimaltal", "double och float", "BigDecimal" (n12) *Klar 2026-12-17 (`double-float.md`, faktafel rättade, exempel kompilerade).*
 - [ ] **F2-04** Dela Loop kontroller i Break/Continue och Namngivna loopar (n46)
 - [ ] **F2-05** Dela Arraylists och Listor i `List` och `ArrayList` (n64). Gör Map och HashMap till två tydliga sidor (n65)
-- [ ] **F2-06** Slå ihop Microservices och Api och Microservices (n146)
+- [x] **F2-06** Slå ihop Microservices och Api och Microservices (n146) *Klar 2026-12-17.*
 - [ ] **F2-07** Databastyper: en jämförelse som täcker alla fyra (n129; gäller båda böckerna, görs i Java först och speglas i C# i F2-14) 🔶
-- [ ] **F2-08** Ta bort Choiceformat (n20, platshållare) och bestäm Structs framtid (n73: behåll som egen sida eller slå ihop med "class, record eller enum", n106) 🔶 D6
-- [ ] **F2-09** Flytta Static ur Åtkomstmoderator till egen sida (n94)
+- [x] **F2-08** Ta bort Choiceformat (n20, platshållare) och bestäm Structs framtid (n73: behåll som egen sida eller slå ihop med "class, record eller enum", n106) 🔶 D6 *Choiceformat borttagen 2026-12-17; Struct flyttad till OOP i fas 1.*
+- [x] **F2-09** Flytta Static ur Åtkomstmoderator till egen sida (n94) *Klar 2026-12-17: Java flyttades i fas 1, C#-sidan `access-modifiers/static.md` (med faktafel) borttagen, redirect till `static-classes-and-methods`.*
 - [ ] **F2-10** Flytta Delegater till "Funktionella gränssnitt" (n95, bara titel och placering. Texten skrivs om i fas 3)
 - [ ] **F2-11** Kör slutkontrollen från F1-24 igen för Java, efter F2-01–F2-10
 
