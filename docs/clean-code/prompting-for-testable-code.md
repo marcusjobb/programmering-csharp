@@ -149,6 +149,8 @@ public class GiftWrapPricerTests
 
 Klockan är en `IClock` som du ersätter i testet. Det går bara om klassen *tar emot* klockan. Testet tvingar fram designen.
 
+.NET har sedan version 8 en inbyggd `TimeProvider` som gör samma sak, och i ett riktigt projekt kan du lika gärna skicka in den. Vi använder ett eget litet gränssnitt här för att visa hur ett låtsasobjekt fungerar. Se [Dolda beroenden](../testing/hidden-dependencies.md#den-inbyggda-varianten-timeprovider).
+
 ## Steg 4: prompten
 
 Så här kan den se ut, med kravet och testerna inklistrade:

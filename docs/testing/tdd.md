@@ -44,7 +44,7 @@ using Xunit;
 public class KalkylatornTests
 {
     [Fact]
-    public void Addera_TvåPositivaTal_ReturnererarKorektSumma()
+    public void Addera_TvåPositivaTal_ReturnerarKorrektSumma()
     {
         var calculator = new Calculator();
 
@@ -115,11 +115,11 @@ Arrange–Act–Assert är standardstrukturen:
 public void NameForTest()
 {
     // Arrange — förbered allt som behövs
-    var object = new MinClass();
+    var sut = new MinClass();
     int input = 5;
 
     // Act — kör det som testas
-    int result = object.MinMethod(input);
+    int result = sut.MinMethod(input);
 
     // Assert — kontrollera att resultatet är korrekt
     Assert.Equal(10, result);

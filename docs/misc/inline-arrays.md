@@ -1,7 +1,6 @@
 ---
 title: Inline arrays
 description: "Inline arrays — stackbaserade fixed-size buffertar utan unsafe (C# 12, ninja) — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

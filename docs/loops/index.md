@@ -22,7 +22,7 @@ En loop låter dig köra samma kodblock upprepade gånger, med ett värde som ä
 ## Sidor i detta avsnitt
 
 - [Introduktion till loopar](introduction.md) — vad en loop är, och de fyra looptyperna jämförda
-- [Grunderna — for, while, do-while](for.md) — de tre grundläggande looptyperna, med jämförelsetabell och en verklig historia om en oändlig loop som skalade potatis i en timme
+- [For](for.md) — loopen när du vet hur många varv det blir, med jämförelsetabell över alla looptyper
 - [While](while.md) — loopen för okänt antal varv, och för inmatning som ska valideras
 - [Do While](do-while.md) — kör blocket först, kontrollerar sedan
 - [Foreach](foreach.md) — den vanligaste loopen för listor, arrayer och dictionaries

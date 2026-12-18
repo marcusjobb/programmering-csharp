@@ -1,7 +1,6 @@
 ---
 title: Lock
 description: "System.Threading.Lock — den nya lås-typen i C# — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

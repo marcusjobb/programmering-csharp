@@ -1,5 +1,6 @@
 ---
 title: Övning - Textbehandling
+description: "Övning i delegater: bygg en textbehandlare där metoden som bearbetar texten skickas in som argument."
 grand_parent: Objektorienterad programmering (OOP)
 author: Marcus Ackre Medina
 parent: Delegater

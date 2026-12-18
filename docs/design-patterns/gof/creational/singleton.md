@@ -43,6 +43,30 @@ Logger.Instance.Log("Applikationen startade.");
 
 Den privata konstruktorn stoppar `new Logger()` utanför klassen. `lock` skyddar mot att två trådar skapar varsin instans samtidigt vid första anropet — se [Threading](../../../async/threading.md).
 
+## Enklare och trådsäkert: `Lazy<T>`
+
+Slipper du skriva `lock` själv? `Lazy<T>` skapar objektet första gången någon ber om det, och det är trådsäkert som standard:
+
+```csharp
+public sealed class LazyLogger
+{
+    private static readonly Lazy<LazyLogger> _instance = new(() => new LazyLogger());
+
+    private LazyLogger() { }
+
+    public static LazyLogger Instance => _instance.Value;
+
+    public void Log(string message) => Console.WriteLine($"Log: {message}");
+}
+```
+
+```csharp
+Console.WriteLine(ReferenceEquals(LazyLogger.Instance, LazyLogger.Instance));   // True
+LazyLogger.Instance.Log("Samma sak, med Lazy<T>.");                              // Log: Samma sak, med Lazy<T>.
+```
+
+Det är samma mönster med mindre kod att göra fel i. I en app med DI registrerar du i stället tjänsten med `AddSingleton`, se [Singleton-fällan](../../singleton-trap.md).
+
 ## Varför inte bara en `static class`?
 
 En rimlig fråga — skillnaden:

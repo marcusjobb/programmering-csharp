@@ -1,7 +1,6 @@
 ---
 title: Slutna hierarkier
 description: "Slutna hierarkier och slutna enums i OOP — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"
@@ -21,6 +20,8 @@ En sluten hierarki (`closed`) talar om för kompilatorn att inga fler underklass
 - Märka en enum som `closed`
 - Skriva switch-uttryck utan `default`-fall när hierarkin är sluten
 - Förklara skillnaden mot `sealed`
+
+> **Obs:** `closed` är ett förslag till en kommande version av C#. Det kompilerade **inte** med .NET 10 SDK (C# 14): kompilatorn kan inte tolka `closed enum`. Exemplen på den här sidan är därför inte körda. Vill du ha en sluten hierarki som fungerar i dag, se hur Java gör med `sealed` och records i Javaboken, eller använd en `abstract` klass med `private protected`-konstruktor, som tillsammans med `sealed` på underklasserna ger samma begränsning (men ingen kontroll av `switch`).
 
 ## closed class-hierarki
 
@@ -70,7 +71,7 @@ public closed enum Status
 }
 ```
 
-En vanlig enum kräver ett `default`-fall i switch eftersom någon kan casta ett godtyckligt heltal till enum-typen. En `closed enum` garanterar att inga okända värden förekommer, så `default` är onödigt:
+En vanlig enum får varningen CS8509 ("not exhaustive") om du utelämnar `default`, eftersom någon kan casta ett godtyckligt heltal till enum-typen. Gör du det, till exempel `(Status)7`, kastar switchen `SwitchExpressionException` vid körning. En `closed enum` garanterar att inga okända värden förekommer, så `default` är onödigt:
 
 ```csharp
 // Med vanlig enum — default krävs

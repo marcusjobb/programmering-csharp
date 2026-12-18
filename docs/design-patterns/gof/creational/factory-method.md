@@ -14,10 +14,28 @@ Simple Factory samlar skapandet på ett ställe, men det stället måste fortfar
 ## Lösningen
 
 ```csharp
+public interface IDocument
+{
+    void Open();
+    void Save();
+}
+
+public class TextDocument : IDocument
+{
+    public void Open() => Console.WriteLine("Öppnar text");
+    public void Save() => Console.WriteLine("Sparar text");
+}
+
+public class PdfDocument : IDocument
+{
+    public void Open() => Console.WriteLine("Öppnar pdf");
+    public void Save() => Console.WriteLine("Sparar pdf");
+}
+
 public abstract class DocumentCreator
 {
     // Factory method — subklasser bestämmer VAD som skapas
-    public abstract Document CreateDocument();
+    public abstract IDocument CreateDocument();
 
     // Gemensam logik som använder resultatet, oberoende av typ
     public void ExportDocument()
@@ -30,18 +48,18 @@ public abstract class DocumentCreator
 
 public class TextDocumentCreator : DocumentCreator
 {
-    public override Document CreateDocument() => new TextDocument();
+    public override IDocument CreateDocument() => new TextDocument();
 }
 
 public class PdfDocumentCreator : DocumentCreator
 {
-    public override Document CreateDocument() => new PdfDocument();
+    public override IDocument CreateDocument() => new PdfDocument();
 }
 ```
 
 ```csharp
 DocumentCreator creator = new PdfDocumentCreator();
-creator.ExportDocument();   // Vet inte, och bryr sig inte om, att det blev en PdfDocument
+creator.ExportDocument();   // Öppnar pdf, Sparar pdf. Vet inte att det blev en PdfDocument
 ```
 
 Lägger du till en `WordDocumentCreator` senare ändrar du ingenting i `DocumentCreator` eller befintlig klientkod — bara en ny subklass.

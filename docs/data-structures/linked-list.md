@@ -62,6 +62,14 @@ foreach (var task in todo)
 }
 ```
 
+Listan innehåller först `Koka kaffe`, `Sätta på spellistan`, `Skriva kod` och `Pusha till GitHub`. Efter `Remove(kodaNode)` skriver loopen ut:
+
+```text
+Koka kaffe
+Sätta på spellistan
+Pusha till GitHub
+```
+
 `AddBefore` och `Remove` tar emot `LinkedListNode<T>` — det är nodreferensen som gör operationerna konstant tid.
 
 ---
@@ -120,6 +128,21 @@ Tänk skattjakt: varje lapp säger bara var nästa lapp ligger.
 - **Tappa noder**: vid dubbel-länkning måste du uppdatera både `Next` och `Previous`, annars skapar du noder som aldrig nås.
 - **Ta bort under iteration**: spara `current.Next` i en variabel *innan* du anropar `Remove(current)`.
 - **Indexering**: `LinkedList<T>` har ingen indexer — behöver du `list[i]` regelbundet är fel struktur vald.
+
+
+Så ser "spara `Next` först" ut i kod. Utan `next` hade `current.Next` varit `null` direkt efter `Remove`, och loopen hade avslutats i förtid:
+
+```csharp
+var current = todo.First;
+while (current is not null)
+{
+    var next = current.Next;                       // spara innan du tar bort
+    if (current.Value.StartsWith("Koka"))
+        todo.Remove(current);
+    current = next;
+}
+// Sätta på spellistan | Pusha till GitHub
+```
 
 ---
 

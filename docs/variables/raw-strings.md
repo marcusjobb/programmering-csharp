@@ -1,7 +1,6 @@
 ---
 title: Raw string literals
 description: "Raw string literals — \"\"\"...\"\"\" för multiline och JSON/HTML utan escape-tecken (C# 11) — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

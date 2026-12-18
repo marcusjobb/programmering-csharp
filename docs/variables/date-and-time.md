@@ -138,8 +138,8 @@ DateTime end = new DateTime(2026, 9, 16);
 
 TimeSpan difference = end - start;
 
-Console.WriteLine(difference.Days);          // 257
-Console.WriteLine(difference.TotalHours);    // 6168
+Console.WriteLine(difference.Days);          // 258
+Console.WriteLine(difference.TotalHours);    // 6192
 ```
 
 ### Mäta körtid

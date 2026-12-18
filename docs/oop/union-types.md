@@ -1,7 +1,6 @@
 ---
 title: Union-typer
 description: "Union-typer (discriminated unions) i OOP — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

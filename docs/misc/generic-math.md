@@ -1,7 +1,6 @@
 ---
 title: Generisk matematik
 description: "Generic math — INumber<T> och matematiska interface-operatorer (C# 11, ninja) — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

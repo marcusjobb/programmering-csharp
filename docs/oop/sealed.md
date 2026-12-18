@@ -52,12 +52,14 @@ class Dog : Animal
 
 class Labrador : Dog
 {
-    // Kompileringsfel — Ljud() är sealed i Hund
+    // Kompileringsfel — Sound() är sealed i Dog
     public override string Sound() => "Woof!";
 }
 ```
 
-`Labrador` kan fortfarande ärva från `Dog` och lägga till egna metoder — men just `Sound()` är låst.
+`Labrador` kan fortfarande ärva från `Dog` och lägga till egna metoder — men just `Sound()` är låst. Tar du bort den felaktiga `override` och lägger till `public string Fetch() => "Hämtar pinnen";` i `Labrador` kompilerar allt, och `new Labrador().Sound()` ger `Voff!`.
+
+> I Java heter motsvarigheten `final class`, och `sealed` betyder något annat där: en klass som listar exakt vilka som får ärva från den. Den idén finns i C# som [slutna hierarkier](closed-hierarchies.md).
 
 ## När är sealed ett bra val?
 

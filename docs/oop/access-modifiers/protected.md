@@ -43,3 +43,23 @@ class Student : Person
 I exemplet ovan är Namn propertyn i klassen person låst för alla utom för ärvande klasser, detta gör att Student kan lägga till ett namn och skriva ut det, när inga andra klasser kan.
 
 - [Microsoft - Protected (C# Reference)](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/protected)
+
+## Utskrift och en fälla
+
+```csharp
+var student = new Student("Kalle");
+student.PrintInfo();
+// student.Name;   // kompilerar inte: Name är protected
+```
+
+```text
+Student Info: Kalle
+```
+
+Utifrån syns `Name` inte alls, trots att `Student` kan använda den. En fälla till: en underklass kommer bara åt den skyddade medlemmen via *sin egen typ*. Skriver du `public bool Same(Person other) => Name == other.Name;` i `Student` får du
+
+```text
+error CS1540: Cannot access protected member 'Person.Name' via a qualifier of type 'Person'; the qualifier must be of type 'Student' (or derived from it)
+```
+
+Studenten får alltså titta på sin egen hemlighet, men inte på vilken `Person` som helst. Ta emot en `Student` som parameter i stället, så fungerar det.

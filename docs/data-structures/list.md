@@ -91,6 +91,28 @@ Console.WriteLine(string.Join(", ", numbers));   // 17, 42, 56, 73, 88
 
 `IndexOf` returnerar `-1` om värdet inte finns — kolla alltid det innan du använder returvärdet som ett index. `Sort()` sorterar listan på plats; vill du behålla originalordningen, sortera en kopia istället (`numbers.OrderBy(n => n).ToList()`, se [LINQ](linq-streams.md)).
 
+## Fällan: ta bort medan du loopar
+
+Du får inte ändra en lista medan du går igenom den med `foreach`:
+
+```csharp
+var tal = new List<int> { 1, 2, 3, 4, 5, 6 };
+
+foreach (var t in tal)
+    if (t % 2 == 0)
+        tal.Remove(t);   // InvalidOperationException: Collection was modified
+```
+
+Använd `RemoveAll` med ett villkor i stället:
+
+```csharp
+int borttagna = tal.RemoveAll(t => t % 2 == 0);
+Console.WriteLine($"{borttagna} borttagna: {string.Join(", ", tal)}");
+// 3 borttagna: 1, 3, 5
+```
+
+Vill du loopa själv och ta bort med `RemoveAt` gör du det baklänges, `for (int i = tal.Count - 1; i >= 0; i--)`, så att index du ännu inte besökt inte flyttar på sig.
+
 ## Array vs List — snabb jämförelse
 
 | | Array | List\<T\> |
@@ -117,6 +139,33 @@ int value = (int)mixed[1];   // måste castas manuellt, kan krascha om typen är
 `List<T>` löser det: du deklarerar typen en gång, kompilatorn håller koll resten av vägen, och ingen boxning/casting behövs för värdetyper. Det finns i praktiken inget skäl att välja `ArrayList` i ny kod — den lever kvar bara för bakåtkompatibilitet med gammal kod.
 
 La du märke till hur mycket listan sköter åt dig? Du säger *vad*, den grejar *hur*.
+
+## Övning 🟢
+
+Du handlar till skafferiet. Skapa en `List<string>` med "Pasta" och "Ris", lägg till "Linser" och "Bönor" med `AddRange`, skriv ut antalet och skriv ut vad `IndexOf("Gurka")` ger. Ta sedan bort alla varor med fler än fyra bokstäver.
+
+Förväntad utdata:
+
+```text
+4 -1
+Ris
+```
+
+<details>
+<summary>Lösningsförslag</summary>
+
+```csharp
+var skafferi = new List<string> { "Pasta", "Ris" };
+skafferi.AddRange(new[] { "Linser", "Bönor" });
+Console.WriteLine(skafferi.Count + " " + skafferi.IndexOf("Gurka"));
+
+skafferi.RemoveAll(vara => vara.Length > 4);
+Console.WriteLine(string.Join(", ", skafferi));
+```
+
+Har du löst det annorlunda, till exempel med en baklänges `for`-loop, är det inte fel.
+
+</details>
 
 ## Obligatorisk dad-joke
 

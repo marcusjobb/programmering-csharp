@@ -8,7 +8,7 @@ nav_order: 40
 
 En klass kan ha flera konstruktorer med olika parametrar — precis som metoder kan överlagras. Det låter dig skapa objekt på olika sätt utan att tvinga anroparen att ange allt varje gång.
 
-Metodöverlagring i allmänhet behandlas i [Metodöverlagring](../methods/method-overloading.md).
+Metodöverlagring i allmänhet behandlas i [Överlagring](../methods/overloading.md).
 
 ## När du läst detta ska du kunna
 

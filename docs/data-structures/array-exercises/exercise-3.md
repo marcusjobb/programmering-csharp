@@ -37,7 +37,7 @@ Capybara, Kanin, Hund, Katt
 
 #### Facit
 
-<details markdown="block"><summary>Klicka här för att se facit</summary>
+<details markdown="block"><summary>Lösningsförslag</summary>
 
 ```csharp
 public static string[] ReverseArray(string[] words)

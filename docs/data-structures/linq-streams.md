@@ -60,7 +60,7 @@ Console.WriteLine(number.Count());    // 9
 ```csharp
 Console.WriteLine(number.First());               // 5
 Console.WriteLine(number.First(t => t > 7));     // 8
-Console.WriteLine(number.Load());                // 6
+Console.WriteLine(number.Last());                // 6
 Console.WriteLine(number.FirstOrDefault(t => t > 100));  // 0 (default int)
 ```
 
@@ -124,24 +124,35 @@ foreach (var group in grupperadePerBetyg)
 ### Output
 
 ```
-Grade 5: Anna, Clara
-Grade 4: David
-Grade 3: Björn
+Betyg 5: Anna, Clara
+Betyg 4: David
+Betyg 3: Björn
 ```
 
 ## Take och Skip — paginering
 
 ```csharp
-var page = students.OrderBy(s => s.Name).Take(2).ToList();
-var page = students.OrderBy(s => s.Name).Skip(2).Take(2).ToList();
+var page1 = students.OrderBy(s => s.Name).Take(2).Select(s => s.Name).ToList();
+// [Anna, Björn]
+var page2 = students.OrderBy(s => s.Name).Skip(2).Take(2).Select(s => s.Name).ToList();
+// [Clara, David]
 ```
 
-## Distinct och Union
+## Distinct, Union, Intersect och Except
 
 ```csharp
 var med = new List<int> { 1, 2, 2, 3, 3, 3 };
 var unique = med.Distinct().ToList();  // [1, 2, 3]
+
+var a = new List<int> { 1, 2, 3 };
+var b = new List<int> { 3, 4, 5 };
+
+a.Union(b);      // [1, 2, 3, 4, 5]  alla, utan dubbletter
+a.Intersect(b);  // [3]               bara de som finns i båda
+a.Except(b);     // [1, 2]            de i a som inte finns i b
 ```
+
+Det är mängdlära i tre metodanrop. Vill du ha med dubbletterna använder du `Concat` i stället för `Union`.
 
 ## Lazy evaluation — viktigt!
 
@@ -157,6 +168,28 @@ var result = question.ToList();  // körs nu — 99 är med!
 
 Anropa alltid `ToList()` (eller `ToArray()`, `ToDictionary()`) när du vill ha ett fast resultat.
 
+Det syns tydligt om du lägger en utskrift inne i frågan:
+
+```csharp
+var question2 = new[] { "a", "b", "c" }
+    .Where(s => { Console.WriteLine($"Where {s}"); return true; })
+    .Select(s => { Console.WriteLine($"Select {s}"); return s; });
+
+Console.WriteLine("Frågan är skriven, inget har hänt");
+Console.WriteLine(question2.First());
+```
+
+### Output
+
+```
+Frågan är skriven, inget har hänt
+Where a
+Select a
+a
+```
+
+Bara `a` behandlades. Så fort `First()` hade sitt svar slutade frågan jobba. Och den körs om från början varje gång du itererar över den, så en dyr fråga som används flera gånger ska materialiseras med `ToList()`.
+
 ## Snabbreferens
 
 | Metod | Vad den gör |
@@ -165,7 +198,7 @@ Anropa alltid `ToList()` (eller `ToArray()`, `ToDictionary()`) när du vill ha e
 | `Select(x => ...)` | Transformera — ny form på varje element |
 | `OrderBy` / `OrderByDescending` | Sortera |
 | `GroupBy(x => ...)` | Gruppera i nycklar |
-| `First` / `Load` / `Single` | Hämta ett element (kastar om inte hittat) |
+| `First` / `Last` / `Single` | Hämta ett element (kastar om inte hittat) |
 | `FirstOrDefault` | Hämta ett element eller default |
 | `Any` / `All` | Finns något / gäller det alla? |
 | `Count` / `Sum` / `Max` / `Min` / `Average` | Aggregera |
@@ -175,7 +208,7 @@ Anropa alltid `ToList()` (eller `ToArray()`, `ToDictionary()`) när du vill ha e
 
 ## Join — koppla ihop samlingar
 
-`Join` kombinerar två samlingar baserat på en gemensam nyckel, precis som ett INNER JOIN i SQL. I stället för att returnera ett anonymt objekt kan du nu få ett tupel direkt:
+`Join` kombinerar två samlingar baserat på en gemensam nyckel, precis som ett INNER JOIN i SQL. Du anger nyckeln på vardera sidan och en funktion som bygger ihop varje träffpar:
 
 ```csharp
 var orders = new List<(int CustomerId, string Product)>
@@ -192,13 +225,13 @@ var customers = new List<(int Id, string Name)>
     (3, "Clara")
 };
 
-// Join returnerar tupel direkt
 var result = customers.Join(orders,
     customer => customer.Id,
-    order    => order.CustomerId);
+    order    => order.CustomerId,
+    (customer, order) => (customer.Name, order.Product));
 
-foreach (var (customer, order) in result)
-    Console.WriteLine($"{customer.Name}: {order.Product}");
+foreach (var (name, product) in result)
+    Console.WriteLine($"{name}: {product}");
 ```
 
 ### Output
@@ -209,25 +242,45 @@ Anna: Tangentbord
 Björn: Mus
 ```
 
-`Clara` är inte med — INNER JOIN returnerar bara matchande rader.
+`Clara` är inte med, eftersom INNER JOIN bara returnerar matchande rader.
 
-## FullJoin — alla rader från båda samlingar
+## LeftJoin — alla från vänster sida
 
-`FullJoin` returnerar alla element från båda samlingar. Saknar ett element en matchning på den andra sidan, får det `default` i stället:
+Vill du ha med Clara trots att hon inte har några ordrar? Då använder du `LeftJoin` (nytt i .NET 10). Saknar ett element en matchning på högersidan skickas `default` in som högerelement:
 
 ```csharp
-var left  = new List<(int Id, string Name)>  { (1, "Anna"), (2, "Björn"), (3, "Clara") };
-var right = new List<(int Id, string City)>  { (2, "Göteborg"), (3, "Stockholm"), (4, "Malmö") };
+var withAll = customers.LeftJoin(orders,
+    customer => customer.Id,
+    order    => order.CustomerId,
+    (customer, order) => (customer.Name, order.Product));
 
-var full = left.FullJoin(right,
-    l => l.Id,
-    r => r.Id);
+foreach (var (name, product) in withAll)
+    Console.WriteLine($"{name}: {product ?? "(inget köp)"}");
+```
 
-foreach (var (l, r) in full)
+### Output
+
+```
+Anna: Laptop
+Anna: Tangentbord
+Björn: Mus
+Clara: (inget köp)
+```
+
+`RightJoin` är spegelbilden. En `FullJoin` finns inte i LINQ, men du får samma resultat genom att lägga samlingarna i varsin `Dictionary` och gå igenom unionen av nycklarna:
+
+```csharp
+var left  = new List<(int Id, string Name)> { (1, "Anna"), (2, "Björn"), (3, "Clara") };
+var right = new List<(int Id, string City)> { (2, "Göteborg"), (3, "Stockholm"), (4, "Malmö") };
+
+var l = left.ToDictionary(x => x.Id);
+var r = right.ToDictionary(x => x.Id);
+
+foreach (var id in l.Keys.Union(r.Keys).Order())
 {
-    var name = l.Name ?? "(ingen)";
-    var city = r.City ?? "(ingen stad)";
-    Console.WriteLine($"{l.Id}: {name} — {city}");
+    var name = l.TryGetValue(id, out var n) ? n.Name : "(ingen)";
+    var city = r.TryGetValue(id, out var c) ? c.City : "(ingen stad)";
+    Console.WriteLine($"{id}: {name} — {city}");
 }
 ```
 
@@ -240,11 +293,15 @@ foreach (var (l, r) in full)
 4: (ingen) — Malmö
 ```
 
-| Join-typ | Returnerar |
-|----------|------------|
-| `Join` | Bara matchande rader (INNER JOIN) |
-| `FullJoin` | Alla rader från båda sidor, oavsett matchning |
-| `GroupJoin` | Vänster sida med en grupp av matchande rader från höger |
+| Join-typ | Så gör du |
+|----------|-----------|
+| INNER JOIN | `Join` |
+| LEFT JOIN | `LeftJoin` (.NET 10) |
+| RIGHT JOIN | `RightJoin` (.NET 10) |
+| FULL JOIN | Två `Dictionary` och unionen av nycklarna |
+| Vänster sida med en grupp träffar per rad | `GroupJoin` |
+
+Behöver du joina stora mängder data är det oftast databasens jobb, inte LINQ:s. Se [kapitlet om SQL](../sql/index.md).
 
 Glöm inte att frågan inte körs förrän du ber om svaret. Lurigt första gången, grymt sen.
 

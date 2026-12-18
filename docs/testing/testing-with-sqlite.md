@@ -238,11 +238,11 @@ Liknelsen: en testdatabas i minnet är en snöglob du skakar fram för varje tes
 
 1. 🟢 Ta bort raden `_connection.Open();` och kör testerna. Vad säger felmeddelandet? Sätt tillbaka raden.
 
-<details>
-<summary>Lösningsförslag</summary>
+   <details>
+   <summary>Lösningsförslag</summary>
 
-Felet är `no such table: Wishes`. EF Core öppnar och stänger anslutningen själv mellan anropen, och när en in-memory-anslutning stängs försvinner hela databasen, tabellerna med.
+   Felet är `no such table: Wishes`. EF Core öppnar och stänger anslutningen själv mellan anropen, och när en in-memory-anslutning stängs försvinner hela databasen, tabellerna med.
 
-</details>
+   </details>
 2. 🟢 Skriv ett test: `HandleLetterAsync` med tomt namn ska kasta `ArgumentException` och inte spara något.
 3. 🟡 Lägg till `GetByChildAsync(string child)` i repositoryt. Skriv först ett test med tre brev från två barn, och implementera sedan metoden.

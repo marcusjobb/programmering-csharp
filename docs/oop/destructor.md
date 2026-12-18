@@ -34,19 +34,29 @@ public class Resource
     }
 }
 
+void Skapa()
 {
     var r = new Resource();   // Resurs skapades
     // r går ur scope här
 }
-// "Resurs förstördes" skrivs ut... men när? GC bestämmer.
+
+Skapa();
+Console.WriteLine("Metoden är klar, ingen GC har körts än");
+GC.Collect();                    // bara för demonstrationen
+GC.WaitForPendingFinalizers();
+Console.WriteLine("Efter GC.Collect");
 ```
 
-### Output (ungefärlig)
+### Output
 
 ```
 Resurs skapades
+Metoden är klar, ingen GC har körts än
 Resurs förstördes
+Efter GC.Collect
 ```
+
+Utan de två GC-raderna är det GC som bestämmer *när* "Resurs förstördes" skrivs ut, och i modern .NET körs finalizers inte ens garanterat när programmet avslutas. Vi tvingade fram den här för att kunna visa den. Gör inte det i riktig kod.
 
 ## Varför är destruktorer sällsynta i C#?
 
@@ -93,6 +103,28 @@ using (var file = new FilePrinter("log.txt"))
 }
 // Dispose() har körts — filen är stängd
 ```
+
+Flera resurser i rad stängs i **omvänd ordning**: sist öppnad stängs först. Med två `FilePrinter` som skriver ut sitt namn vid öppning och stängning:
+
+```csharp
+using (var a = new FilePrinter("a.txt"))
+using (var b = new FilePrinter("b.txt"))
+{
+    a.Write("Hej");
+    b.Write("Hopp");
+}
+```
+
+```
+a.txt öppnad
+b.txt öppnad
+a.txt skriver: Hej
+b.txt skriver: Hopp
+b.txt stängd
+a.txt stängd
+```
+
+`Dispose()` körs även om något i blocket kastar ett undantag, och det är hela poängen. Javas motsvarighet är `AutoCloseable` och try-with-resources.
 
 ## Kortare using-syntax (C# 8) ✨
 

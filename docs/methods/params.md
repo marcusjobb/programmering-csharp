@@ -71,11 +71,11 @@ PrintAll("Tomt");
 ### Output
 
 ```
-Fruits:
-  - Apple
-  - Banana
-  - Pear
-Empty:
+Frukter:
+  - Äpple
+  - Banan
+  - Päron
+Tomt:
 ```
 
 `params` måste alltid vara sista parametern.

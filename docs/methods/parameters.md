@@ -49,7 +49,7 @@ Introduce("Björn", 28);
 ### Output
 
 ```
-Björn is 28 year.
+Björn är 28 år.
 ```
 
 Ordningen på argumenten vid anrop måste matcha ordningen på parametrarna.
@@ -95,7 +95,7 @@ CreateUser(age: 30, name: "Clara", role: "admin");
 ### Output
 
 ```
-Clara, 30 year, role: admin
+Clara, 30 år, roll: admin
 ```
 
 Namngivna argument är extra tydliga när metoden har många parametrar av samma typ.
@@ -119,8 +119,8 @@ Console.WriteLine($"Utanför: {value}");
 ### Output
 
 ```
-Inside: 10
-Outside: 5
+Inuti: 10
+Utanför: 5
 ```
 
 Vill du påverka originalet? Använd `ref` eller `out` — se respektive sida.

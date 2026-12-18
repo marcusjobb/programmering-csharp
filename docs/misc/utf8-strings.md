@@ -1,7 +1,6 @@
 ---
 title: UTF-8 string literals
 description: "UTF-8 string literals — u8-suffix för zero-allocation byte-strängar (C# 11, ninja) — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

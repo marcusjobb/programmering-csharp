@@ -13,7 +13,7 @@ I de flesta program är det precis vad du behöver.
 ## När du läst detta ska du kunna
 
 - Använda `Random.Shared` för enkel slump
-- Generera heltal, decimaltal och booleska värden
+- Generera heltal och decimaltal, och slå slant för ett booleskt värde
 - Förklara vad ett seed är och varför det spelar roll
 - Blanda en lista med `Random`
 
@@ -35,7 +35,7 @@ var rng = new Random();
 
 int wholeNumber = rng.Next(1, 101);       // 1–100 (övre gränsen exkluderas)
 double randomDecimal = rng.NextDouble();   // 0.0 – 0.9999...
-bool truthy = rng.NextBool();              // true eller false (50/50)
+bool truthy = rng.Next(2) == 0;           // true eller false (50/50)
 ```
 
 ## Vanliga metoder
@@ -51,8 +51,8 @@ Console.WriteLine(rng.Next(100, 200));  // 100–199
 // Decimaltal
 Console.WriteLine(rng.NextDouble());    // 0.0 – <1.0
 
-// Boolean (kräver .NET 6+)
-Console.WriteLine(rng.NextBool());      // True eller False
+// Boolean — det finns ingen NextBool(), slå slant med Next(2)
+Console.WriteLine(rng.Next(2) == 0);    // True eller False
 
 // Bytes
 byte[] buffer = new byte[8];
@@ -72,7 +72,7 @@ Console.WriteLine(rng1.Next(1, 7));  // T.ex. 3
 Console.WriteLine(rng2.Next(1, 7));  // Också 3
 ```
 
-Utan seed används systemklockan som startvärde, vilket ger en annan sekvens varje körning.
+Utan seed väljer .NET ett slumpmässigt startvärde åt dig, vilket ger en annan sekvens varje körning.
 
 ## Blanda en lista
 
@@ -101,13 +101,13 @@ Console.WriteLine(answers[index]);  // Ett av de fyra svaren
 
 ## Fallgropar
 
-**Skapa inte ett nytt `Random()`-objekt i en loop.** Samma seed (via klockan) ger samma sekvens — du får inte slump.
+**Skapa inte ett nytt `Random()`-objekt i onödan i en loop.** I modern .NET (Core och senare) får `new Random()` ett slumpmässigt seed, så du får faktiskt olika tal. Det är ändå slöseri att skapa ett objekt per varv, och det är lätt att skapa ett problem om du själv skickar in klockan som seed: då ger två objekt som skapas inom samma millisekund exakt samma sekvens. Det var så det var i gamla .NET Framework, och många gamla exempel på nätet bygger på det.
 
 ```csharp
-// Fel — alla instanser kan få samma seed
+// Onödigt — ett nytt objekt per varv
 for (int i = 0; i < 5; i++)
 {
-    var rng = new Random();          // Kan ge samma seed varje varv
+    var rng = new Random();
     Console.WriteLine(rng.Next());
 }
 

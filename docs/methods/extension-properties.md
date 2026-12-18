@@ -1,7 +1,6 @@
 ---
 title: Extension-properties
 description: "Extension-properties och det nya extension-blocket — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

@@ -1,4 +1,4 @@
-﻿---
+---
 title: Verktyg
 description: "Installation, Git och webbtjänster som Miro och Goblin Tools — praktiska verktyg för att underlätta utvecklingen av C#-program."
 parent: C# bok

@@ -1,7 +1,6 @@
 ---
 title: Lambda och delegater
 description: "Lambda-uttryck, Func, Action och delegater i C# — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

@@ -1,7 +1,6 @@
 ---
 title: required-members
 description: "required-nyckelordet — tvinga initiering av properties utan konstruktor (C# 11) — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

@@ -89,6 +89,34 @@ Console.WriteLine(r.Value());          // 2
 Console.WriteLine(Counter.Summarise(3, 4));  // 7
 ```
 
+## Statiskt fält mot instansfält
+
+Samma sak gäller fält och properties: ett instansfält finns en gång per objekt, ett statiskt finns en gång per klass.
+
+```csharp
+public class Counter
+{
+    private int _count = 0;                          // ett tal per objekt
+    public static int Created { get; private set; }  // ett tal för hela klassen
+    public const int Max = 100;                      // konstant, delas av alla
+
+    public Counter() => Created++;
+
+    public void Increase() => _count++;
+    public int  Value()    => _count;
+}
+
+Counter r = new();
+Counter s = new();
+r.Increase();
+r.Increase();
+Console.WriteLine(r.Value());       // 2
+Console.WriteLine(s.Value());       // 0
+Console.WriteLine(Counter.Created); // 2
+```
+
+Två objekt, två `_count`, men bara ett `Created`. En statisk metod kan inte läsa `_count`, eftersom den inte vet vilket objekts värde den skulle läsa.
+
 ## När är statisk ett bra val?
 
 Statiska klasser och metoder passar när:

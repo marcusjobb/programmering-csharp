@@ -4,107 +4,126 @@ description: "En enkel applikation som tar en uppgiftsbeskrivning på svenska oc
 parent: AI-exempel
 nav_order: 20
 ---
-# AI-coder — generera C#-kod från beskrivning
+# AI-coder: generera C#-kod från beskrivning
 
 En enkel applikation som tar en uppgiftsbeskrivning på svenska och returnerar C#-kod. Systemprompten styr att AI:t alltid svarar med kod i rätt format.
 
 ## Idén
 
 ```
-Description: "Skapa en klass Person med namn och ålder, plus en ToString-override"
+Beskrivning: "Skapa en record Person med Name och Age"
 ↓
-AI generates C#-kod
+AI genererar C#-kod
 ↓
-Code shown i console (or saved till file)
+Koden visas i konsolen (eller sparas till fil)
 ```
 
 ## Fullständigt exempel
 
 ```csharp
-using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
-class KodGenerator
+public class CodeGenerator
 {
-    private readonly HttpClient _http;
-    private readonly string     _apiKey;
-
-    private const string ApiUrl       = "https://api.anthropic.com/v1/messages";
-    private const string Model       = "claude-sonnet-4-6";
+    private const string Model = "claude-sonnet-5-5";
     private const string SystemPrompt = """
-        Du is en C#-kodgenerator. Dina regler:
-        1. Answer ALWAYS med complete, runnable C#-kod
-        2. Code should follow Clean Code-principles
-        3. Write comments on swedish
-        4. Include using-directive och namespace
-        5. None explanations outside code — bara code och short comments i den
-        6. Use C# 12-syntax när det passar (primary constructors, collection expressions)
+        Du är en C#-kodgenerator. Dina regler:
+        1. Svara ALLTID med komplett kod som går att köra
+        2. Koden ska följa Clean Code-principerna
+        3. Skriv kommentarer på svenska
+        4. Ta med using-direktiv och namespace
+        5. Inga förklaringar utanför koden, bara kod och korta kommentarer i den
+        6. Använd modern C#-syntax (primary constructors, collection expressions) när det passar
         """;
 
-    public KodGenerator(string apiKey)
+    private readonly HttpClient _http = new();
+    private readonly string _apiKey;
+    private readonly string _apiUrl;
+
+    public CodeGenerator(string apiKey, string apiUrl)
     {
         _apiKey = apiKey;
-        _http   = new HttpClient();
+        _apiUrl = apiUrl;
     }
 
-    public async Task<string> GenereraAsync(string description)
+    public async Task<string> GenerateAsync(string description)
     {
-        var request = new
+        var body = new JsonObject
         {
-            model      = Model,
-            max_tokens = 2048,
-            system     = SystemPrompt,
-            messages   = new[]
+            ["model"] = Model,
+            ["max_tokens"] = 2048,
+            ["system"] = SystemPrompt,
+            ["messages"] = new JsonArray(new JsonObject
             {
-                new { role = "user", content = $"Generera C#-kod för: {description}" }
-            }
+                ["role"] = "user",
+                ["content"] = $"Generera C#-kod för: {description}"
+            })
         };
 
-        using var req = new HttpRequestMessage(HttpMethod.Post, ApiUrl);
-        req.Headers.Add("x-api-key",         _apiKey);
-        req.Headers.Add("anthropic-version", "2023-06-01");
-        req.Content = JsonContent.Create(request);
+        using var request = new HttpRequestMessage(HttpMethod.Post, _apiUrl);
+        request.Headers.Add("x-api-key", _apiKey);
+        request.Headers.Add("anthropic-version", "2023-06-01");
+        request.Content = JsonContent.Create(body);
 
-        var response = await _http.SendAsync(req);
+        using var response = await _http.SendAsync(request);
         response.EnsureSuccessStatusCode();
 
         var json = await response.Content.ReadAsStringAsync();
-        var doc  = JsonDocument.Parse(json);
+        using var doc = JsonDocument.Parse(json);
+        var text = doc.RootElement
+                      .GetProperty("content")[0]
+                      .GetProperty("text")
+                      .GetString() ?? "";
 
-        return doc.RootElement
-                  .GetProperty("content")[0]
-                  .GetProperty("text")
-                  .GetString() ?? "";
+        return StripCodeFence(text);
     }
 
-    public async Task GenereraOchSparaTillFilAsync(string description, string filePath)
+    // AI:n brukar lägga koden i ett markdown-block. Vi plockar bort det.
+    public static string StripCodeFence(string text)
     {
-        var code = await GenereraAsync(description);
+        var trimmed = text.Trim();
+        if (trimmed.StartsWith("```"))
+        {
+            var firstNewline = trimmed.IndexOf('\n');
+            var lastFence = trimmed.LastIndexOf("```");
+            if (firstNewline > 0 && lastFence > firstNewline)
+                return trimmed[(firstNewline + 1)..lastFence].Trim();
+        }
+        return trimmed;
+    }
+
+    public async Task GenerateAndSaveAsync(string description, string filePath)
+    {
+        var code = await GenerateAsync(description);
         await File.WriteAllTextAsync(filePath, code);
         Console.WriteLine($"Kod sparad till {filePath}");
     }
 }
+```
 
-// Program.cs
+## Använda den
+
+```csharp
 var apiKey = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
     ?? throw new InvalidOperationException("ANTHROPIC_API_KEY saknas");
 
-var generator = new KodGenerator(apiKey);
+var generator = new CodeGenerator(apiKey, "https://api.anthropic.com/v1/messages");
 
 Console.WriteLine("Beskriv vad du vill ha för C#-kod:");
 Console.Write("> ");
 var description = Console.ReadLine() ?? "";
 
 Console.WriteLine("\nGenererar kod...\n");
-var code = await generator.GenereraAsync(description);
+var code = await generator.GenerateAsync(description);
 Console.WriteLine(code);
 
 Console.WriteLine("\nVill du spara till fil? (j/n):");
 if (Console.ReadLine()?.ToLower() == "j")
 {
     Console.Write("Filnamn (utan .cs): ");
-    var fileName = Console.ReadLine() ?? "GeneradKod";
+    var fileName = Console.ReadLine() ?? "GeneratedCode";
     await File.WriteAllTextAsync($"{fileName}.cs", code);
     Console.WriteLine($"Sparad som {fileName}.cs");
 }
@@ -112,42 +131,30 @@ if (Console.ReadLine()?.ToLower() == "j")
 
 ## Exempel på körning
 
+Körd mot en lokal testserver som svarar med ett kodblock:
+
 ```
-Describe what du wants ha for C#-kod:
-> En class BankAccount med balance, deposit och withdrawal med validation
+Beskriv vad du vill ha för C#-kod:
+> En record Person med Name och Age
 
-Generates code...
+Genererar kod...
 
-namespace Bank;
+namespace Models;
 
-// Representerar ett enkelt bankkonto med saldo-hantering
-public class BankAccount(string accountNumber, decimal startBalance = 0)
-{
-    public string  AccountNumber { get; } = accountNumber;
-    public decimal Balance       { get; private set; } = startBalance;
+// En person med namn och ålder
+public record Person(string Name, int Age);
 
-    // Sätter in pengar — kräver positivt belopp
-    public void Way in(decimal amount)
-    {
-        if (amount <= 0) throw new ArgumentException("Belopp måste vara positivt");
-        Balance += amount;
-    }
-
-    // Tar ut pengar — kontrollerar täckning
-    public void Withdraw(decimal amount)
-    {
-        if (amount <= 0)     throw new ArgumentException("Belopp måste vara positivt");
-        if (amount > Balance)  throw new InvalidOperationException("Otillräckligt saldo");
-        Balance -= amount;
-    }
-
-    public override string ToString() => $"Konto {AccountNumber}: {Balance:C}";
-}
+Vill du spara till fil? (j/n):
+j
+Filnamn (utan .cs): Person
+Sparad som Person.cs
 ```
+
+Kodblocket i svaret (` ```csharp `) är bortplockat av `StripCodeFence`, så filen blir ren C#.
 
 ## Förbättringar att bygga vidare på
 
-- Extrahera kod-blocket ur markdown-svar (AI wrapplar ofta i ` ```csharp `)
 - Lägg till konversationshistorik för följdfrågor
-- Spara till rätt filsökväg baserat på klassnamn
-- Validera att genererad kod kompilerar (`dotnet build`)
+- Döp filen efter klassnamnet i koden
+- Validera att genererad kod kompilerar (`dotnet build`) innan du sparar den
+- Läs koden innan du kör den. AI-genererad kod är din att stå för

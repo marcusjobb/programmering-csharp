@@ -1,7 +1,6 @@
 ---
 title: Typalias med using
 description: "using-alias för alla typer i C# 12 — tupler, arrayer, generics — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

@@ -35,10 +35,12 @@ Varje anrop till `NewGuid()` ger ett unikt värde. Kör du det en miljon gånger
 `Guid` är en struct i .NET — en värdetyp, precis som `int` och `DateTime`.
 
 ```csharp
-Guid id = Guid.NewGuid();
-Guid id = Guid.NewGuid();
+Guid first = Guid.NewGuid();
+Guid second = Guid.NewGuid();
+Guid copy = first;               // en kopia av värdet
 
-Console.WriteLine(id == id);  // False — alltid unika
+Console.WriteLine(first == second);  // False — två anrop ger alltid olika Guid
+Console.WriteLine(first == copy);    // True — samma värde är lika med sig självt
 ```
 
 ## Formatera
@@ -110,7 +112,7 @@ Console.WriteLine($"Order {order2.Id}: {order2.Product}");
 ### Output
 
 ```
-Order 7c9e6679-7425-40de-944b-e07fc1f90ae7: Coffee
+Order 7c9e6679-7425-40de-944b-e07fc1f90ae7: Kaffe
 Order 0c08add9-7a9e-4b30-9e1d-3c7cc2c5c6a7: Te
 ```
 

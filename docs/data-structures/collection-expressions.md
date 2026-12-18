@@ -1,7 +1,6 @@
 ---
 title: Samlingsuttryck
 description: "Samlingsuttryck och with()-argument i Datastrukturer — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"
@@ -37,6 +36,8 @@ int[]        scores = [10, 20, 30];
 Typen härleds från variabeldeklarationen — `[...]` skapar rätt typ automatiskt.
 
 ## with(...) — skicka argument till konstruktorn
+
+> **Obs:** `with(...)` är ett nyare tillägg. Det kompilerade **inte** när vi provade med .NET 10 SDK (C# 14): kompilatorn svarar `The name 'with' does not exist in the current context`. Du behöver en nyare version av språket, och exemplen i det här avsnittet är därför inte körda. Resten av sidan (`[...]` och `..`) fungerar i C# 12 och uppåt.
 
 `with(...)` är ett speciellt element i ett samlingsuttryck som skickar argument till samlingens konstruktor eller fabriksmetod. Det gör att du kan styra hur samlingen skapas — utan att ge upp den kortare syntaxen.
 
@@ -91,6 +92,22 @@ IEnumerable<string>  seq     = ["Anna", "Björn"];
 ImmutableArray<int>  immut   = [1, 2, 3];
 HashSet<int>         set     = [1, 2, 2, 3];   // {1, 2, 3} — dubletter tas bort
 ```
+
+## Föränderlig eller oföränderlig?
+
+Vilken samling du får bestämmer du med variabelns typ, och det styr om den går att ändra:
+
+```csharp
+List<int> andringsbar = [1, 2, 3];
+andringsbar.Add(4);                 // fungerar: [1, 2, 3, 4]
+
+IReadOnlyList<int> last = [1, 2, 3];
+// last.Add(4);                     // kompilerar inte: IReadOnlyList har ingen Add
+```
+
+Går du förbi typsystemet med en cast, `((IList<int>)last).Add(4)`, kastar samlingen `NotSupportedException` i stället. Behöver du en samling som aldrig kan ändras använder du `ImmutableArray<int>` eller skriver `IReadOnlyList<T>` som typ i metodsignaturer.
+
+En `HashSet<int> set = [1, 2, 2, 3]` skippar dubbletten tyst, till skillnad från Javas `Set.of(1, 2, 2)` som kastar ett undantag.
 
 ## Praktiskt exempel
 

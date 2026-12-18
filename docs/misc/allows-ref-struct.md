@@ -1,7 +1,6 @@
 ---
 title: allows ref struct
 description: "allows ref struct — generiska typer och Span i C# — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

@@ -94,6 +94,7 @@ public record ProductDto(int Id, string Name, double Price);
 // Används på samma sätt
 var p = new ProductDto(1, "Kaffemaskin", 499.0);
 Console.WriteLine(p);  // ProductDto { Id = 1, Name = Kaffemaskin, Price = 499 }
+Console.WriteLine(p == new ProductDto(1, "Kaffemaskin", 499.0));  // True — jämförs på innehåll
 ```
 
 En record är perfekt för DTO och POCO: inbyggd `ToString()`, `Equals()` och `GetHashCode()` baserade på innehållet, oföränderlig som standard med `init`-properties. Se [Records, structs och klasser](records-structs-classes.md) för hela jämförelsen.

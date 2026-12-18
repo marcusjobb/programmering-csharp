@@ -150,7 +150,170 @@ public void Commit_NotEnoughStock_ChangesNothingAtAll()
 
 Här är `Pirate` och `Santa` statiska fält i testklassen, och `orders`, `stock` och `unitOfWork` skapas i dess konstruktor.
 
-Det här är en förenklad version, och en ärlig begränsning: `Commit` kontrollerar först och ändrar sedan, men den är inte en riktig transaktion. Kraschar programmet *mitt* i ändringarna finns ingen återställning. Det löser en databas på riktigt.
+Det här är en förenklad version, och en ärlig begränsning: `Commit` kontrollerar först och ändrar sedan, men den är inte en riktig transaktion. Kraschar programmet *mitt* i ändringarna finns ingen återställning. Det löser en databas på riktigt, se [På riktigt: en transaktion i databasen](#på-riktigt-en-transaktion-i-databasen).
+
+## På riktigt: en transaktion i databasen
+
+I en databas heter ett Unit of Work **transaktion**. Du säger åt databasen att vänta med att göra ändringarna permanenta, gör dem, och bestämmer sist: `Commit` (behåll alla) eller `Rollback` (släng alla). I ADO.NET gör du det på anslutningen:
+
+- `connection.BeginTransaction()` startar en transaktion. Utan den är varje enskilt SQL-kommando sin egen transaktion, alltså exakt den halva ändringen vi vill undvika.
+- `transaction.Commit()` gör alla ändringar permanenta.
+- `transaction.Rollback()` ångrar alla ändringar sedan transaktionen startade.
+
+Exemplet kör mot SQLite i minnet, samma databas som i [Testa mot en databas med SQLite i minnet](../testing/testing-with-sqlite.md). Metoden som genomför köpet:
+
+**`AdoShop.cs`** (utdrag, hela klassen finns längst ned)
+
+```csharp
+// Ett köp är en enhet: allt eller inget.
+public void PlaceOrder(Dictionary<string, int> items, int total)
+{
+    using var transaction = connection.BeginTransaction();
+    try
+    {
+        foreach (var (product, quantity) in items)
+        {
+            var changed = Execute(
+                "UPDATE Stock SET Quantity = Quantity - $quantity WHERE Product = $product AND Quantity >= $quantity",
+                transaction, ("$product", product), ("$quantity", quantity));
+            if (changed == 0)
+                throw new InvalidOperationException($"Det finns inte nog av {product}.");
+        }
+
+        Execute("INSERT INTO Orders VALUES ($id, $total)", transaction,
+            ("$id", Guid.NewGuid().ToString()), ("$total", total));
+        transaction.Commit();
+    }
+    catch
+    {
+        transaction.Rollback();
+        throw;
+    }
+}
+```
+
+Läs den som `Commit` ovan. `UPDATE ... AND Quantity >= $quantity` ändrar bara raden om det finns nog, och `ExecuteNonQuery()` svarar med hur många rader som ändrades. Noll rader betyder att lagret inte räckte. Då kastar vi, och `catch`-blocket kör `Rollback()`: piratankan som redan ändrats i den här transaktionen återställs.
+
+Kör vi samma köp som i exemplet ovan (en piratanka och två tomteankor, när det finns två respektive en):
+
+```text
+Fel: Det finns inte nog av Tomteanka (sällsynt).
+Piratankor kvar: 2
+Ordrar: 0
+Efter ett lyckat köp: 1 kvar, 1 order
+```
+
+Piratankorna är kvar, två stycken, trots att den första uppdateringen redan hade körts. Det är skillnaden mot den halva ändringen i början, och den här gången är det databasen som ser till att det håller, även om programmet skulle krascha mitt i.
+
+**`AdoShop.cs`** (hela klassen)
+
+```csharp
+using Microsoft.Data.Sqlite;
+
+public sealed class AdoShop(SqliteConnection connection)
+{
+    public void CreateSchema()
+    {
+        Execute("CREATE TABLE Stock (Product TEXT PRIMARY KEY, Quantity INTEGER NOT NULL)");
+        Execute("CREATE TABLE Orders (Id TEXT PRIMARY KEY, Total INTEGER NOT NULL)");
+    }
+
+    public void AddStock(string product, int quantity) =>
+        Execute("INSERT INTO Stock VALUES ($product, $quantity)",
+            ("$product", product), ("$quantity", quantity));
+
+    public long Available(string product)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT Quantity FROM Stock WHERE Product = $product";
+        command.Parameters.AddWithValue("$product", product);
+        return command.ExecuteScalar() is long quantity ? quantity : 0;
+    }
+
+    public long OrderCount()
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT COUNT(*) FROM Orders";
+        return (long)command.ExecuteScalar()!;
+    }
+
+    // Ett köp är en enhet: allt eller inget.
+    public void PlaceOrder(Dictionary<string, int> items, int total)
+    {
+        using var transaction = connection.BeginTransaction();
+        try
+        {
+            foreach (var (product, quantity) in items)
+            {
+                var changed = Execute(
+                    "UPDATE Stock SET Quantity = Quantity - $quantity WHERE Product = $product AND Quantity >= $quantity",
+                    transaction, ("$product", product), ("$quantity", quantity));
+                if (changed == 0)
+                    throw new InvalidOperationException($"Det finns inte nog av {product}.");
+            }
+
+            Execute("INSERT INTO Orders VALUES ($id, $total)", transaction,
+                ("$id", Guid.NewGuid().ToString()), ("$total", total));
+            transaction.Commit();
+        }
+        catch
+        {
+            transaction.Rollback();
+            throw;
+        }
+    }
+
+    private int Execute(string sql, params (string Name, object Value)[] parameters) =>
+        Execute(sql, null, parameters);
+
+    private int Execute(string sql, SqliteTransaction? transaction, params (string Name, object Value)[] parameters)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = sql;
+        foreach (var (name, value) in parameters) command.Parameters.AddWithValue(name, value);
+        return command.ExecuteNonQuery();
+    }
+}
+```
+
+Och programmet som kör det, med anslutningen skapad överst:
+
+**`Program.cs`**
+
+```csharp
+using Microsoft.Data.Sqlite;
+
+using var connection = new SqliteConnection("DataSource=:memory:");
+connection.Open();
+
+var shop = new AdoShop(connection);
+shop.CreateSchema();
+shop.AddStock("Piratanka", 2);
+shop.AddStock("Tomteanka (sällsynt)", 1);
+
+var items = new Dictionary<string, int>
+{
+    ["Piratanka"] = 1,
+    ["Tomteanka (sällsynt)"] = 2,
+};
+
+try
+{
+    shop.PlaceOrder(items, 1500);
+}
+catch (InvalidOperationException e)
+{
+    Console.WriteLine($"Fel: {e.Message}");
+}
+Console.WriteLine($"Piratankor kvar: {shop.Available("Piratanka")}");
+Console.WriteLine($"Ordrar: {shop.OrderCount()}");
+
+shop.PlaceOrder(new() { ["Piratanka"] = 1 }, 750);
+Console.WriteLine($"Efter ett lyckat köp: {shop.Available("Piratanka")} kvar, {shop.OrderCount()} order");
+```
+
+Programmet behöver paketet `Microsoft.Data.Sqlite` (`dotnet add package Microsoft.Data.Sqlite`). Vi har kört det med version 11.0.1.
 
 ## Du har redan både Repository och Unit of Work i EF Core
 

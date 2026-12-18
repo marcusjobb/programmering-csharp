@@ -59,6 +59,18 @@ public void SkrivUtSaldo(IDictionary<string, decimal> saldo)
 
 `Dictionary<TKey, TValue>` implementerar `IDictionary<TKey, TValue>` precis som `List<T>` implementerar `IList<T>`. Samma resonemang gäller: en parameter typad som `IDictionary<string, decimal>` accepterar `Dictionary<string, decimal>` och andra typer som lovar samma kontrakt, till exempel `SortedDictionary<TKey, TValue>` om du någon gång behöver nycklarna i sorterad ordning.
 
+## Ett interface lovar inte allt
+
+Att något är en `IList<T>` betyder inte att du får ändra den. En array implementerar `IList<T>`, men har fast storlek:
+
+```csharp
+IList<string> lista = new[] { "x" };
+Console.WriteLine(lista.IsReadOnly);   // True
+lista.Add("y");                        // NotSupportedException
+```
+
+Metoder som ska ändra i en lista bör därför dokumentera det, eller ta en `List<T>`. Vill du tvärtom lova att metoden *inte* ändrar något skriver du `IReadOnlyList<T>` som parametertyp. Se [Samlingsuttryck](collection-expressions.md) för mer om skrivskyddade samlingar.
+
 ## Konkret typ eller interface — snabbguide
 
 | Situation | Använd |

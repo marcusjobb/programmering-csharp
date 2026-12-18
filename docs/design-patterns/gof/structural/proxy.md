@@ -59,6 +59,38 @@ bild.Display();   // Först HÄR laddas filen faktiskt
 
 Anroparen ser bara `IImage` — den vet aldrig om den pratar med den riktiga bilden eller en proxy som skjuter upp arbetet.
 
+## Dynamisk proxy
+
+Skriver du en proxy för hand måste du implementera varje metod i interfacet. .NET kan bygga proxyn åt dig vid körning med `System.Reflection.DispatchProxy`, och då räcker en enda metod som får alla anrop. Här loggar vi före och efter:
+
+```csharp
+public class LoggingProxy<T> : DispatchProxy where T : class
+{
+    public T? Target { get; set; }
+
+    protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
+    {
+        Console.WriteLine($"Före {targetMethod!.Name}");
+        var result = targetMethod.Invoke(Target, args);
+        Console.WriteLine($"Efter {targetMethod.Name}");
+        return result;
+    }
+}
+```
+
+```csharp
+IImage real = new RealImage("liten_bild.png");
+var logged = DispatchProxy.Create<IImage, LoggingProxy<IImage>>();
+((LoggingProxy<IImage>)logged).Target = real;
+logged.Display();
+// Laddar liten_bild.png från disk...
+// Före Display
+// Visar liten_bild.png
+// Efter Display
+```
+
+Det fungerar bara för interface. Hur ett visst ramverk använder tekniken har jag inte kontrollerat här.
+
 ## Liknelsen — en webbproxy
 
 En vanlig webbproxy gör samma sak för nätverkstrafik: agerar mellanhand mellan dig och servern, och kan lägga till cache, loggning eller säkerhetskontroller utan att varken klienten eller servern märker det.

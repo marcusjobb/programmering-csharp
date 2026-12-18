@@ -39,7 +39,58 @@ for (; ; )
 
 Det första läses bäst. Ett program som kör `while (true)` utan någon utgång hänger sig, och du får avbryta det manuellt: **Ctrl+C** i terminalen räddar dig. Sen ger du loopen en nödutgång.
 
-Skillnaden mot en oavsiktlig evig loop (du glömde `count--`, se [Grunderna](for.md)) är att du här har bestämt att loopen ska vara evig, och har en plan för hur den slutar.
+Skillnaden mot en oavsiktlig evig loop (du glömde `count--`, se avsnittet nedan) är att du här har bestämt att loopen ska vara evig, och har en plan för hur den slutar.
+
+## När den uppstår av misstag
+
+Vad händer om du glömmer `countdown--` i en nedräkning? Villkoret är alltid sant — loopen kör för evigt. Det kallas en **oändlig loop** och är ett av de vanligaste misstagen för nybörjare.
+
+```csharp
+// Varning: detta är ett exempel på ett fel
+int countdown = 5;
+
+while (countdown > 0)
+{
+    Console.WriteLine("T minus " + countdown + "...");
+    // countdown-- saknas — loopen stannar aldrig
+}
+```
+
+Programmet låser sig och måste avslutas med tvång. Kontrollera alltid att din loop har ett sätt att nå sitt slutvillkor.
+
+En variant av samma misstag: räknaren rör sig åt **fel håll**.
+
+```csharp
+// Varning: detta är ett exempel på ett fel
+int check = 5;
+
+while (check > 0)
+{
+    check++; // borde vara check-- — nu ökar värdet bort från 0, aldrig mot det
+    Console.WriteLine($"Checking {check}");
+}
+```
+
+Villkoret `check > 0` är alltid sant eftersom `check` bara blir större. Resultatet är detsamma — en oändlig loop — men orsaken är subtilare: koden ändrar räknaren, men i fel riktning.
+
+### En verklig oändlig loop — potatisskalning 1995
+
+Det här hände på riktigt, långt innan jag undervisade i programmering. Jag jobbade i en lokal för film- och reklamproduktion som delade hus med en restaurang. En dag skar sig kocken i fingret och kunde inte skala potatis. Jag hade inte mycket för mig just då, så jag erbjöd mig att hjälpa till — fick en bunke vatten och en säck potatis, och satte igång.
+
+Sen försvann jag helt in i mina egna tankar. Om man skulle skriva om det som kod hade det sett ut ungefär så här:
+
+```csharp
+while (SäckenHarPotatis())
+{
+    SkalaPotatis();
+}
+```
+
+Villkoret var "så länge det finns potatis kvar" — men ingen hade sagt *hur mycket* det faktiskt skulle vara. En timme senare kom kocken och köksansvarig springande: "Stopp! Du skulle inte skala så mycket!" Men eftersom ingen hade angett ett antal eller ett tydligt slutvillkor hade loopen bara fortsatt, varv efter varv, tills någon utifrån stoppade den — precis som `break;` avbryter en `while`-loop utifrån, snarare än att villkoret själv blir falskt.
+
+Resten av veckan serverade köket potatisrätter.
+
+**Moralen:** en loop utan ett tydligt slutvillkor stannar inte av sig själv — den kör tills något annat avbryter den. Bäst att vara den som skriver villkoret, inte den som till slut behöver ropa "stopp".
 
 ## Utgångar
 

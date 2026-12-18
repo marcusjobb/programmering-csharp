@@ -15,6 +15,7 @@ Det här avsnittet handlar om **enhetstester**, **TDD** (testdriven utveckling),
 ## Vad du hittar här
 
 - [TDD](tdd.md) — skriv testet först, implementera sedan. En metod för att tänka igenom vad koden ska göra innan du skriver den.
+- [Röd Grön Blå](red-green-blue.md), [Budgetexempel](budget-example.md), [Fler exempel](more-examples.md) och [Stringhelper](string-helper.md): TDD i flera exempel.
 - [Enhetstester från grunden](unit-tests.md): ditt första xUnit-test, Arrange–Act–Assert, `[Fact]` och `[Theory]`.
 - [Vad kan gå fel?](edge-cases.md): checklistan för `null`, tomma värden, gränser och dåliga indata.
 - [TDD i praktiken](tdd-in-practice.md): testlista, fake it och buggen först.

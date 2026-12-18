@@ -60,6 +60,20 @@ for (int i = 0; i < 100_000; i++)
 
 100 000 `Tree`-objekt, men bara **en** `TreeType`-instans i minnet — inte 100 000 kopior av namn, färg och textur.
 
+## Inbyggt i .NET
+
+Strängar delas på samma sätt. Samma literal i koden blir en enda instans, och `string.Intern` låter dig dela strängar som skapats under körning:
+
+```csharp
+var a = new string(['E', 'k']);
+var b = new string(['E', 'k']);
+Console.WriteLine(ReferenceEquals(a, b));                                 // False
+Console.WriteLine(ReferenceEquals(string.Intern(a), string.Intern(b)));   // True
+Console.WriteLine(ReferenceEquals("Ek", "Ek"));                           // True
+```
+
+Jämför med `==` på strängar, som jämför innehållet och därför alltid ger `true` här. Det är ett skäl att inte använda `ReferenceEquals` till vardags.
+
 ## TL;DR
 
 Flyweight delar den tunga, identiska delen av data mellan många objekt istället för att varje objekt lagrar sin egen kopia — relevant när du har väldigt många liknande objekt och minnesanvändning faktiskt är ett problem.

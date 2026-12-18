@@ -25,13 +25,13 @@ Bra för: debuggning, arkitekturbeslut, komplexa algoritmer.
 Visa vad du vill ha genom att ge 1–3 exempel:
 
 ```
-Transform these methods till expression-bodied syntax.
+Gör om de här metoderna till expression-bodied syntax.
 
-Example:
-Before: public int Fetch() { return _value; }
-After:  public int Fetch() => _value;
+Exempel:
+Före:  public int Fetch() { return _value; }
+Efter: public int Fetch() => _value;
 
-Nu transform:
+Gör nu samma sak med:
 public string Describe() { return $"Namn: {Name}, Ålder: {Age}"; }
 ```
 
@@ -49,15 +49,15 @@ AI förstår mönstret och upprepar det korrekt.
 ## Persona för code review
 
 ```
-Du is en strict code reviewer. Din task is to find ALL problem i code below.
-Var direct — none politePhrases. Prioritise:
-1. SecurityIssue
-2. Bugs
-3. PerformanceIssues
-4. Clean Code-crime
+Du är en sträng code reviewer. Din uppgift är att hitta ALLA problem i koden nedan.
+Var direkt, inga artighetsfraser. Prioritera:
+1. Säkerhetsproblem
+2. Buggar
+3. Prestandaproblem
+4. Clean Code-brott
 
-Code:
-[paste in code]
+Kod:
+[klistra in koden]
 ```
 
 ## Konversationsminne — utnyttja kontexten
@@ -65,23 +65,23 @@ Code:
 AI:t minns tidigare meddelanden i samma konversation. Bygg vidare:
 
 ```
-Conversation:
+Konversation:
 → "Skriv en Stack-klass i C#"
-← [AI ger code]
+← [AI ger koden]
 → "Lägg till en Peek-metod"
-← [AI updates class]
+← [AI uppdaterar klassen]
 → "Skriv enhetstester för alla metoder"
-← [AI writes tester based on class]
+← [AI skriver tester utifrån klassen]
 ```
 
-Börja om i ny konversation när ämnet byter — gammalt kontext förvirrar.
+Börja om i ny konversation när ämnet byter. Gammal kontext förvirrar.
 
 ## Temperatur — kreativitet vs. precision
 
 I API-anrop kan du styra kreativiteten med `temperature`:
 
 ```csharp
-// temperature: 0.0 = deterministiskt, alltid samma svar (bra för kod)
+// temperature: 0.0 = deterministiskt, nästan alltid samma svar (bra för kod)
 // temperature: 1.0 = kreativt, mer variation (bra för text)
 var request = new { temperature = 0.2, ... };
 ```
@@ -91,7 +91,7 @@ var request = new { temperature = 0.2, ... };
 Be om JSON eller specifikt format för att lättare bearbeta svaret i kod:
 
 ```
-Answer med JSON i this format:
+Svara med JSON i detta format:
 {
   "bedömning": "OK" | "Varning" | "Fel",
   "problem": ["problem 1", "problem 2"],

@@ -33,8 +33,8 @@ Claude är Anthropics AI-assistent. Den är känd för lång kontext, noggrant r
 
 ```csharp
 // Se AI-API → Anthropic för fullständigt exempel
-var client = new AnthropicClient(apiKey);
-var answer = await client.FrågaAsync("Förklara async/await i C#");
+var client = new ClaudeClient(apiKey);
+var answer = await client.AskAsync("Förklara async/await i C#");
 ```
 
 ## Prissättning (ungefärlig)

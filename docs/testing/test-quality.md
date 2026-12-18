@@ -238,3 +238,4 @@ Pyramiden finns för att det är billigt att ha rätt i botten. Har du lagt logi
 
 - [Enhetstester från grunden](unit-tests.md)
 - [Vad kan gå fel?](edge-cases.md)
+- [Testtäckning](code-coverage.md): rapporten på djupet.

@@ -29,13 +29,24 @@ Jämför grannar, byt om de står fel, upprepa tills inget byts längre. Namnet 
 public static void BubbleSort(int[] data)
 {
     for (int i = 0; i < data.Length - 1; i++)
+    {
+        bool swapped = false;
         for (int j = 0; j < data.Length - i - 1; j++)
+        {
             if (data[j] > data[j + 1])
+            {
                 (data[j], data[j + 1]) = (data[j + 1], data[j]);
+                swapped = true;
+            }
+        }
+        if (!swapped) return; // inget byttes: redan sorterat
+    }
 }
 ```
 
-**Komplexitet:** `O(n²)` — för varje element, gå igenom nästan hela resten av listan igen.
+Tuple-bytet `(a, b) = (b, a)` byter plats utan tillfällig variabel.
+
+**Komplexitet:** `O(n²)` — för varje element, gå igenom nästan hela resten av listan igen. Tack vare `swapped` kan metoden avsluta direkt på en redan sorterad lista, då blir bästa fallet `O(n)`. Utan flaggan blir det `O(n²)` även då.
 
 ## Selection Sort — hitta minsta, byt in
 
@@ -145,6 +156,28 @@ public static void QuickSort(int[] data, int low, int high)
 
 **Komplexitet:** `O(n log n)` i genomsnitt — och i praktiken ofta snabbast av alla här, tack vare bra cache-lokalitet. Värsta fall är `O(n²)` (redan sorterad data med ett dåligt pivot-val), men moderna implementationer väljer pivot smart för att nästan alltid undvika det.
 
+## Prova dem
+
+```csharp
+int[] start = { 5, 2, 8, 1, 9, 3 };
+
+int[] a = (int[])start.Clone();
+BubbleSort(a);
+Console.WriteLine("Bubble:    " + string.Join(", ", a));
+```
+
+Alla fem algoritmerna ger samma svar på `{ 5, 2, 8, 1, 9, 3 }`:
+
+```text
+Bubble:    1, 2, 3, 5, 8, 9
+Selection: 1, 2, 3, 5, 8, 9
+Insertion: 1, 2, 3, 5, 8, 9
+Merge:     1, 2, 3, 5, 8, 9
+Quick:     1, 2, 3, 5, 8, 9
+```
+
+Vi körde dessutom alla fem mot `Array.Sort()` på tusen slumpade arrayer, och de stämde varje gång. Ett kort test slår "det borde fungera".
+
 ## Jämförelse
 
 | Algoritm | Bäst | Värsta | Extra minne | Stabil |
@@ -168,6 +201,26 @@ namn.Sort();               // Samma sak för List<T>
 
 var sorterade = namn.OrderBy(n => n).ToList();   // LINQ — stabil, skapar en ny lista
 ```
+
+Sortera objekt på en egenskap med `OrderBy`. Här sorterar vi på ålder, och eftersom `OrderBy` är stabil står Anna kvar före Cesar (båda är 30):
+
+```csharp
+record Person(string Name, int Age);
+
+var folk = new List<Person>
+{
+    new("Anna", 30), new("Björn", 25), new("Cesar", 30), new("Doris", 25)
+};
+
+var perAlder = folk.OrderBy(p => p.Age).Select(p => p.Name);
+Console.WriteLine(string.Join(", ", perAlder));
+```
+
+```text
+Björn, Doris, Anna, Cesar
+```
+
+Stabilitet är en vanlig fälla: `OrderBy` är stabil, men `List<T>.Sort()` och `Array.Sort()` är det **inte**. Behöver du bevara ordningen mellan lika element ska du alltså välja `OrderBy` (och `ThenBy` för en andra sorteringsnyckel).
 
 `.Sort()` i .NET väljer algoritm åt dig (en hybrid, kallad Introsort) — snabb i praktiken, och du behöver aldrig implementera Quick Sort för hand i produktionskod. Förståelsen ovan är till för att veta *varför* den är snabb, och för att kunna resonera om komplexitet när du väljer datastruktur.
 

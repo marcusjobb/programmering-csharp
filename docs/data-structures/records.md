@@ -1,7 +1,6 @@
 ---
 title: Records
 description: "Records i OOP — immutabla dataklasser i C# — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"
@@ -108,20 +107,21 @@ Console.WriteLine(updated.Email);   // ny@exempel.se
 ```csharp
 public record Order(int Id, string Customer, decimal Total)
 {
-    public decimal WithVat  => Total * 1.25m;
-    public string  Summary() => $"#{Id} — {Customer}: {Total:C}";
+    // Valideringen läggs på propertyn. C# har ingen "kompakt konstruktor" som Java.
+    public decimal Total { get; init; } =
+        Total >= 0 ? Total : throw new ArgumentOutOfRangeException(nameof(Total));
 
-    public Order
-    {
-        if (Total < 0) throw new ArgumentOutOfRangeException(nameof(Total));
-    }
+    public decimal WithVat  => Total * 1.25m;
+    public string  Summary() => $"#{Id} — {Customer}: {Total:N2} kr";
 }
 ```
 
 ```csharp
 var order = new Order(1, "Anna", 800m);
-Console.WriteLine(order.WithVat);      // 1000 kr
+Console.WriteLine(order.WithVat);      // 1000,00 (med svensk kultur)
 Console.WriteLine(order.Summary());    // #1 — Anna: 800,00 kr
+
+var fel = new Order(2, "Bo", -5m);     // ArgumentOutOfRangeException
 ```
 
 ## record struct — värdetyp (C# 10)

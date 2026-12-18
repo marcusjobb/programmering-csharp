@@ -11,11 +11,11 @@ En välskriven prompt är skillnaden mellan ett vagt svar och ett svar du kan an
 ## Anatomin av en bra prompt
 
 ```
-[Role] Du is en experienced C#-arkitekt.
-[Context] Vi builds en REST API med .NET 8 och Clean Architecture.
-[Task] Create en generic IRepository<T> med EF Core-implementation.
-[Requirement] Include: GetById, GetAll, Add, Update, Delete. None external library.
-[Format] Answer med complete C#-kod och en kort förklaring av designvalet.
+[Roll] Du är en erfaren C#-arkitekt.
+[Kontext] Vi bygger ett REST API med .NET 10 och Clean Architecture.
+[Uppgift] Skapa ett generiskt IRepository<T> med en EF Core-implementation.
+[Krav] Inkludera: GetById, GetAll, Add, Update, Delete. Inga externa bibliotek.
+[Format] Svara med komplett C#-kod och en kort förklaring av designvalet.
 ```
 
 Varje del är valfri — men ju mer kontext du ger, desto bättre svar.
@@ -33,14 +33,14 @@ Ge AI en roll som matchar uppgiften:
 ## Kontext — vad vet AI:t redan?
 
 ```
-"Vi använder .NET 8, Dapper (inte EF Core), och PostgreSQL."
+"Vi använder .NET 10, Dapper (inte EF Core), och PostgreSQL."
 "Koden ska fungera på Azure Functions (serverless)."
 "Vi har redan en BaseEntity med Id, CreatedAt, UpdatedAt."
 ```
 
 ## Uppgiften — vad ska göras?
 
-Var specifik. Undvika vaga formuleringar:
+Var specifik. Undvik vaga formuleringar:
 
 | Vag | Specifik |
 |-----|----------|
@@ -85,10 +85,10 @@ I API-anrop (och Claude Code) kan du skicka en system prompt som gäller för he
 
 ```csharp
 var systemPrompt = """
-    Du is en C#-lärare vid en YH-skola.
-    - Explain always on swedish
-    - Visa always codeExample
-    - Direct dig till students med 3 months experience
-    - Avoid advanced pattern if de not is necessary
+    Du är en C#-lärare vid en YH-skola.
+    - Förklara alltid på svenska
+    - Visa alltid ett kodexempel
+    - Rikta dig till studerande med tre månaders erfarenhet
+    - Undvik avancerade mönster om de inte är nödvändiga
     """;
 ```

@@ -13,12 +13,17 @@ En metod är ett namngivet kodblock som utför en uppgift. Metoder låter dig br
 
 | Sida | Innehåll |
 |------|----------|
-| [Metoder](methods.md) | Grundläggande syntax, void, returvärden, expression-bodied |
+| [Om metoder](about-methods.md) | Syntax, void, returvärden, expression-bodied, static, DRY |
 | [Parametrar](parameters.md) | Inparametrar, argument, default-värden, namngivna argument |
+| [Värde- och referenstyper](value-and-reference-types.md) | Vad som kopieras och vad som delas när du skickar argument |
+| [Överlagring](overloading.md) | Samma namn, olika signaturer, konstruktorer, this/base |
 | [out](out.md) | Utparametrar, TryParse-mönstret, multiple returns |
 | [ref](ref.md) | Referensparametrar, skillnad mot out |
 | [params](params.md) | Variabelt antal argument |
-| [Metodöverlagring](method-overloading.md) | Samma namn, olika signaturer |
+| [Lambda och delegater](lambda.md) | Anonyma funktioner, `Func`, `Action` |
 | [Extension-metoder](extension-methods.md) | Utöka typer du inte äger |
+| [Extension-properties](extension-properties.md) | Egenskaper på typer du inte äger |
+| [Extension-indexerare](extension-indexers.md) | Indexerare på typer du inte äger |
+| [Testa dig själv](test-yourself.md) | Kontrollfrågor |
 
 Kopierar du samma fem rader för tredje gången? Då ropar de efter att få bli en metod.

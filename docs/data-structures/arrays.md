@@ -106,6 +106,31 @@ Välj den som gör koden mest läsbar för just det du gör. Det finns inget sva
 
 </details>
 
+## Tomma arrayer och kopiering
+
+Skapar du en array med `new` och en storlek är alla platser fyllda med standardvärdet för typen. Det är `0` för `int`, `false` för `bool` och `null` för referenstyper som `string`:
+
+```csharp
+int[] tomma = new int[3];       // 0, 0, 0
+string[] namn = new string[2];  // null, null
+```
+
+En array är en referenstyp. Tilldelar du en array till en ny variabel får du ingen kopia, utan två namn på samma array:
+
+```csharp
+int[] a = { 1, 2, 3 };
+int[] b = a;
+b[0] = 99;
+Console.WriteLine(a[0]);   // 99, a ändrades också
+
+int[] c = (int[])a.Clone();   // en riktig kopia
+c[0] = 1;
+Console.WriteLine(a[0] + " " + c[0]);   // 99 1
+
+int[] d = a[..2];             // en del av arrayen som ny array
+Console.WriteLine(string.Join(", ", d));   // 99, 2
+```
+
 ## Array vs List — när väljer man vad?
 
 En array är rätt val när storleken verkligen är fast och känd i förväg — ett schackbräde som alltid är 8x8, veckans sju dagar. I de flesta andra fall vet du inte hur många element du kommer behöva, och då är [List\<T\>](list.md) det bättre valet — den har samma indexering och loopmönster som en array, men kan växa och krympa.

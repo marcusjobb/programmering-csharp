@@ -16,7 +16,12 @@ Ett subsystem (t.ex. att spara till en databas: öppna anslutning, starta transa
 ```csharp
 // Det komplexa subsystemet — flera klasser, flera steg
 public class DatabaseConnection { public void Open() => Console.WriteLine("Ansluter..."); public void Close() => Console.WriteLine("Stänger..."); }
-public class TransactionManager { public void Begin() => Console.WriteLine("Startar transaktion..."); public void Commit() => Console.WriteLine("Committar..."); }
+public class TransactionManager
+{
+    public void Begin() => Console.WriteLine("Startar transaktion...");
+    public void Commit() => Console.WriteLine("Committar...");
+    public void Rollback() => Console.WriteLine("Rullar tillbaka...");
+}
 public class QueryExecutor { public void Execute(string sql) => Console.WriteLine($"Kör: {sql}"); }
 
 // Facade — döljer alla stegen bakom en enda metod
@@ -29,10 +34,21 @@ public class DatabaseFacade
     public void SparaKund(string sql)
     {
         _connection.Open();
-        _transaction.Begin();
-        _executor.Execute(sql);
-        _transaction.Commit();
-        _connection.Close();
+        try
+        {
+            _transaction.Begin();
+            _executor.Execute(sql);
+            _transaction.Commit();
+        }
+        catch (Exception)
+        {
+            _transaction.Rollback();
+            throw;
+        }
+        finally
+        {
+            _connection.Close();
+        }
     }
 }
 ```

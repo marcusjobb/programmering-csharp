@@ -70,6 +70,30 @@ Console.WriteLine(visitor.TotalStorlek);   // 1700
 
 Vill du lägga till en ny operation — t.ex. räkna antal filer — skriver du en ny `IVisitor`-implementation. `Fil` och `Mapp` ändras aldrig.
 
+## Modern C#: `switch` i stället för `Accept`
+
+Operationen behöver inte ligga i en visitor. Med `record`-typer och en `switch`-sats med mönster kan du skriva samma sak utan `Accept` och `Visit`:
+
+```csharp
+public abstract record Element(string Namn);
+public sealed record Fil(string Namn, int StorlekKb) : Element(Namn);
+public sealed record Mapp(string Namn, List<Element> Innehåll) : Element(Namn);
+
+static int Storlek(Element element) => element switch
+{
+    Fil fil => fil.StorlekKb,
+    Mapp mapp => mapp.Innehåll.Sum(Storlek),
+    _ => throw new ArgumentOutOfRangeException(nameof(element))
+};
+```
+
+```csharp
+var rot = new Mapp("Dokument", [new Fil("rapport.pdf", 500), new Fil("bild.png", 1200)]);
+Console.WriteLine(Storlek(rot));   // 1700
+```
+
+Operationen ligger fortfarande utanför elementklasserna. Skillnaden mot Java med `sealed`: C# kan inte garantera att `Fil` och `Mapp` är de enda subtyperna av `Element`, så kompilatorn varnar (CS8509) om du utelämnar sista raden. Lägger någon till en ny subtyp får du alltså inget kompileringsfel, utan ett undantag vid körning. Klassisk Visitor behövs främst när operationerna ska kunna bytas ut som objekt.
+
 ## Avvägningen
 
 Visitor gör det enkelt att lägga till nya **operationer** utan att röra `Fil`/`Mapp`, men priset är motsatsen: lägger du till en ny **elementtyp** (t.ex. `Genväg`) måste du uppdatera `IVisitor` och alla dess implementationer. Använd Visitor när elementstrukturen är stabil men operationerna växer — inte tvärtom.

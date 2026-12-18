@@ -16,20 +16,23 @@ Har du två hierarkier som är beroende av varandra (t.ex. olika fjärrkontrolle
 ```csharp
 public interface IDevice
 {
+    bool IsOn { get; }
     void TurnOn();
     void TurnOff();
 }
 
 public class TV : IDevice
 {
-    public void TurnOn()  => Console.WriteLine("TV: På");
-    public void TurnOff() => Console.WriteLine("TV: Av");
+    public bool IsOn { get; private set; }
+    public void TurnOn()  { IsOn = true;  Console.WriteLine("TV: På"); }
+    public void TurnOff() { IsOn = false; Console.WriteLine("TV: Av"); }
 }
 
 public class Radio : IDevice
 {
-    public void TurnOn()  => Console.WriteLine("Radio: På");
-    public void TurnOff() => Console.WriteLine("Radio: Av");
+    public bool IsOn { get; private set; }
+    public void TurnOn()  { IsOn = true;  Console.WriteLine("Radio: På"); }
+    public void TurnOff() { IsOn = false; Console.WriteLine("Radio: Av"); }
 }
 
 // Abstraktionen — bryggan till IDevice, inte en specifik apparat
@@ -44,13 +47,18 @@ public abstract class RemoteControl
 public class BasicRemote : RemoteControl
 {
     public BasicRemote(IDevice device) : base(device) { }
-    public override void TogglePower() => _device.TurnOn();
+    public override void TogglePower()
+    {
+        if (_device.IsOn) _device.TurnOff();
+        else _device.TurnOn();
+    }
 }
 ```
 
 ```csharp
 RemoteControl fjärr = new BasicRemote(new TV());
 fjärr.TogglePower();   // TV: På
+fjärr.TogglePower();   // TV: Av
 
 RemoteControl radioFjärr = new BasicRemote(new Radio());
 radioFjärr.TogglePower();   // Radio: På

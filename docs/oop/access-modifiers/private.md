@@ -31,3 +31,50 @@ Vilket iofs är lite konstigt, eftersom vi inte kan använda dem i klassen Perso
 LOL
 
 Jaja det är ju bara ett exempel.
+
+## Ett exempel som faktiskt går att använda
+
+Det vanliga mönstret är att fältet är privat och att klassen själv bestämmer vad som får hända med det:
+
+```csharp
+public class Account
+{
+    private decimal _balance;
+
+    public decimal Balance => _balance;
+
+    public void Deposit(decimal amount)
+    {
+        if (amount <= 0)
+        {
+            Console.WriteLine("Insättningen måste vara positiv");
+            return;
+        }
+        _balance += amount;
+    }
+
+    public void Withdraw(decimal amount)
+    {
+        if (amount > _balance)
+            throw new InvalidOperationException("Saldot räcker inte");
+        _balance -= amount;
+    }
+}
+```
+
+```csharp
+var konto = new Account();
+konto.Deposit(500);
+konto.Deposit(-50);
+Console.WriteLine(konto.Balance);
+try { konto.Withdraw(900); }
+catch (InvalidOperationException e) { Console.WriteLine(e.Message); }
+```
+
+```text
+Insättningen måste vara positiv
+500
+Saldot räcker inte
+```
+
+Ingen utifrån kan sätta saldot till vad som helst, eftersom `_balance` bara går att ändra via metoderna. Det är poängen med att vara privat. Mer om det i [Inkapsling](../encapsulation.md).

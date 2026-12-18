@@ -1,7 +1,6 @@
 ---
 title: Extension-indexerare
 description: "Extension-indexerare i Metoder — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

@@ -40,10 +40,10 @@ Resten av applikationen pratar bara med `IKundRepository`. Vid test kan du ge de
 Det här är "D" i [SOLID](solid/isp-dip.md), och det är en **princip**, inte kod: *högnivåkod ska bero på abstraktioner (interfaces), inte på konkreta lågnivådetaljer.*
 
 ```csharp
-// Fel väg — OrderService beror direkt på en konkret EF-klass
-public class OrderService
+// Fel väg (avsiktligt) — TightOrderService skapar och beror på en konkret EF-klass
+public class TightOrderService
 {
-    private readonly EfKundRepository _repo = new();
+    private readonly EfKundRepository _repo = new(new AppDbContext());
 }
 
 // Rätt väg — OrderService beror på ett interface
@@ -54,7 +54,7 @@ public class OrderService
 }
 ```
 
-Skillnaden är subtil men avgörande: `OrderService` vet fortfarande inte, och bryr sig inte om, huruvida kunderna kommer från EF, en fil eller ett minneslager. Beroendet pekar mot abstraktionen — därav namnet, principen "vänder om" det naturliga beroendet mot en konkret implementation.
+`TightOrderService` går inte att testa utan en databas och inte att flytta till en annan lagring utan att skrivas om. Skillnaden är subtil men avgörande: `OrderService` vet fortfarande inte, och bryr sig inte om, huruvida kunderna kommer från EF, en fil eller ett minneslager. Beroendet pekar mot abstraktionen — därav namnet, principen "vänder om" det naturliga beroendet mot en konkret implementation.
 
 ## Dependency Inversion vs Dependency Injection — inte samma sak
 

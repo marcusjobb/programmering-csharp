@@ -1,7 +1,6 @@
 ---
 title: Planera innan du kodar
 description: "Användare-first, user stories och API-design — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

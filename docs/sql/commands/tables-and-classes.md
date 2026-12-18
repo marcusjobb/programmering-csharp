@@ -101,7 +101,7 @@ erDiagram
     }
 ```
 
-Symbolerna på linjen betyder att **en** by kan ha **noll eller flera** personer, och att varje person hör till **högst en** by. Det kallas en **en-till-många-relation**. Läs mer om diagrammet i [ERD](../erd.md).
+Symbolerna på linjen betyder att **en** by kan ha **noll eller flera** personer, och att varje person hör till **högst en** by. Det kallas en **en-till-många-relation**. Läs mer om diagrammet i [ERD](../../diagrams/er-diagram.md).
 
 ---
 

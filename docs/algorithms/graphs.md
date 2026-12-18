@@ -1,7 +1,6 @@
 ---
 title: Grafer och BFS
 description: "Grafer, BFS och kortaste-väg-problemet — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"
@@ -88,9 +87,11 @@ Console.WriteLine(string.Join(" → ", kortasteVäg ?? []));
 // A → B → D → F
 ```
 
+Går det ingen väg, till exempel från `F` till `A` i den riktade grafen, returnerar metoden `null`. Det måste den som anropar ta hand om.
+
 ### Varför Queue?
 
-`Queue<T>` ger FIFO-ordning (First In, First Out). Det är det som gör att vi utforskar nivå för nivå — alla vägar av längd 1 är klara innan vi tittar på längd 2.
+`Queue<T>` (se [Stack och Queue](../data-structures/stack-queue.md)) ger FIFO-ordning (First In, First Out). Det är det som gör att vi utforskar nivå för nivå — alla vägar av längd 1 är klara innan vi tittar på längd 2.
 
 ```
 Iteration 1: kö = [ [A,B], [A,C] ]
@@ -107,7 +108,7 @@ Tänk på BFS som svampens mycel: det skickar ut trådar (vägar) i alla riktnin
 
 BFS räknar kanter (hopp). Det fungerar bra när alla kanter är lika "dyra".
 
-Dijkstras algoritm gör samma sak men med **vikter** — varje kant har en kostnad (avstånd, tid, bränsle). Istället för `Queue` används en `PriorityQueue` som alltid processar den billigaste vägen härnäst.
+Dijkstras algoritm gör samma sak men med **vikter** — varje kant har en kostnad (avstånd, tid, bränsle). Istället för `Queue` används en `PriorityQueue` som alltid processar den billigaste vägen härnäst. Här är en kort version som bara räknar ut kostnaden; [Dijkstras algoritm](dijkstra.md) går igenom den ordentligt.
 
 ```csharp
 // Viktad graf — (granne, kostnad)
@@ -156,8 +157,7 @@ static int Dijkstra(
 
 ```csharp
 Console.WriteLine(Dijkstra(viktadGraf, "A", "F"));
-// 9  (A→C→E→F: 4+3+1 = 8, faktiskt kortaste)
-// A→B→D→F: 1+2+5 = 8 — lika!
+// 8  (A→C→E→F: 4+3+1 = 8, A→B→D→F: 1+2+5 = 8 — lika!)
 ```
 
 ## Visualisera innan du kodar

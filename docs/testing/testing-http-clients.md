@@ -47,6 +47,8 @@ Resten av appen vet bara om `IMovieApi`. Att det är ett särskilt API bakom är
 Logiken är vår egen: bara filmer med betyg 7 eller mer, bäst först, högst tre stycken.
 
 ```csharp
+using System.Globalization;
+
 public class MovieTipService(IMovieApi api)
 {
     private const double MinimumRating = 7.0;
@@ -61,7 +63,7 @@ public class MovieTipService(IMovieApi api)
             .Where(m => m.VoteAverage >= MinimumRating)
             .OrderByDescending(m => m.VoteAverage)
             .Take(3)
-            .Select(m => $"{m.Title} ({Year(m)}) betyg {m.VoteAverage:0.0}")
+            .Select(m => $"{m.Title} ({Year(m)}) betyg {m.VoteAverage.ToString("0.0", CultureInfo.InvariantCulture)}")
             .ToList();
     }
 
@@ -69,6 +71,8 @@ public class MovieTipService(IMovieApi api)
         string.IsNullOrEmpty(movie.ReleaseDate) ? "okänt år" : movie.ReleaseDate[..4];
 }
 ```
+
+Lägg märke till `CultureInfo.InvariantCulture`. Utan den skriver en dator med svenska inställningar `7,9` med komma, och en dator med engelska inställningar `7.9` med punkt (provkört med `sv-SE`: `{7.9:0.0}` blev `7,9`). Ett test som beror på vilken dator det körs på är ett flaky test, så vi bestämmer själva.
 
 ## Steg 3: mocka med NSubstitute
 

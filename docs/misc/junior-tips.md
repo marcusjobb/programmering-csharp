@@ -1,7 +1,6 @@
 ---
 title: 10 tips för juniorer
 description: "Konkreta råd för nyutexaminerade utvecklare — nisch, GitHub, attityd och att överleva sitt första jobb — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

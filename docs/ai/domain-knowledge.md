@@ -1,7 +1,6 @@
 ---
 title: Domänkunskap och AI
 description: "Varför du fortfarande måste förstå kod — AI, vibe-coding och 168 potentiella fel — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

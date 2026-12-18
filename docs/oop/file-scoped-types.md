@@ -1,7 +1,6 @@
 ---
 title: File-scoped types
 description: "file-modifier — typer synliga bara i en fil (C# 11) — C#-boken av Marcus Ackre Medina"
-layout: default
 author: Marcus Ackre Medina
 author_github: marcusjobb
 author_url: "https://www.linkedin.com/in/marcusmedina/"

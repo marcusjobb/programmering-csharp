@@ -35,7 +35,7 @@ De fem första talen: 5 2 7 1 9
 #### Facit
 
 <details markdown="block">
-<summary>Klicka här för att se facit</summary>
+<summary>Lösningsförslag</summary>
 
 ```csharp
 int[] numbers = { 5, 2, 7, 1, 9, 3, 8, 4, 6, 10 };
