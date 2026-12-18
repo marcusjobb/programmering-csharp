@@ -132,7 +132,7 @@ Det här är den gemensamma strukturen för C#-boken, Java-boken och Python-boke
 | 60 | ref | `ref` | ✔ | – | – | Ja |  | n52: bara C# |
 | 70 | params | `params` | ✔ | ✔ | – | Delvis |  | n53: Java varargs |
 | 80 | Lambda och delegater | `lambda` | ✔ | ✔ | – | Delvis |  | n54: Java lambda och funktionella gränssnitt (titeln får skilja) |
-| 90 | Extension-metoder | `extension-methods` | ✔ | ✔ | – | Ja |  | n55: bara C# |
+| 90 | Extension-metoder | `extension-methods` | ✔ | ✔ | ✔ | Ja |  | Java: hjälpklass, default-metoder, inpackning, Lombok |
 | 100 | Extension-properties | `extension-properties` | ✔ | – | – | Ja |  | n55: bara C# |
 | 110 | Extension-indexerare | `extension-indexers` | ✔ | – | – | Ja |  | n55: bara C# |
 | 120 | Testa dig själv | `test-yourself` | ✔ | ✔ | – | Nej |  | n56: +J |
