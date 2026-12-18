@@ -1,6 +1,6 @@
 ---
 title: FileInfo
-description: "Fileinfo är en fantastisk klass som hjälper oss att hantera filer på ett enkelt sätt. Med FileInfo-klassen kan vi få tillgång till olika egenskaper och…"
+description: "FileInfo ger dig namn, storlek, datum och andra uppgifter om en fil."
 parent: Filhantering
 nav_order: 90
 ---

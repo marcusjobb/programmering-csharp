@@ -9,6 +9,13 @@ nav_order: 60
 
 Inkapsling handlar om att skydda ett objekts data så att bara klassen själv kan bestämma vad som händer med den. Det är en av grundpelarna i objektorienterad programmering.
 
+## När du läst detta ska du kunna
+
+- Förklara vad inkapsling är och varför ett publikt fält är farligt
+- Använda `private` och `{ get; private set; }` för att skydda data
+- Skriva metoder som validerar innan de ändrar tillståndet
+- Avgöra vad i en klass som ska vara privat och vad som ska vara publikt
+
 ## Vad händer utan inkapsling?
 
 Tänk dig ett bankkonto utan lås på dörren:
@@ -245,6 +252,13 @@ var t2 = t with { Amount = 1000 };   // kopia med ett ändrat värde, originalet
 En `record` är immutable som standard — samma idé som `init`, men för hela objektet på en gång. Se [Records, structs och klasser](records-structs-classes.md) för hela jämförelsen.
 
 Vad har vi lärt oss? Godisskålen står framme, men det är du som delar ut.
+
+## TL;DR
+
+- Inkapsling = klassen äger sin data och bestämmer själv vad som får hända med den.
+- Fält är `private`. Utåt exponerar du properties och metoder.
+- `{ get; private set; }`: alla kan läsa, bara klassen kan skriva. Metoderna (`Deposit`, `Withdraw`) validerar.
+- `init` och `record` låser värdet efter skapandet.
 
 ## Obligatorisk dad-joke
 

@@ -1,6 +1,6 @@
 ---
 title: Rider
-description: "Installera Jetbrains Rider Jetbrains Rider är ett IDE för C# och .NET. Det är ett gratis program som är öppen källkod. Den är som Visual Studio Code och…"
+description: "Så installerar du JetBrains Rider, en IDE för C# och .NET som är gratis för studerande."
 parent: Installation
 nav_order: 20
 ---

@@ -1,6 +1,6 @@
 ---
 title: Asynkron
-description: "Asynkrona metoder är metoder som inte blockerar tråden som kör metoden. Detta gör det möjligt för oss att köra flera metoder samtidigt och förbättra…"
+description: "Asynkrona metoder blockerar inte tråden medan de väntar, vilket håller programmet responsivt."
 parent: C# bok
 nav_order: 140
 has_children: True
@@ -34,9 +34,9 @@ Vanligtvis används asynkrona metoder när man inte vet hur lång tid en operati
 Det är viktigt att notera några viktiga punkter när man använder asynkrona metoder:
 
 - En asynkron metod måste alltid returnera antingen en `Task` eller en `Task<T>`. Detta är för att kunna köra flera metoder samtidigt.
-- Asynkrona metoder kan inte ha en `void`-returtyp. Istället bör de returnera en `Task` om inget värde behövs eller en `Task<T>` om det finns ett returvärde.
+- Asynkrona metoder bör returnera en `Task` om inget värde behövs eller en `Task<T>` om det finns ett returvärde. `async void` går att skriva men är bara till för händelsehanterare (till exempel ett knapptryck), eftersom anroparen varken kan vänta in metoden eller fånga dess undantag.
 - Asynkrona metoder kan inte ha `out`- eller `ref`-parametrar.
-- Asynkrona metoder kan inte ha parametrar som är av typen `params`.
+- Övriga parametrar, även `params`, fungerar som vanligt.
 
 ## Fördelar
 
@@ -94,6 +94,27 @@ public static void Main()
 I exemplet ovan definieras en asynkron metod `GetAsync` som hämtar data från en given URL. Metoden använder `HttpClient` för att göra ett asynkront HTTP-anrop och returnerar innehållet som en sträng.
 
 I `Main`-metoden anropas `GetAsync` och resultatet skrivs ut på konsolen.
+
+Men se upp: `.Result` blockerar tråden tills svaret kommer, och då har vi förlorat hela poängen med `async`. I en GUI- eller webbapplikation kan det till och med låsa programmet helt (en så kallad *deadlock*). Regeln är **async hela vägen**: den som anropar en asynkron metod väntar in den med `await`, och det gäller även `Main`.
+
+## Rätt sätt: async hela vägen
+
+`Main` får också vara `async` och returnera `Task`. Då kan vi vänta in svaret med `await` i stället för att blockera, och en `HttpClient` räcker för hela programmet:
+
+```csharp
+using var client = new HttpClient();
+string text = await GetAsync(client, "https://www.example.com");
+Console.WriteLine(text.Trim());
+
+static async Task<string> GetAsync(HttpClient client, string url)
+{
+    HttpResponseMessage response = await client.GetAsync(url);
+    response.EnsureSuccessStatusCode();
+    return await response.Content.ReadAsStringAsync();
+}
+```
+
+I ett program med top-level statements (som ovan) är `Main` automatiskt asynkron så fort du skriver `await`. `EnsureSuccessStatusCode` kastar ett undantag om servern svarar med en felkod, så att du inte råkar skriva ut en felsida som om den vore svaret. Exemplet är kört med .NET 10, mot en lokal webbserver.
 
 ## Slutsats
 

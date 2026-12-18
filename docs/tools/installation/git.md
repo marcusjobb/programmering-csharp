@@ -1,6 +1,6 @@
 ---
 title: Installera Git
-description: "Installera Git Git är ett versionhanteringssystem som används för att spara och hantera källkod. Det är ett av de mest använda versionhanteringssystemen i…"
+description: "Så installerar du Git, versionshanteringssystemet som sparar och hanterar din källkod."
 parent: Installation
 nav_order: 10
 ---

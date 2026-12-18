@@ -1,6 +1,6 @@
 ---
 title: SQL
-description: "SQL erbjuder många fler avancerade funktioner och kommandon för att hantera och manipulera data i databaser. Genom att lära dig SQL kan du få en djupare…"
+description: "Från första databasen till avancerade frågor: SQL-kommandon, tabeller och hur du pratar med databasen från C#."
 parent: C# bok
 nav_order: 100
 has_children: True

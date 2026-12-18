@@ -1,6 +1,6 @@
 ---
 title: Git
-description: "Git är det versionshanteringssystem du använder för att spåra ändringar i din kod. Med Git slipper du mappar fyllda med ProgramfinalRIKTIG.cs — historiken…"
+description: "Git spårar ändringar i din kod, så att du slipper mappar fyllda med Program_final_RIKTIG.cs."
 parent: Verktyg
 nav_order: 20
 has_children: true

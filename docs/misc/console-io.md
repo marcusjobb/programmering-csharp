@@ -1,6 +1,6 @@
 ---
 title: "Enkla utskrifter"
-description: "Det här kapitlet är din introduktion till att prata med datorn! Vi ska lära oss hur man får C-Sharp att visa text och siffror på skärmen. Tänk dig det som…"
+description: "Skriv ut text och värden med Console, läs inmatning med ReadLine och hantera felaktig inmatning med TryParse."
 parent: "Övrigt"
 nav_order: 10
 ---
@@ -68,7 +68,8 @@ för text) och pris (`double` för decimaltal).
 8. **`Console.WriteLine($"Mitt namn är {name} och priset är {price:C}");`**:  Det här är "string
 interpolation" – ett smartare sätt att lägga in variabler i strängar.  Klammerparenteserna `{}` runt
 `name` och `price` säger åt datorn att ersätta dem med värdena från variablerna.  `{price:C}`
-formaterar priset som valuta (kronor).
+formaterar priset som valuta enligt datorns språkinställning: på en svensk dator blir det `99,99 kr`, på en
+amerikansk `$99.99`. Vill du ha samma utskrift överallt tar du `{price:F2}` (två decimaler).
 
 ```mermaid
 graph LR
@@ -90,11 +91,99 @@ Detta diagram visar flödet av programmet.
 
 **Vanliga misstag:**
 
+* **Anta att inmatningen är ett tal:** använd `int.TryParse` i stället för `int.Parse` när användaren skriver själv.
+* **Anta att `ReadKey` alltid fungerar:** kontrollera `Console.IsInputRedirected`.
 * **Glömma semikolon:**  C-Sharp kräver semikolon (`;`) i slutet av varje rad. Glömmer du det, får du ett felmeddelande.
 * **Felaktig syntax:** Se upp för stavfel och felaktig användning av parenteser och citationstecken.
 
 **Proffstips:**  Använd alltid meningsfulla namn för dina variabler (som `age`, `name`, `price`), så blir koden lättare att förstå.  String interpolation (`$"..."`) är mycket mer läsbart än att använda "+".
 
+
+## Läsa inmatning med Console.ReadLine
+
+Ett program som bara pratar är ett föredrag. Med `Console.ReadLine()` lyssnar det också. Metoden läser en hel rad och
+ger tillbaka den som en `string?`, där frågetecknet påminner dig om att den blir `null` när inmatningen tar slut.
+
+```csharp
+Console.Write("Vad heter du? ");
+string? name = Console.ReadLine();
+Console.Write("Hur gammal är du? ");
+int age = int.Parse(Console.ReadLine()!);
+Console.Write("Vad är din favoritfrukt? ");
+string? fruit = Console.ReadLine();
+Console.WriteLine($"{name} är {age} och gillar {fruit}.");
+Console.Error.WriteLine("Så här skriver man ett felmeddelande");
+```
+
+Med inmatningen `Anna`, `30` och `Banan` skrivs det ut:
+
+```text
+Anna är 30 och gillar Banan.
+Så här skriver man ett felmeddelande
+```
+
+- `Console.Write` byter inte rad, `Console.WriteLine` gör det. Därför passar `Write` bra till frågor.
+- `Console.Error` är en egen kanal för felmeddelanden. Den hamnar oftast i samma fönster, men kan skickas någon annanstans.
+- Till skillnad från i vissa andra språk finns ingen fälla med radbrytningar här: `ReadLine` läser alltid en hel rad och
+  du gör om texten själv med `int.Parse` eller `int.TryParse`.
+
+## Felsäker inmatning med TryParse
+
+Användare skriver inte alltid ett tal. `int.Parse` kastar `FormatException` när texten inte är ett tal.
+`int.TryParse` kastar ingenting, utan svarar med `true` eller `false`:
+
+```csharp
+int number;
+while (true)
+{
+    Console.Write("Skriv ett heltal: ");
+    string? line = Console.ReadLine();
+    if (int.TryParse(line, out number))
+        break;
+    Console.WriteLine($"\"{line}\" är inget heltal, försök igen.");
+}
+Console.WriteLine($"Du skrev {number}");
+```
+
+Med inmatningen `abc`, en tom rad och `42`:
+
+```text
+Skriv ett heltal: "abc" är inget heltal, försök igen.
+Skriv ett heltal: "" är inget heltal, försök igen.
+Skriv ett heltal: Du skrev 42
+```
+
+## Dölja ett lösenord med ReadKey
+
+`Console.ReadKey(intercept: true)` läser en tangent utan att visa den. Den fungerar bara i en riktig terminal. Körs
+programmet med omdirigerad inmatning (till exempel från en fil eller en pipe) kraschar `ReadKey`, så kontrollera
+`Console.IsInputRedirected` först:
+
+```csharp
+if (Console.IsInputRedirected)
+{
+    Console.WriteLine("Ingen riktig terminal, ReadKey går inte att använda.");
+    return;
+}
+Console.Write("Lösenord: ");
+var pw = new System.Text.StringBuilder();
+ConsoleKeyInfo key;
+while ((key = Console.ReadKey(intercept: true)).Key != ConsoleKey.Enter)
+{
+    if (key.Key == ConsoleKey.Backspace && pw.Length > 0) pw.Length--;
+    else if (!char.IsControl(key.KeyChar)) pw.Append(key.KeyChar);
+}
+Console.WriteLine();
+Console.WriteLine($"Du skrev {pw.Length} tecken");
+```
+
+Utskrift när programmet kördes utan terminal:
+
+```text
+Ingen riktig terminal, ReadKey går inte att använda.
+```
+
+Exemplen är körda med .NET 10.
 
 ## Sammanfattning
 

@@ -1,6 +1,6 @@
 ---
 title: Miro
-description: "Öppna Miro Miro är en digital whiteboard för att skapa och dela idéer visuellt. Du kan rita flödesscheman, wireframes, mindmaps och backlog-boards — och…"
+description: "Miro är en digital whiteboard där du ritar flödesscheman och skissar idéer tillsammans med andra."
 parent: Webbtjänster
 nav_order: 20
 ---

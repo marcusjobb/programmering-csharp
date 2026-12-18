@@ -1,6 +1,6 @@
 ---
 title: Åtkomstmoderator
-description: "En åtkomstmoderator är en modifierare som används för att definiera åtkomsten till en klassmedlem. Detta innebär att du kan bestämma vilka klassmedlemmar…"
+description: "En åtkomstmoderator bestämmer vilka klassmedlemmar som är tillgängliga för andra klasser och vilka som är privata för klassen."
 parent: Objektorienterad programmering (OOP)
 nav_order: 120
 has_children: True

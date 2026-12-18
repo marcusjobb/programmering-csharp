@@ -7,6 +7,14 @@ nav_order: 20
 
 # Klasser och objekt
 
+## När du läst detta ska du kunna
+
+- Förklara skillnaden mellan en klass och ett objekt
+- Skriva en klass med properties, konstruktor och metoder
+- Skapa objekt med `new` och anropa deras metoder
+- Förklara varför ett objekt är en referens och vad det betyder vid tilldelning
+- Förklara vad `private`, `public` och `static` gör i en klass
+
 ## Vad är en klass?
 
 Innan du kan förstå hur en klass fungerar i kod behöver du förstå varför den finns.
@@ -373,6 +381,14 @@ Samma begrepp går under flera namn i olika sammanhang och böcker. Här är de 
 Fastnar du på ett ord i en artikel eller ett annat lärmedel — det är troligen ett av dessa, bara en annan författares val av ord för samma sak.
 
 Tänk pepparkaksform: klassen är formen, objekten är kakorna. En form, hur många kakor du vill.
+
+## TL;DR
+
+- En **klass** är en ritning, ett **objekt** är ett exemplar byggt efter den. Ur en klass kan du skapa hur många objekt du vill, var och ett med egna värden.
+- Konstruktorn körs när objektet skapas och ser till att det startar i ett giltigt tillstånd.
+- Data är privat, beteende är publikt: `{ get; private set; }` låter alla läsa men bara klassen skriva.
+- En variabel av klasstyp innehåller en referens. `var copy = account;` ger två variabler men ett objekt.
+- `static` hör till klassen, inte till ett objekt.
 
 ## Obligatorisk dad-joke
 

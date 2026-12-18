@@ -1,6 +1,6 @@
 ---
 title: Egna exceptions, throw vs throw ex
-description: "Att kasta en generisk Exception fungerar, men berättar ingenting om vad som gick fel förutom texten i Message. Anroparen kan inte skilja på \"kunden…"
+description: "Egna exception-klasser berättar vad som gick fel och låter anroparen fånga just det felet."
 parent: Undantagshantering
 nav_order: 20
 ---

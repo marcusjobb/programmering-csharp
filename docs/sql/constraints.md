@@ -1,6 +1,6 @@
 ---
 title: Constraints
-description: "Constraints i SQL används för att begränsa datan i en tabell. Det finns två typer av constraints: primary key och foreign key. Primary key används för att…"
+description: "Constraints är regler som stoppar skräpdata redan i tabellen: primary key, foreign key, NOT NULL, UNIQUE, CHECK och DEFAULT."
 parent: SQL
 nav_order: 90
 ---
@@ -31,7 +31,7 @@ Primary Key är ett unikt värde för varje rad i en tabell. Det används för a
 
 ### Foreign Key
 
-Foreign key är ett värde i en tabell som är kopplat till ett värde i en annan tabell. Det används för att skapa relationer mellan tabeller genom att begränsa vilka värden som kan lagras i den främmande nyckelkolumnen. En tabell kan ha flera foreign keys, men varje foreign key kan bara referera till en unik primary key i en annan tabell. Precis som primary key kan inte heller foreign key vara null, och den kan också vara en sammansatt nyckel.
+Foreign key är ett värde i en tabell som är kopplat till ett värde i en annan tabell. Det används för att skapa relationer mellan tabeller genom att begränsa vilka värden som kan lagras i den främmande nyckelkolumnen. En tabell kan ha flera foreign keys, men varje foreign key kan bara referera till en unik primary key i en annan tabell. Till skillnad från primary key får en foreign key vara null (en order utan kund, till exempel), om kolumnen inte är deklarerad `NOT NULL`. Den kan också vara en sammansatt nyckel.
 
 ## Fördelar
 
@@ -47,7 +47,7 @@ Genom att använda constraints i SQL kan vi:
 Några viktiga begränsningar att vara medveten om när man använder constraints är:
 
 - Varje tabell kan ha endast en primary key och flera foreign keys.
-- Primary key och foreign key kan inte vara null.
+- Primary key kan inte vara null. Foreign key kan vara null om kolumnen tillåter det.
 - Om en tabell refererar till en annan tabell med en foreign key, måste värdet i foreign key-kolumnen finnas som en primary key i den andra tabellen.
 - Vid användning av sammansatta nycklar måste kombinationen av värden vara unik för varje rad i tabellen.
 
@@ -86,10 +86,53 @@ För att koppla ihop tabellerna och visa information från båda tabellerna kan 
 
 ```sql
 SELECT * FROM Person
-INSIDE JOIN Orders ON Person.PersonId = Orders.PersonId;
+INNER JOIN Orders ON Person.PersonId = Orders.PersonId;
 ```
 
 Denna fråga hämtar alla rader från både "Person" och "Orders" tabellerna där primary key-värdet i "Person" matchar foreign key-värdet i "Orders".
+
+## Fler constraints: NOT NULL, UNIQUE, CHECK och DEFAULT
+
+Primary key och foreign key är inte de enda reglerna. Fyra till gör att tabellen själv stoppar skräpdata. Vem hindrar någon från att spara en person som är -5 år gammal? Det gör `CHECK`:
+
+```sql
+CREATE TABLE Person (
+    PersonId INT NOT NULL PRIMARY KEY,
+    LastName VARCHAR(255) NOT NULL,
+    FirstName VARCHAR(255),
+    Email VARCHAR(255) UNIQUE,
+    Age INT CHECK (Age >= 0),
+    City VARCHAR(255) DEFAULT 'Okänd'
+);
+
+INSERT INTO Person (PersonId, LastName, FirstName, Email, Age)
+VALUES (1, 'Skywalker', 'Leia', 'leia@example.com', 23);
+```
+
+Raden går in, och `City` får värdet `Okänd` av sig själv. Nu bryter vi mot reglerna, en i taget:
+
+```sql
+INSERT INTO Person (PersonId, LastName, Age) VALUES (2, 'Solo', -5);
+INSERT INTO Person (PersonId, LastName, Email) VALUES (3, 'Solo', 'leia@example.com');
+INSERT INTO Person (PersonId, FirstName) VALUES (4, 'Chewbacca');
+```
+
+Alla tre avvisas (här med SQLites felmeddelanden, de andra databaserna säger samma sak med egna ord):
+
+```text
+CHECK constraint failed: Age >= 0
+UNIQUE constraint failed: Person.Email
+NOT NULL constraint failed: Person.LastName
+```
+
+| Constraint | Vad det kräver |
+|------------|----------------|
+| `NOT NULL` | Kolumnen måste ha ett värde |
+| `UNIQUE` | Inga två rader får ha samma värde i kolumnen (till skillnad från primary key får du ha flera sådana per tabell) |
+| `CHECK (villkor)` | Villkoret måste vara sant för raden |
+| `DEFAULT värde` | Värdet som används när du inte anger något. Strikt sett ingen begränsning, men hör ihop med dem |
+
+Exemplen är körda i SQLite, MySQL 8 och PostgreSQL 16.
 
 ## Slutsats
 

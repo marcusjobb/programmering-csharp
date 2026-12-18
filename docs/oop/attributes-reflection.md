@@ -1,6 +1,6 @@
 ---
 title: Attribut och Reflection
-description: "Du har redan använt attribut — [Required], [Key], [JsonPropertyName] — utan att nödvändigtvis veta hur de faktiskt får effekt. Den här sidan förklarar…"
+description: "Du har redan använt attribut som [Required], [Key] och [JsonPropertyName] utan att veta hur de får effekt. Här förklaras mekaniken: attribut är metadata, och reflection läser den vid körning."
 parent: Objektorienterad programmering (OOP)
 nav_order: 240
 ---

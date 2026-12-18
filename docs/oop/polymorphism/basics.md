@@ -1,6 +1,6 @@
 ---
 title: Grunderna — virtual och override
-description: "Innan interfaces och abstrakta klasser: den enklaste formen av polymorfism bygger bara på vanligt arv, virtual och override. Det här är fundamentet resten…"
+description: "Innan interfaces och abstrakta klasser: den enklaste formen av polymorfism bygger bara på vanligt arv, virtual och override. Det här är fundamentet resten av kapitlet bygger vidare på."
 parent: Polymorfism
 nav_order: 10
 ---

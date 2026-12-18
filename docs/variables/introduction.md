@@ -1,6 +1,6 @@
 ---
 title: Introduktion till variabler
-description: "En variabel är en behållare som används för att lagra data. I C# måste alla variabler deklareras innan de kan användas. Detta innebär att du måste ange…"
+description: "En variabel är en behållare för data, och här tar vi de första stegen med deklaration, typ och värde."
 parent: "Variabler"
 nav_order: 10
 ---

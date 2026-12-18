@@ -1,6 +1,6 @@
 ---
 title: Random
-description: "Datorer är deterministiska — de gör exakt det du säger åt dem. Slump finns inte på riktigt. Vad Random faktiskt gör är att beräkna en lång sekvens av tal…"
+description: "Datorer är deterministiska, så slump är i själva verket beräknad. Så här använder du Random rätt."
 parent: Variabler
 nav_order: 290
 ---

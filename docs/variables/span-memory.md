@@ -1,6 +1,6 @@
 ---
 title: "Span<T> och Memory<T>"
-description: "Det här är en avancerad, prestandafokuserad sida — du behöver den inte för att skriva vanlig applikationskod, men den förklarar varför viss modern…"
+description: "Span och Memory är avancerade, prestandafokuserade typer som du inte behöver för vanlig applikationskod."
 parent: Variabler
 nav_order: 320
 ---

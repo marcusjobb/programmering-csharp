@@ -83,6 +83,68 @@ catch
 }
 ```
 
+### Ett helt exempel: när något går fel
+
+Här är samma idé som ett program du kan köra. Tabellen har `CHECK (saldo >= 0)`, så den andra överföringen bryter mot en regel mitt i transaktionen:
+
+```csharp
+using Microsoft.Data.Sqlite;
+
+using var connection = new SqliteConnection("Data Source=transfer.db");
+connection.Open();
+
+Execute(connection, "DROP TABLE IF EXISTS konton");
+Execute(connection, "CREATE TABLE konton (id INTEGER PRIMARY KEY, saldo INTEGER NOT NULL CHECK (saldo >= 0))");
+Execute(connection, "INSERT INTO konton VALUES (1, 150), (2, 0)");
+
+Transfer(connection, 100);   // går bra
+Transfer(connection, 100);   // konto 1 har bara 50 kvar: CHECK stoppar det
+
+using (var query = connection.CreateCommand())
+{
+    query.CommandText = "SELECT id, saldo FROM konton ORDER BY id";
+    using var reader = query.ExecuteReader();
+    while (reader.Read())
+        Console.WriteLine($"Konto {reader.GetInt32(0)}: {reader.GetInt32(1)}");
+}
+
+static void Transfer(SqliteConnection connection, int amount)
+{
+    using var transaction = connection.BeginTransaction();   // börja en transaktion
+    try
+    {
+        Execute(connection, $"UPDATE konton SET saldo = saldo - {amount} WHERE id = 1");
+        Execute(connection, $"UPDATE konton SET saldo = saldo + {amount} WHERE id = 2");
+
+        transaction.Commit();     // båda lyckades: spara
+        Console.WriteLine($"Överföring på {amount} klar");
+    }
+    catch (SqliteException)
+    {
+        transaction.Rollback();   // något gick fel: rulla tillbaka allt
+        Console.WriteLine($"Överföring på {amount} misslyckades, återställd");
+    }
+}
+
+static void Execute(SqliteConnection connection, string sql)
+{
+    using var command = connection.CreateCommand();
+    command.CommandText = sql;
+    command.ExecuteNonQuery();
+}
+```
+
+Utskrift:
+
+```text
+Överföring på 100 klar
+Överföring på 100 misslyckades, återställd
+Konto 1: 50
+Konto 2: 100
+```
+
+Den andra överföringen hann dra 100 från konto 1 innan databasen sa nej. Rollbacken ångrade det, så inga pengar försvann. Kommandona som skapas på anslutningen går automatiskt med i den pågående transaktionen i `Microsoft.Data.Sqlite`. Exemplet är kört med .NET 10.
+
 ---
 
 ## Sammanfattning

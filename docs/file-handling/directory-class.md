@@ -1,6 +1,6 @@
 ---
 title: Directory-klassen
-description: "Välkommen till en fantastisk artikel om Directory-klassen i C#! Vi kommer att utforska denna kraftfulla klass och lära oss hur den kan hjälpa oss att…"
+description: "Directory-klassen skapar, listar, söker bland, flyttar och tar bort mappar."
 parent: Filhantering
 nav_order: 80
 ---
@@ -91,6 +91,74 @@ public class Program
 ```
 
 I det här exemplet använder vi `CreateDirectory`-metoden för att skapa en ny katalog med namnet "MittProjekt". Sedan använder vi `Move`-metoden från `File`-klassen för att flytta en befintlig fil, "fil.txt", till den nyss skapade katalogen.
+
+## Lista, söka och ta bort mappar
+
+`Directory` kan mer än att skapa och flytta. Här bygger vi en liten mappstruktur och går igenom den: lista en nivå eller hela trädet, hitta filer på namn och på innehåll, radera en fil och till sist ta bort hela mappen.
+
+```csharp
+string rot = "hemligt";
+Directory.CreateDirectory(Path.Combine(rot, "under"));
+File.WriteAllText(Path.Combine(rot, "Katt.txt"), "mjau");
+File.WriteAllText(Path.Combine(rot, "Hemlighet.txt"), "ingen får se det här");
+File.WriteAllText(Path.Combine(rot, "under", "anteckningar.txt"), "Mitt Lösenord är 1234");
+
+// Lista: en nivå respektive hela trädet
+foreach (string f in Directory.GetFiles(rot).Order())
+    Console.WriteLine("list: " + f);
+foreach (string f in Directory.EnumerateFiles(rot, "*", SearchOption.AllDirectories).Order())
+    Console.WriteLine("walk: " + f);
+foreach (string f in Directory.GetFiles(rot, "*.txt", SearchOption.AllDirectories).Order())
+    Console.WriteLine("glob: " + Path.GetFileName(f));
+
+// Filer vars namn innehåller "Katt"
+foreach (string f in Directory.EnumerateFiles(rot, "*Katt*", SearchOption.AllDirectories))
+    Console.WriteLine("Namn: " + f);
+
+// Filer med texten "Lösenord" i sig
+foreach (string f in Directory.EnumerateFiles(rot, "*", SearchOption.AllDirectories))
+{
+    if (File.ReadLines(f).Any(rad => rad.Contains("Lösenord")))
+        Console.WriteLine("Text: " + f);
+}
+
+// Hitta och radera filen "Hemlighet"
+foreach (string f in Directory.GetFiles(rot, "*Hemlighet*", SearchOption.AllDirectories))
+{
+    File.Delete(f);
+    Console.WriteLine("Raderade: " + f);
+}
+
+try { Directory.Delete(rot); }
+catch (IOException e) { Console.WriteLine("Delete utan true: " + e.GetType().Name); }
+Directory.Delete(rot, recursive: true);
+Console.WriteLine("Finns kvar: " + Directory.Exists(rot));
+```
+
+Utskrift (på Linux, på Windows blir snedstrecken bakåt):
+
+```text
+list: hemligt/Hemlighet.txt
+list: hemligt/Katt.txt
+walk: hemligt/Hemlighet.txt
+walk: hemligt/Katt.txt
+walk: hemligt/under/anteckningar.txt
+glob: Hemlighet.txt
+glob: Katt.txt
+glob: anteckningar.txt
+Namn: hemligt/Katt.txt
+Text: hemligt/under/anteckningar.txt
+Raderade: hemligt/Hemlighet.txt
+Delete utan true: IOException
+Finns kvar: False
+```
+
+- `GetFiles` ger en array direkt, `EnumerateFiles` levererar träffarna efter hand och passar bättre i stora mappar.
+- `SearchOption.AllDirectories` tar med alla undermappar. Mönstret (`*.txt`, `*Katt*`) matchar bara filnamnet.
+- Ordningen från filsystemet är inte garanterad, så vi sorterade med `Order()` för att få samma utskrift varje gång.
+- `Directory.Delete(rot)` vägrar ta bort en mapp som inte är tom. Med `recursive: true` försvinner allt i den, utan papperskorg. Dubbelkolla sökvägen innan du kör, särskilt om den kommer från användaren.
+
+Exemplet är kört med .NET 10.
 
 ## Slutsats
 

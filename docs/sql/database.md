@@ -1,11 +1,12 @@
 ---
 title: Databas
-description: "Databas i SQL — C#-boken av Marcus Ackre Medina"
+description: "Skapa, byta namn på och ta bort databaser i SQL, och hur SQL Server, MySQL, PostgreSQL och SQLite skiljer sig åt."
 parent: SQL
 nav_order: 70
 ---
-Databaser
+# Databaser
 
+Databaser är där din data bor. De här fyra uppgifterna är det mesta du behöver: skapa, skapa om den saknas, ta bort och byta namn. Satserna nedan är de vanligaste, men databassystemen är inte helt överens, och vilka skillnaderna är står i avsnittet [Skillnader mellan databassystemen](#skillnader-mellan-databassystemen).
 
 ### Skapa en databas
 
@@ -41,6 +42,37 @@ ALTER DATABASE databaseName RENAME TO new_databaseName;
 
 Det är viktigt att använda försiktighet när du arbetar med databaser för att undvika oavsiktlig dataförlust eller andra problem. Kom ihåg att alltid göra säkerhetskopior och vara medveten om konsekvenserna av dina handlingar.
 
+### Skillnader mellan databassystemen
+
+Satserna är prövade mot MySQL 8, SQL Server 2022 och PostgreSQL 16. Systemen skiljer sig åt, och
+SQLite är mest annorlunda, eftersom en SQLite-databas är en fil och inte en server.
+
+**Skapa en databas**
+
+- SQL Server, MySQL och PostgreSQL: `CREATE DATABASE databaseName;`
+- SQLite: har ingen `CREATE DATABASE`. Databasen skapas första gången du öppnar den, till exempel med `Data Source=databaseName.db` (se [SQLite](sqlite.md)).
+
+**Skapa om den inte finns**
+
+- MySQL: `CREATE DATABASE IF NOT EXISTS databaseName;`
+- SQL Server: `IF DB_ID(N'databaseName') IS NULL CREATE DATABASE databaseName;`
+- PostgreSQL: har ingen motsvarighet i själva satsen, så där får klienten kolla först.
+- SQLite: behövs inte, filen skapas vid behov.
+
+**Ta bort en databas**
+
+- SQL Server, MySQL och PostgreSQL: `DROP DATABASE IF EXISTS databaseName;`
+- SQLite: finns inte. Du tar bort databasen genom att radera filen.
+
+**Byta namn**
+
+- SQL Server: `ALTER DATABASE databaseName MODIFY NAME = new_databaseName;`
+- PostgreSQL: `ALTER DATABASE databaseName RENAME TO new_databaseName;` (du får inte vara ansluten till databasen när du gör det)
+- MySQL: stöder inte att byta namn på en databas. Skapa en ny, flytta tabellerna med `RENAME TABLE databaseName.tabell TO new_databaseName.tabell;` och ta sedan bort den gamla med `DROP DATABASE databaseName;`
+- SQLite: döp om filen.
+
+Det här är alltså ett av de ställen där systemen skiljer sig på riktigt, och en bra anledning att läsa dokumentationen för just din databas.
+
 ### Slutsats
 
 Databaser är en viktig del av moderna applikationer och tillåter oss att lagra och hantera data på ett strukturerat sätt. Genom att använda SQL, det vanligaste databasspråket, kan vi skapa och hantera databaser med hjälp av enkla kommandon. Genom att förstå hur man skapar, ändrar och tar bort databaser kan vi bygga kraftfulla och stabila applikationer.
@@ -58,10 +90,5 @@ Databaser är en viktig del av moderna applikationer och tillåter oss att lagra
 
 Varför var databasen så arg?
 För att den hade alltid mycket att *tabellera* över!
-
-### Källor
-
-- [Länk till källa 1](https://www.example.com)
-- [Länk till källa 2](https://www.example.com)
 
 Vi börjar lätt: en databas, en tabell, en rad. Sen bygger vi på.

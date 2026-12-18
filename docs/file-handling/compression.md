@@ -65,7 +65,7 @@ Console.WriteLine($"Återställd:   {restored}");
 
 Zstandard är ett modernare format som komprimerar snabbare än GZip och ofta ger bättre kompressionsnivå. Det används bland annat av Facebook och i Linux-kerneln.
 
-`ZstdStream` finns i `System.IO.Compression` och fungerar på samma sätt som `GZipStream`:
+`ZstandardStream` finns i `System.IO.Compression` och fungerar på samma sätt som `GZipStream`. Den kräver .NET 11 (den finns inte i .NET 10):
 
 ```csharp
 using System.IO.Compression;
@@ -73,7 +73,7 @@ using System.IO.Compression;
 byte[] CompressZstd(byte[] data)
 {
     using var output = new MemoryStream();
-    using (var zstd = new ZstdStream(output, CompressionMode.Compress))
+    using (var zstd = new ZstandardStream(output, CompressionMode.Compress))
         zstd.Write(data);
 
     return output.ToArray();
@@ -82,7 +82,7 @@ byte[] CompressZstd(byte[] data)
 byte[] DecompressZstd(byte[] compressed)
 {
     using var input  = new MemoryStream(compressed);
-    using var zstd   = new ZstdStream(input, CompressionMode.Decompress);
+    using var zstd   = new ZstandardStream(input, CompressionMode.Decompress);
     using var result = new MemoryStream();
 
     zstd.CopyTo(result);
@@ -92,23 +92,24 @@ byte[] DecompressZstd(byte[] compressed)
 
 ## ReadOnlyMemoryStream — nollkopiering
 
-Ofta har du data i minnet som en `byte[]` eller `ReadOnlyMemory<byte>` och vill läsa den som en `Stream` — till exempel för att skicka den till en komprimeringsström. `MemoryStream` kopierar datan. `ReadOnlyMemoryStream` gör det inte:
+Ofta har du data i minnet som en `ReadOnlyMemory<byte>` och vill läsa den som en `Stream` — till exempel för att packa upp den. `MemoryStream` tar bara en `byte[]`, så du måste först kopiera med `ToArray()`. `ReadOnlyMemoryStream` kopierar inte (också .NET 11):
 
 ```csharp
-byte[] data = GetDataFromSomewhere();
+ReadOnlyMemory<byte> compressed = GetCompressedDataFromSomewhere();
 
-// Gamla sättet — kopierar datan
-using var old = new MemoryStream(data);
+// Gamla sättet — ToArray() kopierar datan
+using var old = new MemoryStream(compressed.ToArray());
 
 // Nya sättet — ingen kopiering
-using var efficient = new ReadOnlyMemoryStream(data);
+using var efficient = new ReadOnlyMemoryStream(compressed);
 
-using var zstd   = new ZstdStream(efficient, CompressionMode.Compress);
+// En ström man läser ur passar i läge Decompress
+using var unzip  = new ZstandardStream(efficient, CompressionMode.Decompress);
 using var output = new MemoryStream();
-zstd.CopyTo(output);
+unzip.CopyTo(output);
 ```
 
-`ReadOnlyMemoryStream` är snabbare och förbrukar mindre minne när du arbetar med stora datamängder.
+`ReadOnlyMemoryStream` är skrivskyddad, så den passar när strömmen bara ska läsas (till exempel vid `Decompress`). Att komprimera kräver en ström som går att skriva till. Exemplen är körda med .NET 11.0.100.
 
 ## Komprimera en fil
 
@@ -164,7 +165,7 @@ Som att dra ut luften ur en vakuumpåse: samma vinterkläder, mycket mindre plat
 using var gzip = new GZipStream(output, CompressionMode.Compress);
 
 // Zstandard — snabbare och effektivare
-using var zstd = new ZstdStream(output, CompressionMode.Compress);
+using var zstd = new ZstandardStream(output, CompressionMode.Compress);
 
 // Läs befintlig byte[] som stream utan kopiering
 using var stream = new ReadOnlyMemoryStream(data);

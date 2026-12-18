@@ -79,6 +79,18 @@ Välj binär sökning när:
 
 ---
 
+## Prova båda på en sorterad lista
+
+```csharp
+var names = new List<string> { "Anna", "Kalle", "Pelle", "Sara" };
+
+Console.WriteLine(LinearSearching(names, "Pelle"));   // 2
+Console.WriteLine(BinarySearching(names, "Kalle"));   // 1
+Console.WriteLine(BinarySearching(names, "Zorro"));   // -1
+```
+
+Linjär sökning går igenom listan från början och hittar `Pelle` på index 2. Binär sökning startar i mitten, avfärdar halva listan och hittar `Kalle` på index 1. `Zorro` finns inte, och då returnerar `BinarySearching` `-1`.
+
 ## Gissa talet — binär sökning i praktiken
 
 Du har säkert spelat "jag tänker på ett tal mellan 1 och 100, gissa vilket" — antingen som spelare eller som
@@ -113,7 +125,8 @@ while (min <= max)
 ```
 
 Med tal mellan 1 och 100 behöver datorn **aldrig** fler än 7 försök (2⁷ = 128 ≥ 100), oavsett vilket tal du
-väljer — samma `O(log n)` som i teorin ovan, fast som ett samtal i stället för en sökning i en array. Jämför
+väljer — samma `O(log n)` som i teorin ovan, fast som ett samtal i stället för en sökning i en array. Vi lät
+en testkörning gissa varje tal från 1 till 100: värsta fallet blev 7 försök. Jämför
 med en spelare som gissar slumpmässigt: den kan i värsta fall behöva 100 försök.
 
 ---
@@ -147,6 +160,26 @@ bool exists = name.Contains("Kalle"); // O(1)
 ```
 
 ---
+
+### Hittas inte värdet?
+
+`List<T>.BinarySearch` och `Array.BinarySearch` skiljer sig från vår egen version på en punkt: hittas inte värdet får du inte `-1` utan **bitwise complement** (`~`) av den plats där värdet skulle ha stått. Då kan du använda svaret för att sätta in värdet på rätt ställe:
+
+```csharp
+var nameList = new List<string> { "Sara", "Anna", "Pelle", "Kalle" };
+nameList.Sort();   // Anna, Kalle, Pelle, Sara
+
+Console.WriteLine(nameList.BinarySearch("Kalle"));   // 1
+
+int missing = nameList.BinarySearch("Lisa");
+Console.WriteLine(missing);                          // -3
+Console.WriteLine(~missing);                         // 2 — "Lisa" ska in på index 2
+
+int[] numbers = { 1, 3, 5, 7, 9 };
+Console.WriteLine(Array.BinarySearch(numbers, 7));   // 3
+```
+
+Är resultatet negativt: `~resultat` är insättningspunkten. Java gör samma sak fast med formeln `-(insättningspunkt) - 1`.
 
 Har du slagit upp ett ord i en pappersordbok? Du öppnade mitt i och bläddrade åt rätt håll. Binär sökning, utan att du visste om det.
 

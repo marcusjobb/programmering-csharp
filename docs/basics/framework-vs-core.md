@@ -1,6 +1,6 @@
 ---
 title: ".NET Framework vs .NET (Core)"
-description: "Ser du kod eller tutorials som pratar om \".NET Framework\" och \".NET Core\" — eller bara \".NET 8\" — är det lätt att tro att det är olika saker på olika…"
+description: "Vad skillnaden är mellan .NET Framework, .NET Core och dagens .NET, så att du förstår gamla tutorials."
 parent: Grunder
 nav_order: 20
 ---

@@ -1,6 +1,6 @@
 ---
 title: VS Code
-description: "Installera Visual Studio Code VS Code är ett IDE för C# och .NET. Det är ett gratis program som är öppen källkod. Den är mer anpassaningsbar än Visual…"
+description: "Så installerar du Visual Studio Code och tilläggen som gör den till en bra C#-editor."
 parent: Installation
 nav_order: 40
 ---

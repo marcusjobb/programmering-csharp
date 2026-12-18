@@ -1,6 +1,6 @@
 ---
 title: Funktionell kodning
-description: "C# är primärt objektorienterat, men har starkt stöd för funktionell stil. Funktionell kodning handlar om att beskriva vad som ska göras, inte hur — med…"
+description: "C# är objektorienterat men har starkt stöd för funktionell stil: lambda, LINQ och method chaining beskriver vad som ska göras, inte hur."
 parent: Övrigt
 nav_order: 50
 ---

@@ -1,6 +1,6 @@
 ---
 title: CSV
-description: "Filformatet CSV (Comma Separated Values) är ett filformat som används för att lagra data i en tabell. Det är ett vanligt filformat som används för att…"
+description: "CSV lagrar data i tabellform som text, och här läser och skriver du den i C#, inklusive fällan med kommatecken i värden."
 parent: Filhantering
 nav_order: 20
 ---
@@ -120,6 +120,65 @@ StringBuilder.AppendLine lägger till en rad till strängen. Den lägger till en
 
 File.WriteAllText skriver en sträng till en fil. Den skriver över allt som finns i filen.
 
+## Fällan: värden som innehåller kommatecken
+
+Koden ovan fungerar så länge ingen sätter ett kommatecken i ett värde. Men vad händer med en hjälte som heter `Wayne, Bruce`? Då delar `Split` upp namnet i två värden, och alla kolumner efter det hamnar fel. CSV har en regel för det: ett värde som innehåller kommatecken, citattecken eller radbrytning **omsluts av citattecken**, och citattecken inuti värdet **dubbleras**. Här är både skrivandet och läsandet med den regeln:
+
+```csharp
+using System.Text;
+
+string[] row = { "1", "Wayne, Bruce", "Han kallas \"Batman\"", "40" };
+string line = string.Join(",", row.Select(Escape));
+Console.WriteLine(line);
+
+Console.WriteLine("Naiv Split ger " + line.Split(',').Length + " värden");
+List<string> values = SplitCsvLine(line);
+Console.WriteLine("Rätt delning ger " + values.Count + " värden:");
+values.ForEach(v => Console.WriteLine("  " + v));
+
+// Omslut med citattecken om värdet innehåller kommatecken, citattecken eller radbrytning
+static string Escape(string value) =>
+    value.IndexOfAny([',', '"', '\n', '\r']) >= 0
+        ? "\"" + value.Replace("\"", "\"\"") + "\""
+        : value;
+
+static List<string> SplitCsvLine(string line)
+{
+    var result = new List<string>();
+    var current = new StringBuilder();
+    bool inQuotes = false;
+
+    for (int i = 0; i < line.Length; i++)
+    {
+        char c = line[i];
+        if (inQuotes)
+        {
+            if (c == '"' && i + 1 < line.Length && line[i + 1] == '"') { current.Append('"'); i++; }
+            else if (c == '"') inQuotes = false;
+            else current.Append(c);
+        }
+        else if (c == '"') inQuotes = true;
+        else if (c == ',') { result.Add(current.ToString()); current.Clear(); }
+        else current.Append(c);
+    }
+    result.Add(current.ToString());
+    return result;
+}
+```
+
+Utskrift:
+
+```text
+1,"Wayne, Bruce","Han kallas ""Batman""",40
+Naiv Split ger 5 värden
+Rätt delning ger 4 värden:
+  1
+  Wayne, Bruce
+  Han kallas "Batman"
+  40
+```
+
+Den naiva `Split` gav fem värden i stället för fyra. Den hemgjorda delaren klarar citattecken på en rad, men inte värden som innehåller radbrytningar. Kommer filen från någon annan, till exempel från ett kalkylark, använd ett färdigt bibliotek som CsvHelper (ej provat här) i stället för att skriva delaren själv. Exemplet är kört med .NET 10.
 ## Slutsats
 
 CSV-filformatet är ett enkelt och flexibelt sätt att lagra och hantera tabulära data. Det är vanligt förekommande inom olika områden, inklusive datahantering, analys och testning. Med hjälp av C# kan du enkelt läsa och skriva CSV-filer och manipulera data enligt dina behov. Var medveten om dess begränsningar och regler för att få ut mesta möjliga av detta filformat.

@@ -1,6 +1,6 @@
 ---
 title: SQL injection
-description: "SQL injection är en av de äldsta och farligaste säkerhetsbristerna inom webbutveckling — och en av de enklaste att undvika, om man vet vad man ska se upp…"
+description: "SQL injection är en av de äldsta och farligaste säkerhetsbristerna, och parametriserade frågor är skyddet."
 parent: SQL
 nav_order: 140
 ---
@@ -78,6 +78,75 @@ if (!string.IsNullOrEmpty(department))
 ```
 
 Lita aldrig på ett textfält. Någon kommer att skriva något klurigt i det, förr eller senare.
+
+## Hela demot
+
+Det här är hela demot, med både den sårbara och den säkra varianten samt en dynamisk fråga. Det kör mot en SQLite-databas i minnet (paketet `Microsoft.Data.Sqlite`), så du kan prova det utan att installera någon databasserver:
+
+```csharp
+using Microsoft.Data.Sqlite;
+
+using var connection = new SqliteConnection("Data Source=:memory:");
+connection.Open();
+
+using (var setup = connection.CreateCommand())
+{
+    setup.CommandText = "CREATE TABLE Users (Username TEXT, Department TEXT)";
+    setup.ExecuteNonQuery();
+    setup.CommandText = "INSERT INTO Users VALUES ('anna', 'IT'), ('bo', 'Ekonomi'), ('cia', 'IT')";
+    setup.ExecuteNonQuery();
+}
+
+string username = "' OR '1'='1";   // det en angripare skriver in
+
+// Sårbart: strängkonkatenering
+string sql = "SELECT * FROM Users WHERE Username = '" + username + "'";
+Console.WriteLine(sql);
+using (var vulnerable = new SqliteCommand(sql, connection))
+{
+    Console.WriteLine("Sårbart antal träffar: " + Count(vulnerable));
+}
+
+// Säkert: parameter
+using (var safe = new SqliteCommand("SELECT * FROM Users WHERE Username = @Username", connection))
+{
+    safe.Parameters.AddWithValue("@Username", username);
+    Console.WriteLine("Parametriserat antal träffar: " + Count(safe));
+}
+
+// Dynamisk SQL där bara strukturen är dynamisk
+string? department = "IT";
+string dynamicSql = "SELECT * FROM Users WHERE Username LIKE @Pattern";
+if (!string.IsNullOrEmpty(department))
+    dynamicSql += " AND Department = @Department";
+
+using (var dynamicCommand = new SqliteCommand(dynamicSql, connection))
+{
+    dynamicCommand.Parameters.AddWithValue("@Pattern", "%a%");
+    if (!string.IsNullOrEmpty(department))
+        dynamicCommand.Parameters.AddWithValue("@Department", department);
+    Console.WriteLine("Dynamiskt antal träffar: " + Count(dynamicCommand));
+}
+
+static int Count(SqliteCommand command)
+{
+    using var reader = command.ExecuteReader();
+    int n = 0;
+    while (reader.Read()) n++;
+    return n;
+}
+```
+
+Utskrift:
+
+```text
+SELECT * FROM Users WHERE Username = '' OR '1'='1'
+Sårbart antal träffar: 3
+Parametriserat antal träffar: 0
+Dynamiskt antal träffar: 2
+```
+
+Den hopklistrade frågan returnerade **alla tre** användare. Den parametriserade fick noll träffar, för ingen heter `' OR '1'='1`. I den dynamiska varianten är bara strukturen dynamisk (`AND Department = @Department` läggs till om det behövs), värdena är fortfarande parametrar. Exemplet är kört med .NET 10.
 
 ## TL;DR
 

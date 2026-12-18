@@ -1,6 +1,6 @@
 ---
 title: "Decision trees och beslutsalgoritmer"
-description: "Ett decision tree (beslutsträd) är precis vad namnet säger: en trädstruktur där varje nod är en fråga, varje gren är ett svar, och varje löv är ett…"
+description: "Ett decision tree är en trädstruktur där varje nod är en fråga, varje gren ett svar och varje löv ett beslut. Det gör förgrenad logik till data i stället för nästlade if-satser."
 parent: Algoritmer
 nav_order: 60
 ---
@@ -107,6 +107,8 @@ Console.WriteLine(resultat);   // Godkänd
 ```
 
 Samma logik som `if`-djungeln ovan — men nu som en struktur du kan gå igenom, logga varje steg i, eller till och med rita upp som ett diagram automatiskt.
+
+Vi körde båda varianterna på alla 16 kombinationer av ålder (16 eller 25), målsmansgodkännande, kreditscore (600 eller 700) och inkomstbevis: de gav samma svar varje gång.
 
 ## Varför strukturera det så här?
 

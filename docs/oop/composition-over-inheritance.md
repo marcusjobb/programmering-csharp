@@ -9,6 +9,13 @@ nav_order: 110
 
 I [Arv](inheritance.md) byggde vi `Enemy` och `Hero` som ärver från `Character`. Det fungerar bra så länge alla karaktärer bara skiljer sig åt i **en** dimension — hur de låter, till exempel. Problemet uppstår när de skiljer sig åt i **flera** dimensioner samtidigt.
 
+## När du läst detta ska du kunna
+
+- Förklara skillnaden mellan "är en" (arv) och "har en" (komposition)
+- Känna igen när arv leder till en kombinatorisk explosion av klasser
+- Bygga ett objekt av utbytbara komponenter via interfaces
+- Avgöra när arv och när komposition är rätt val
+
 ## Var arv börjar krångla
 
 Säg att spelet växer. Nu behöver karaktärer flyga *eller* inte, simma *eller* inte, ha vapen *eller* inte — i alla kombinationer.
@@ -101,6 +108,17 @@ Flygande och beväpnad, simmande och obeväpnad, eller någon annan kombination 
 De utesluter inte varandra. `Character` kan fortfarande ärva grundläggande properties som `Name` och `Health` (se [Arv](inheritance.md)) samtidigt som den bygger ihop sitt beteende av utbytbara komponenter. Många robusta designer använder båda — en tunn, stabil arvshierarki för det som verkligen är en "är en"-relation, och komposition för allt som varierar fritt.
 
 Fråga dig: *är* den en sån, eller *har* den en sån? Det svaret räddar dig från många kluriga klassträd.
+
+## Priset för komposition
+
+Komposition är inte gratis. Du får fler små klasser och interfaces att hålla reda på, och objektet måste sättas ihop någonstans (i exemplet av den som anropar `new Character(...)`). Och varje metod som ska synas utåt måste `Character` vidarebefordra själv, som `Move()` ovan, i stället för att få den gratis av en basklass. Det är mer kod att skriva, men koden är enklare att ändra, testa och byta ut delar i. Det priset är oftast värt det när egenskaperna kan kombineras fritt.
+
+## TL;DR
+
+- Arv = "är en", komposition = "har en".
+- Flera oberoende egenskaper med arv ger en klass per kombination. Med komposition skickar du in komponenter i stället.
+- Komponenterna är interfaces med utbytbara implementationer, vilket gör att beteendet kan bytas även medan programmet körs.
+- Använd båda: arv för det som verkligen är en "är en"-relation, komposition för allt som varierar fritt.
 
 ## Obligatorisk dad-joke
 

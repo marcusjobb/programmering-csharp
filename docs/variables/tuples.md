@@ -1,6 +1,6 @@
 ---
 title: Tupler
-description: "En tuple grupperar flera värden i en enda variabel, utan att du behöver skapa en egen klass för det. Tänk på det som ett litet, namnlöst (eller döpt)…"
+description: "En tuple grupperar flera värden i en enda variabel utan att du behöver skapa en egen klass."
 parent: Variabler
 nav_order: 170
 ---

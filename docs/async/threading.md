@@ -1,6 +1,6 @@
 ---
 title: Threading och Task Parallel Library
-description: "async/await (se Asynkron) löser väntan — att inte blockera medan något annat tar tid (en fil läses, ett nätverkssvar väntas in). Det är inte samma sak som…"
+description: "async/await löser väntan, men vill du köra flera saker samtidigt behöver du trådar, Task.WhenAll och Parallel.ForEach."
 parent: Asynkron
 nav_order: 30
 ---

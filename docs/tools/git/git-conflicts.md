@@ -1,6 +1,6 @@
 ---
 title: "Git — konflikter"
-description: "En konflikt uppstår när Git inte kan avgöra vilken version av en fil som ska gälla. Det händer när du och någon annan (eller du själv på två ställen) har…"
+description: "En konflikt uppstår när Git inte kan avgöra vilken version som ska gälla, och här lär du dig läsa och lösa den."
 parent: Git
 nav_order: 20
 ---

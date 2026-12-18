@@ -1,6 +1,6 @@
 ---
 title: Formatering och utskrift
-description: "Att skriva ut text är sällan bara \"skriv ut den här strängen\" — du vill ofta styra hur den ser ut: en ny rad här, ett citattecken där, eller ett tal som…"
+description: "Att skriva ut text handlar ofta om att styra hur den ser ut: radbrytning, tabbar, decimaler och justering."
 parent: Variabler
 nav_order: 200
 ---

@@ -1,6 +1,6 @@
 ---
 title: Nullable typer
-description: "I C# skiljer man på typer som kan vara null och typer som aldrig ska vara det. Sedan C# 8 kan du aktivera nullable reference types — kompilatorn hjälper…"
+description: "Sedan C# 8 skiljer du på typer som kan vara null och typer som aldrig ska vara det, och kompilatorn hjälper dig hålla reda på det."
 parent: Variabler
 nav_order: 280
 ---

@@ -1,6 +1,6 @@
 ---
 title: Undantagshantering
-description: "Kod kan misslyckas av skäl du inte kan förutse vid kompilering — en fil finns inte, ett nätverksanrop timeout:ar, en användare skriver in text där du…"
+description: "Kod kan misslyckas av skäl du inte kan förutse vid kompileringen, och undantag är sättet att hantera det."
 parent: C# bok
 nav_order: 62
 has_children: true

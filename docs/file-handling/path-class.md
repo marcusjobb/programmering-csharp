@@ -1,6 +1,6 @@
 ---
 title: Path klassen
-description: "Path-klassen används för att hantera sökvägar till filer och mappar. Med hjälp av Path-klassen kan vi utföra olika operationer relaterade till hantering…"
+description: "Path-klassen bygger och tolkar sökvägar så att de fungerar på både Windows och Linux."
 parent: Filhantering
 nav_order: 110
 ---

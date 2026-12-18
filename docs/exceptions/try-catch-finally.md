@@ -1,6 +1,6 @@
 ---
 title: Try, catch och finally
-description: "finally är till för sådant som måste hända oavsett utfall — stänga en fil, koppla ner en anslutning, frigöra en resurs. Även om catch-blocket kastar ett…"
+description: "Med try, catch och finally fångar du fel och ser till att städningen sker oavsett utfall."
 parent: Undantagshantering
 nav_order: 10
 ---

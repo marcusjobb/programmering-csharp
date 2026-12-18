@@ -1,6 +1,6 @@
 ---
 title: Konstruktoröverlagring
-description: "En klass kan ha flera konstruktorer med olika parametrar — precis som metoder kan överlagras. Det låter dig skapa objekt på olika sätt utan att tvinga…"
+description: "En klass kan ha flera konstruktorer med olika parametrar, precis som metoder kan överlagras. Det låter dig skapa objekt på olika sätt utan att tvinga anroparen att ange allt varje gång."
 parent: Objektorienterad programmering (OOP)
 nav_order: 40
 ---
@@ -86,6 +86,31 @@ public Person(string name, int age)
 ```
 
 Med `: this(...)` lever logiken på ett ställe och alla konstruktorer är konsistenta.
+
+## Validering på ett ställe
+
+Eftersom all logik ligger i den fullständiga konstruktorn lägger du även valideringen där. De kortare konstruktorerna går alltid via den, så en ny regel behöver bara skrivas en gång:
+
+```csharp
+public Person(string name, int age, string role)
+{
+    if (age < 0)
+        throw new ArgumentOutOfRangeException(nameof(age), "Ålder kan inte vara negativ");
+
+    Name = name;
+    Age  = age;
+    Role = role;
+}
+```
+
+Med en `ToString()` som visar fälten ger de tre objekten ovan, och ett fjärde med ålder -1:
+
+```text
+Björn, 0, user
+Anna, 28, user
+Clara, 35, admin
+Ålder kan inte vara negativ (Parameter 'age')
+```
 
 ## Overloading vs Override
 

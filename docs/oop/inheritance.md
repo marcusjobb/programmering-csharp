@@ -9,6 +9,13 @@ nav_order: 80
 
 Arv (inheritance) är ett av de viktigaste koncepten i objektorienterad programmering. Det låter dig bygga nya klasser som återanvänder kod från befintliga klasser — utan att kopiera den.
 
+## När du läst detta ska du kunna
+
+- Förklara vad arv är och när en "är en"-relation passar
+- Skriva en basklass och subklasser med `: Animal` och `: base(...)`
+- Använda `virtual` och `override` för att ge subklassen ett eget beteende
+- Känna igen vanliga fällor och begränsningar med arv
+
 ## Problemet arv löser
 
 Tänk dig att du bygger `Dog` och `Cat` var för sig:
@@ -273,6 +280,40 @@ public class Character { }
 ```
 
 La du märke till hur lite kod den nya klassen behövde? Det mesta får den hemifrån.
+
+## Fällor och begränsningar
+
+**Glömd `: base(...)`.** Har basklassen bara en konstruktor med parametrar måste varje subklass anropa den. Annars:
+
+```text
+error CS7036: There is no argument given that corresponds to the required parameter 'name' of 'Animal.Animal(string)'
+```
+
+**Glömd `virtual`.** Skriver du `override` på en metod som inte är `virtual` i basklassen stoppar kompilatorn dig:
+
+```text
+error CS0506: 'Cat.PlaySound()': cannot override inherited member 'Animal.PlaySound()' because it is not marked virtual, abstract, or override
+```
+
+**Glömd `override`.** Skriver du bara `public void PlaySound()` i subklassen får du en ny metod som *döljer* den gamla, inte skriver över den. Det blir en varning, inget fel, och det är lätt att missa:
+
+```text
+warning CS0108: 'Rabbit.PlaySound()' hides inherited member 'Animal.PlaySound()'. Use the new keyword if hiding was intended.
+```
+
+Läs varningarna. Den här är en klassisk källa till "varför kör den basklassens version?".
+
+**Bara en basklass.** En klass kan ärva från exakt en klass. Vill du kombinera flera förmågor använder du [interfaces](polymorphism/interfaces/index.md) eller [komposition](composition-over-inheritance.md).
+
+**Tät koppling.** Subklasserna är beroende av basklassen. Ändrar du `Animal` kan det påverka varenda subklass, och en djup hierarki blir svår att överblicka. Har klassen inga subklasser, eller ska den inte få några, kan du stänga den med [sealed](sealed.md). Tumregeln: ärv bara när det verkligen är en "är en"-relation, och håll hierarkin grund.
+
+## TL;DR
+
+- Arv låter en subklass återanvända en basklass kod: `class Dog : Animal`.
+- `: base(...)` skickar argument till basklassens konstruktor.
+- `virtual` i basklassen + `override` i subklassen ger varje subklass ett eget beteende.
+- En klass ärver från exakt en klass, och allt ärver till slut från `object`.
+- Arv är rätt för "är en". För "har en" och för egenskaper som kan kombineras fritt: [komposition](composition-over-inheritance.md).
 
 ## Obligatorisk dad-joke
 

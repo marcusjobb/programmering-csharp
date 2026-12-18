@@ -1,6 +1,6 @@
 ---
 title: Exempel
-description: "Yay! Nu ska vi ta en titt på ett exempel där vi ska skapa en metod som söker igenom alla filer i en mapp och returnerar en lista med filer som innehåller…"
+description: "Ett komplett exempel där en asynkron metod söker igenom alla filer i en mapp och returnerar träffarna."
 parent: Asynkron
 nav_order: 10
 ---

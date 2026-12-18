@@ -1,6 +1,6 @@
 ---
 title: Switch
-description: "Ibland behöver du jämföra ett och samma värde mot många möjliga alternativ. Du kan göra det med en lång kedja av if / else if / else — men efter tre–fyra…"
+description: "När ett värde ska jämföras mot många alternativ är switch ofta tydligare än en lång if-kedja."
 parent: If
 nav_order: 20
 ---

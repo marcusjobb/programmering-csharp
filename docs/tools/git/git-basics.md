@@ -1,6 +1,6 @@
 ---
 title: "Git — grunder"
-description: "Git är ett versionshanteringssystem som håller koll på varje ändring du gör i dina filer. Tänk på det som en tidsmaskin — du kan när som helst gå tillbaka…"
+description: "Git håller koll på varje ändring du gör i dina filer: init, add, commit, push och pull."
 parent: Git
 nav_order: 10
 ---

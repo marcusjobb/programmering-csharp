@@ -1,6 +1,6 @@
 ---
 title: "if / else"
-description: "Program behöver fatta beslut. Ska rabatt ges eller inte? Är användaren inloggad? Är poängen tillräcklig för ett godkänt betyg? Det är just det ett villkor…"
+description: "Program behöver fatta beslut, och med if, else if och else väljer du väg beroende på vad som är sant."
 parent: "If"
 nav_order: 10
 ---

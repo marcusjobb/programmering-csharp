@@ -81,6 +81,69 @@ Console.WriteLine($"Bilder hittade: {scraper.GetImageUrls().Count}");
 
 `BlogScraper` implementerar bara `ScrapeAsync()` — den ärver `LoadAsync` och `GetImageUrls` gratis från `WebScraper`, utan att skriva om dem. Vill en annan subklass, säg `ProductScraper`, hämta bilder på ett annat sätt (till exempel filtrera bort reklambilder), kan den skriva sin egen `override` av `GetImageUrls()` istället — det är precis det `virtual` på den metoden möjliggör.
 
+## Kör utan nätverk
+
+Exemplet ovan kräver en riktig webbadress, vilket gör det svårt att prova. Ett enklare sätt att öva på samma idé är att låta basklassen ta emot färdig HTML. Då går allt att köra lokalt, och den abstrakta metoden är fortfarande det enda subklassen måste skriva:
+
+```csharp
+using HtmlAgilityPack;
+
+public abstract class HtmlScraper
+{
+    protected HtmlDocument Document { get; private set; } = new();
+
+    // Tar emot färdig HTML i stället för en adress
+    public void Load(string html)
+    {
+        Document = new HtmlDocument();
+        Document.LoadHtml(html);
+    }
+
+    // Färdig kod, samma för alla subklasser
+    public List<string> GetImageUrls() =>
+        Document.DocumentNode.SelectNodes("//img")?
+            .Select(img => img.GetAttributeValue("src", ""))
+            .Where(src => !string.IsNullOrEmpty(src))
+            .ToList() ?? [];
+
+    // Varje subklass måste skriva sin egen
+    public abstract void Scrape();
+}
+
+public class KittenScraper : HtmlScraper
+{
+    public override void Scrape()
+    {
+        var kittens = GetImageUrls().Where(src => src.Contains("kitten")).ToList();
+        Console.WriteLine($"Hittade {kittens.Count} kattbilder:");
+        foreach (var src in kittens)
+            Console.WriteLine($" - {src}");
+    }
+}
+```
+
+```csharp
+string html = """
+    <html><body>
+      <img src="/img/kitten-1.jpg"><img src="/img/dog.jpg"><img src="/img/kitten-2.jpg">
+    </body></html>
+    """;
+
+var scraper = new KittenScraper();
+scraper.Load(html);
+scraper.Scrape();
+```
+
+### Output
+
+```
+Hittade 2 kattbilder:
+ - /img/kitten-1.jpg
+ - /img/kitten-2.jpg
+```
+
+Byt ut `KittenScraper` mot en egen subklass som letar efter något annat, till exempel länkar (`//a[@href]`), och `HtmlScraper` behöver inte röras.
+
 ## Varför `async`/`await` hela vägen igenom
 
 Originalversionen av den här typen av kod blockerar ofta med `.Result` istället för `await`:

@@ -1,6 +1,6 @@
 ---
 title: Regex
-description: "Regex (regular expressions, reguljära uttryck) är ett mini-språk för att beskriva textmönster — \"en sträng som börjar med tre siffror, följt av ett…"
+description: "Regex är ett minispråk för att beskriva textmönster, till exempel \"en sträng som ser ut som ett postnummer\"."
 parent: Variabler
 nav_order: 260
 ---

@@ -1,6 +1,6 @@
 ---
 title: Struct
-description: "Du har redan sett struct nämnd i förbifarten — int, double och bool är alla structs under huven. Det här är sidan som förklarar vad det faktiskt betyder…"
+description: "Du har redan sett struct nämnd i förbifarten: int, double och bool är alla structs under huven. Här förklaras vad det betyder och när du bör skriva en egen."
 parent: Objektorienterad programmering (OOP)
 nav_order: 270
 ---

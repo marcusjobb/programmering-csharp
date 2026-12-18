@@ -1,6 +1,6 @@
 ---
 title: Kommunikation
-description: "Kodare kommunicerar mycket via text — med kollegor, med öppen källkod-communities, och med hela team på distans. Två verktyg dominerar: Discord under…"
+description: "Kodare kommunicerar mycket via text, och här är verktygen och vanorna som gör det smidigt."
 parent: Webbtjänster
 nav_order: 40
 ---

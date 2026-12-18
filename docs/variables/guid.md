@@ -1,6 +1,6 @@
 ---
 title: Guid
-description: "En Guid (Globally Unique Identifier) är ett 128-bitars tal som genereras så att sannolikheten för en kollision är astronomiskt liten. I praktiken: du kan…"
+description: "En Guid är ett 128-bitars tal som genereras så att risken för kollision är försumbar, perfekt som unikt id."
 parent: Variabler
 nav_order: 310
 ---

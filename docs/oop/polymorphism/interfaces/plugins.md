@@ -37,9 +37,7 @@ Trots fördelarna med pluginsystem finns det några begränsningar som bör beak
 
 - **Säkerhetsrisker**: Att tillåta extern kod att köras i en applikation kan innebära säkerhetsrisker. Det är viktigt att vidta åtgärder för att säkerställa att de laddade plugins är betrodda och inte utgör något hot mot systemet.
 
-- \*\*
-
-Kompatibilitetsproblem\*\*: Ibland kan plugins som är utvecklade för olika versioner av applikationen vara inkompatibla. Det är viktigt att hantera versioner och beroenden på ett sätt som minimerar konflikter och felaktig funktionalitet.
+- **Kompatibilitetsproblem**: Ibland kan plugins som är utvecklade för olika versioner av applikationen vara inkompatibla. Det är viktigt att hantera versioner och beroenden på ett sätt som minimerar konflikter och felaktig funktionalitet.
 
 - **Prestandaöverhead**: Att ladda och exekvera extern kod kan innebära en viss prestandaöverhead jämfört med att ha all funktionalitet inbyggd i själva applikationen. Detta bör beaktas vid utformning av ett pluginsystem för prestandakritiska applikationer.
 
@@ -57,6 +55,43 @@ Pluginsystem kan vara användbara i en mängd olika scenarier och applikationer.
 
 - **IDE (Integrated Development Environment)**: IDE kan använda pluginsystem för att ge utvecklare möjlighet att lägga till och anpassa funktioner i sin arbetsmiljö, som kodsyntaxmarkering, debugging-verktyg eller integrerad versionshantering.
 
+## Först: minsta möjliga pluginsystem
+
+Innan vi går på riktigt, med DLL-filer och reflection, är det värt att se själva idén i ett enda projekt. Ett plugin är bara en klass som lovar ett kontrakt, och programmet känner bara till kontraktet:
+
+```csharp
+interface IPlugin
+{
+    void Execute();
+}
+
+class SupermanPlugin : IPlugin
+{
+    public void Execute() => Console.WriteLine("Superman flyger genom skyn och räddar dagen!");
+}
+
+class BatmanPlugin : IPlugin
+{
+    public void Execute() => Console.WriteLine("Batman smyger genom natten för att bekämpa brott!");
+}
+```
+
+```csharp
+List<IPlugin> plugins = [new SupermanPlugin(), new BatmanPlugin()];
+
+foreach (var plugin in plugins)
+    plugin.Execute();
+```
+
+### Output
+
+```
+Superman flyger genom skyn och räddar dagen!
+Batman smyger genom natten för att bekämpa brott!
+```
+
+Loopen vet ingenting om Superman eller Batman, bara om `IPlugin`. Men plugins är "hårdkodade" med `new`, så vill du lägga till ett måste du ändra och bygga om programmet. I exemplet nedan löser vi det: pluginsen ligger i egna DLL-filer som programmet hittar och laddar vid körning.
+
 ## Kodexempel
 
 Här är ett kodexempel som visar hur man kan implementera ett pluginsystem med hjälp av interfaces i C#.
@@ -68,6 +103,8 @@ För att förstå detta exempel behöver vi tre projekt som ska finnas i samma s
 Skapa ett projekt kallat "PluginTemplate" och lägg till en klass kallad "PluginBase". Detta projekt ska vara ett klassbibliotek och inte en konsolapplikation. Vi skapar ett interface som ska identifiera plugins.
 
 ```csharp
+namespace PluginTemplate;
+
 public interface PluginBase
 {
     string Name { get; }
@@ -82,20 +119,22 @@ public interface PluginBase
 Skapa ett projekt kallat "PluginManager" eller "PluginRunner" (eller något annat passande namn). Detta projekt bör ha en projektreferens till "PluginTemplate". Projektet ska vara en konsolapplikation och fungera som hanteraren för våra plugins.
 
 ```csharp
+using System.Diagnostics;
+using System.Reflection;
+using PluginTemplate;
+
 public class PluginManager
 {
     private string _folder;
 
     // Lista av tillgängliga plugins
-    public List<Plugin> Plugins { get; set; }
+    public List<PluginBase> Plugins { get; set; }
 
     // Konstruktor
     public PluginManager(string folder)
     {
         _folder = folder;
-        Plugins
-
- = new List<Plugin>();
+        Plugins = new List<PluginBase>();
         LoadPlugins();
     }
 
@@ -147,7 +186,7 @@ public class PluginManager
                     if(type.GetInterface("PluginTemplate.PluginBase") != null)
                     {
                         // Skapa en instans av plugin
-                        var plugin = (Plugin)Activator.CreateInstance(type);
+                        var plugin = (PluginBase)Activator.CreateInstance(type)!;
                         Plugins.Add(plugin);
                         // I vanliga fall skulle man kört break, men vi väljer att fortsätta för att visa att det går att ha flera plugins i samma DLL-fil
                     }
@@ -170,9 +209,10 @@ public static class Program
         var pluginManager = new PluginManager(@"C:\Plugins");
 
         // Visa lista med plugins
-        foreach (var plugin in pluginManager)
+        for (int i = 0; i < pluginManager.Plugins.Count; i++)
         {
-            Console.WriteLine($"{plugin.Name} - {plugin.Description} - {plugin.Version}");
+            var plugin = pluginManager.Plugins[i];
+            Console.WriteLine($"{i}: {plugin.Name} - {plugin.Description} - {plugin.Version}");
         }
 
         Console.WriteLine("Vilken plugin vill du köra?");
@@ -213,9 +253,20 @@ public class MyPlugin : PluginBase
 }
 ```
 
-Detta är ett grundläggande exempel på hur man kan implementera ett pluginsystem med hjälp av interfaces i C#. Genom att följa den här strukturen kan du lägga till fler plugins genom att skapa nya
+### Så ser en körning ut
 
-projekt och referera till PluginTemplate-projektet. När du kör PluginManager-applikationen kommer den att ladda och exekvera de tillgängliga plugins som finns i mappen du har angett.
+Bygg `MyPlugin` och kopiera `MyPlugin.dll` till plugin-mappen som `PluginManager` letar i. Starta sedan `PluginManager` och välj plugin 0:
+
+```
+0: My cool plugin - This is a cool plugin - Version 1.0.0
+Vilken plugin vill du köra?
+0
+Hello Plugin world!
+```
+
+Väljer du ett index som inte finns skriver programmet `Felaktigt index`. Ta bort DLL-filen och starta om: pluginen är borta, utan att `PluginManager` ändrats eller byggts om.
+
+Detta är ett grundläggande exempel på hur man kan implementera ett pluginsystem med hjälp av interfaces i C#. Genom att följa den här strukturen kan du lägga till fler plugins genom att skapa nya projekt och referera till PluginTemplate-projektet. När du kör PluginManager-applikationen kommer den att ladda och exekvera de tillgängliga plugins som finns i mappen du har angett.
 
 Coolt va? Programmet kan lära sig nya trick utan att du öppnar det och skriver om.
 

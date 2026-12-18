@@ -1,6 +1,6 @@
 ---
 title: StringBuilder
-description: "Strängar i C# är oföränderliga. Varje gång du lägger ihop strängar med + skapas ett nytt strängobjekt i minnet. Gör du det hundra gånger skapas hundra…"
+description: "Strängar är oföränderliga, så StringBuilder bygger text effektivt när du lägger ihop många delar."
 parent: Variabler
 nav_order: 240
 ---

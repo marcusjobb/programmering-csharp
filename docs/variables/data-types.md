@@ -1,6 +1,6 @@
 ---
 title: "Datatyper"
-description: "En datatyp talar om för C# vad för slags data som ska lagras i en variabel — och hur mycket plats det tar i minnet. Utan det vet kompilatorn ingenting…"
+description: "En datatyp talar om för C# vad för slags data en variabel ska lagra och hur mycket plats det tar i minnet."
 parent: "Variabler"
 nav_order: 20
 ---

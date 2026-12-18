@@ -1,6 +1,6 @@
 ---
 title: Tabeller
-description: "Tabeller är en grundläggande del av databashantering och används för att lagra och organisera data i en strukturerad form. Varje tabell består av rader…"
+description: "Tabeller lagrar data i rader och kolumner, och här skapar, fyller och ändrar du dem i fyra olika databaser."
 parent: SQL
 nav_order: 80
 ---
@@ -73,6 +73,8 @@ WHERE Fodelsedatum > '2000-01-01';
 ALTER TABLE Student ADD COLUMN Program VARCHAR(100);
 ```
 
+I SQL Server skriver du `ALTER TABLE Student ADD Program VARCHAR(100);`, utan ordet `COLUMN`.
+
 **Ta bort en tabell:**
 
 ```sql
@@ -91,6 +93,54 @@ CREATE TABLE Kurs (
 ```
 
 `StudentId` i `Kurs` pekar på `Id` i `Student` — varje kursrad hör ihop med en specifik student, utan att studentens data behöver dupliceras i kurs-tabellen.
+
+Försöker du lägga in en kurs för student 99, som inte finns, säger databasen nej. Det gäller MySQL, PostgreSQL och SQL Server. SQLite kontrollerar inte främmande nycklar som standard: du måste skriva `PRAGMA foreign_keys = ON;` för varje anslutning.
+
+### Skillnader mellan databassystemen
+
+Grundsatsen `CREATE TABLE` är densamma överallt. Det som skiljer är datatyperna och hur ett id räknar upp sig självt. Här är tabellen `cars` i fyra databaser (körda i MySQL 8, PostgreSQL 16, SQL Server 2022 och SQLite):
+
+**SQL Server**
+
+```sql
+CREATE TABLE cars (
+    CarId INT IDENTITY(1,1) PRIMARY KEY,
+    Model VARCHAR(30) NOT NULL,
+    Brand VARCHAR(50)
+);
+```
+
+**MySQL**
+
+```sql
+CREATE TABLE cars (
+    CarId INT AUTO_INCREMENT PRIMARY KEY,
+    Model VARCHAR(30) NOT NULL,
+    Brand VARCHAR(50)
+);
+```
+
+**PostgreSQL**
+
+```sql
+CREATE TABLE cars (
+    CarId INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    Model VARCHAR(30) NOT NULL,
+    Brand VARCHAR(50)
+);
+```
+
+**SQLite**
+
+```sql
+CREATE TABLE cars (
+    CarId INTEGER PRIMARY KEY,
+    Model TEXT NOT NULL,
+    Brand TEXT
+);
+```
+
+I SQLite räknar en kolumn av typen `INTEGER PRIMARY KEY` upp sig själv. SQLite är också mer flexibelt med datatyper än de andra: typen är mer en rekommendation än ett krav.
 
 ### Slutsats
 

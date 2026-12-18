@@ -1,6 +1,6 @@
 ---
 title: File klassen
-description: "File-klassen innehåller metoder för att hantera filer. Den tillhör namespace System.IO och erbjuder olika funktioner för att skapa, skriva, läsa och ta…"
+description: "File-klassen i System.IO skapar, skriver, läser, kopierar, flyttar och tar bort filer."
 parent: Filhantering
 nav_order: 70
 ---
@@ -51,7 +51,7 @@ public static class Program
         // Skapar en fil
         if (!File.Exists(file))
         {
-            File.Create(file);
+            File.Create(file).Dispose();
         }
 
         // Skriver till en fil
@@ -69,7 +69,33 @@ public static class Program
 
 I detta exempel skapar vi en fil på sökvägen "C:\\Temp\\test.txt" om den inte redan finns. Sedan använder vi metoden `File.WriteAllText` för att skriva texten "Hello World!" till filen. Vi använder `File.ReadAllText` för att läsa innehållet i filen och skriva ut det till konsolen. Slutligen tar vi bort filen med `File.Delete`.
 
+Observera `.Dispose()` efter `File.Create`: metoden returnerar en öppen `FileStream`, och lämnar du den öppen får du ett `IOException` ("filen används av en annan process") när nästa rad försöker skriva till samma fil. Egentligen behövs inget `Create` alls här, eftersom `WriteAllText` skapar filen själv om den saknas.
+
 Det finns många fler metoder i File-klassen som kan vara användbara beroende på dina specifika behov. Genom att utforska dokumentationen för File-klassen kan du lära dig mer om var och en av metoderna och hur de kan användas.
+
+### Kopiera, flytta och lägga till
+
+Det här är de tre saker du gör mest efter att filen finns. `File.Move` och `File.Copy` kastar `IOException` om målet redan finns, om du inte skickar med `overwrite: true`:
+
+```csharp
+string a = "a.txt";
+File.WriteAllText(a, "Hej");
+File.AppendAllText(a, " igen");                 // lägg till sist
+File.Copy(a, "b.txt", overwrite: true);
+File.Move("b.txt", "c.txt", overwrite: true);
+
+Console.WriteLine(File.ReadAllText("c.txt"));
+Console.WriteLine(File.Exists("b.txt"));
+```
+
+Utskrift:
+
+```text
+Hej igen
+False
+```
+
+`b.txt` finns inte längre, eftersom `Move` flyttade den till `c.txt`. Försöker du flytta eller läsa en fil som inte finns får du `FileNotFoundException`. Exemplen är körda med .NET 10.
 
 ## Slutsats
 

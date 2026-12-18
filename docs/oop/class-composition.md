@@ -8,6 +8,13 @@ nav_order: 100
 
 En klass behöver inte göra allt själv. Den kan innehålla objekt av andra klasser som medlemmar och delegera jobbet till dem. Det är klasskomposition: bygga en "har en"-relation mellan klasser, snarare än att skriva en enda klass som sväller för att den försöker göra för mycket.
 
+## När du läst detta ska du kunna
+
+- Förklara vad klasskomposition är ("har en") och skilja det från arv
+- Bygga en klass som äger och samordnar objekt av andra klasser
+- Förklara varför flera små klasser är bättre än parallella listor i en stor klass
+- Använda delegering: låta den yttre klassen vidarebefordra anrop till sina delar
+
 ## Ett exempel: en beställning som håller en kundvagn
 
 ```csharp
@@ -119,6 +126,13 @@ Klasskomposition (den här sidan) och [Komposition över arv](composition-over-i
 I praktiken används de tillsammans hela tiden: `ShoppingCart` ovan har ingen arvshierarki att välja bort — den är bara byggd av delar, vilket är precis vad komposition handlar om i grunden.
 
 En bil *har en* motor. Den *är* inte en motor, även om vissa bilägare verkar tro det.
+
+## TL;DR
+
+- Komposition = en klass *har* objekt av andra klasser som medlemmar och delegerar jobb till dem.
+- Dela upp ansvaret: `CartItem` räknar sin egen summa, `ShoppingCart` håller reda på flera.
+- Parallella listor som måste hållas synkade för hand är ett varningstecken. Samla det som hör ihop i en klass.
+- Svarar på "hur bygger jag en klass av delar?". [Komposition över arv](composition-over-inheritance.md) svarar på "ska jag ärva eller bygga av delar?".
 
 ## Obligatorisk dad-joke
 

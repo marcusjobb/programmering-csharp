@@ -54,6 +54,58 @@ Variabeln är deklarerad som `IAnimal`, inte `Cat` — och det räcker för att 
 
 Ett interface är ett löfte: "jag kan det här". Hur löftet hålls är upp till klassen.
 
+## Flera interfaces och default-implementationer
+
+En klass kan ärva från bara en klass men implementera **flera** interfaces, och sedan C# 8 kan ett interface ha en `default`-implementation med färdig kod:
+
+```csharp
+interface IAnimal
+{
+    string Name { get; set; }
+    void Eat();
+    void Sleep();
+
+    // default-implementation (C# 8): färdig kod som alla implementationer får gratis
+    void Present() => Console.WriteLine($"Jag är {Name} och jag kan äta och sova.");
+}
+
+interface ISwimmer
+{
+    void Swim();
+}
+
+class Otter : IAnimal, ISwimmer
+{
+    public string Name { get; set; } = "";
+    public void Eat() => Console.WriteLine($"{Name} äter.");
+    public void Sleep() => Console.WriteLine($"{Name} sover flytande.");
+    public void Swim() => Console.WriteLine($"{Name} simmar.");
+}
+```
+
+```csharp
+IAnimal cat = new Cat { Name = "Måns" };
+cat.Present();                       // default-implementationen, anropad via interfacet
+
+List<IAnimal> animals = [cat, new Otter { Name = "Ottar" }];
+foreach (var a in animals)
+{
+    a.Sleep();
+    if (a is ISwimmer swimmer) swimmer.Swim();
+}
+```
+
+### Output
+
+```
+Jag är Måns och jag kan äta och sova.
+Måns sover.
+Ottar sover flytande.
+Ottar simmar.
+```
+
+En default-implementation går bara att anropa via interfacet (`IAnimal`), inte direkt på klassen (`Cat`). Behöver du delad data och färdig kod i en basklass är en [abstrakt klass](../abstract-classes/index.md) ofta rätt val.
+
 ## Obligatorisk dad-joke
 
 Varför signerade katten kontraktet utan att läsa det?

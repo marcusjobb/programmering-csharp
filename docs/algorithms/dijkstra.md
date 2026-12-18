@@ -1,6 +1,6 @@
 ---
 title: Dijkstras algoritm
-description: "Hur hittar Google Maps den snabbaste vägen mellan två adresser, av miljontals möjliga vägar? Dijkstras algoritm (uppkallad efter Edsger Dijkstra, 1956) är…"
+description: "Dijkstras algoritm hittar den kortaste vägen från en startpunkt till alla andra punkter i ett nätverk med viktade kanter, och ligger bakom bland annat kartor och GPS."
 parent: Algoritmer
 nav_order: 40
 ---
@@ -88,6 +88,8 @@ graf.LäggTillKant("C", "D", 3);
 var avstånd = graf.KortasteVägar("A");
 Console.WriteLine(avstånd["D"]);   // 4 — via A→C→D, inte A→B→D (som hade gett 9)
 ```
+
+Alla avstånd från A: `A=0, B=3, C=1, D=4`. Lägg märke till B: direktkanten kostar 4, men omvägen över C kostar 1+2 = 3.
 
 `PriorityQueue<TElement, TPriority>` (inbyggd i .NET sedan .NET 6) plockar alltid ut elementet med lägst prioritet (här: kortast avstånd) härnäst — exakt det Dijkstras algoritm behöver för att alltid utforska den billigaste vägen först.
 

@@ -1,93 +1,135 @@
 ---
 title: Binär
-description: "Vi ska nu utforska hur man skapar och läser binära filer i C#. Det är faktiskt ganska coolt!"
+description: "Skapa och läsa binära filer i C# med BinaryWriter och BinaryReader, och varför BinaryFormatter inte längre får användas."
 parent: Filhantering
 nav_order: 50
 ---
-## Binär
+# Binära filer
 
-Vi ska nu utforska hur man skapar och läser binära filer i C#. Det är faktiskt ganska coolt!
+Binära filer är filer som består av bytes. I stället för att spara data som text kan vi spara allt möjligt: tal, bilder, ljud eller en hel lista med objekt. Det är faktiskt ganska coolt.
 
+## När du läst detta ska du kunna
 
-## Beskrivning
+- Skriva och läsa tal och strängar med `BinaryWriter` och `BinaryReader`.
+- Förklara varför ordningen du skriver i måste vara samma som ordningen du läser i.
+- Läsa och skriva rådata med `File.ReadAllBytes` och `File.WriteAllBytes`.
+- Förklara varför `BinaryFormatter` är borttagen, och vad du använder i stället.
 
-Binära filer är filer som består av bytes. Istället för att spara data som text, kan vi spara allt möjligt i dessa filer. Till exempel kan vi spara bilder, ljudfiler eller en lista med objekt. Detta ger oss stora möjligheter att lagra och hantera olika typer av data på ett effektivt sätt.
+## Vi bestämmer formatet själva: BinaryWriter och BinaryReader
 
-## Exempel
+`BinaryWriter` skriver C#:s grundtyper som bytes. `BinaryReader` läser tillbaka dem. Det finns inga rubriker eller fält i filen, bara bytes. Därför måste du läsa i exakt samma ordning som du skrev.
 
-Här är ett exempel som visar hur man skapar och läser en binär fil med hjälp av C#:
+Vi sparar några skurkar och hjältar från Nakatomi Plaza:
 
 ```csharp
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
-
-public class Person
+var persons = new List<Person>
 {
-    public string Name { get; set; }
-    public int Age { get; set; }
-}
+    new("Bruce Willis", 32),
+    new("Bonnie Bedelia", 39),
+    new("Alan Rickman", 42),
+};
 
-public class Program
+// Skriv: först antalet, sedan varje person
+using (var writer = new BinaryWriter(File.Open("diehard.bin", FileMode.Create)))
 {
-    public static void Main(string[] args)
+    writer.Write(persons.Count);
+    foreach (Person p in persons)
     {
-        // Skapa en lista med objekt
-        List<Person> persons = new List<Person>()
-        {
-            new Person() { Name = "Bruce Willis", Age = 32 },
-            new Person() { Name = "Bonnie Bedelia", Age = 39 },
-            new Person() { Name = "Alan Rickman", Age = 42 },
-        };
-
-        // Skapa en binär formatterare
-        BinaryFormatter formatter = new BinaryFormatter();
-
-        // Skapa en filström för att skriva till binärfilen
-        using (FileStream stream = new FileStream("diehard.bin", FileMode.Create))
-        {
-            // Serialisera och spara listan med personer i filen
-            formatter.Serialize(stream, persons);
-        }
-
-        // Skapa en filström för att läsa från binärfilen
-        using (FileStream stream = new FileStream("diehard.bin", FileMode.Open))
-        {
-            // Deserialisera och läs in listan med personer från filen
-            List<Person> personsFromFile = (List<Person>)formatter.Deserialize(stream);
-
-            // Nu kan vi göra vad vi vill med datan från filen!
-            foreach (var person in personsFromFile)
-            {
-                Console.WriteLine($"Namn: {person.Name}, Ålder: {person.Age}");
-            }
-        }
-
-        Console.WriteLine("Hur coolt är inte det? Vi kan spara och läsa binära filer!");
-
-        Console.ReadLine();
+        writer.Write(p.Name);
+        writer.Write(p.Age);
     }
 }
+
+// Läs: exakt samma ordning
+using (var reader = new BinaryReader(File.Open("diehard.bin", FileMode.Open)))
+{
+    int count = reader.ReadInt32();
+    for (int i = 0; i < count; i++)
+    {
+        string name = reader.ReadString();
+        int age = reader.ReadInt32();
+        Console.WriteLine($"Namn: {name}, Ålder: {age}");
+    }
+}
+Console.WriteLine($"Filstorlek: {new FileInfo("diehard.bin").Length} bytes");
+
+record Person(string Name, int Age);
 ```
 
-I exemplet skapar vi en lista med personobjekt och fyller den med några exempelobjekt. Sedan skapar vi en binär formatterare (`BinaryFormatter`) som möjliggör serialisering och deserialisering av objekt till och från binära filer.
+Utskrift:
 
-Vi använder `FileStream` för att skapa en filström som ska användas för att skriva och läsa från filen "diehard.bin". Vi använder `FileMode.Create` för att skapa filen om den inte redan finns, eller ersätta den om den redan existerar.
+```text
+Namn: Bruce Willis, Ålder: 32
+Namn: Bonnie Bedelia, Ålder: 39
+Namn: Alan Rickman, Ålder: 42
+Filstorlek: 57 bytes
+```
 
-För att spara objekten i filen, används `Serialize`-metoden för att serialisera listan med personer och skriva den till filströmmen.
+Vi skriver antalet först. Utan det vet läsaren inte när det är slut. `using` stänger filen åt oss, även om något går fel. `FileMode.Create` skapar filen, eller ersätter den om den redan finns. Strängar skrivs med sin längd först, så `ReadString` vet hur långt den ska läsa.
 
-För att läsa objekten från filen använder vi `Deserialize`-metoden för att deserialisera data från filströmmen till en ny lista med personer.
+## Rådata: bytes in, bytes ut
 
-Slutligen, i slutet av programmet, skriver vi ut informationen om personerna från den inlästa listan.
+Ska du bara flytta bytes, till exempel en bild, behöver du varken `BinaryWriter` eller något format. Då räcker två metoder:
 
-Nu kan vi använda detta fantastiska verktyg för att spara och läsa binära filer i C#. Hur coolt är inte det?
+```csharp
+byte[] bytes = File.ReadAllBytes("diehard.bin");
+Console.WriteLine($"Första bytena: {bytes[0]}, {bytes[1]}, {bytes[2]}, {bytes[3]}");   // 3, 0, 0, 0
+File.WriteAllBytes("kopia.bin", bytes);
+```
 
-## Slutsats
+De fyra första bytena är antalet personer (3) som ett `int`, med den minst signifikanta byten först.
 
-Att kunna skapa och läsa binära filer ger oss möjlighet att lagra och hantera olika typer av data på ett flexibelt sätt. Genom att använda `BinaryFormatter` kan vi enkelt serialisera och deserialisera objekt till och från binära filer. Detta gör det möjligt att spara och hämta data som bilder, ljudfiler eller andra komplexa datastrukturer. Så nästa gång du behöver spara eller läsa in binära filer i C#, vet du nu hur du kan göra det på ett enkelt och effektivt sätt!
+## Hela objekt: inte med BinaryFormatter
 
-Öppna filen i Anteckningar efteråt. Ser det ut som om katten gått på tangentbordet? Då har du gjort rätt.
+Förr skrev man hela objekt till en binärfil med `BinaryFormatter`. Det fungerar inte längre. Klassen är osäker, eftersom en manipulerad fil kan få ditt program att skapa objekt och köra kod du aldrig tänkt dig. Den blev föråldrad i .NET 5 och är borttagen i .NET 9. Kör du den i .NET 10 får du:
+
+```text
+PlatformNotSupportedException: BinaryFormatter serialization and deserialization have been removed.
+```
+
+C# har alltså ingen direkt motsvarighet till att "bara spara objektet". Vill du spara hela objekt väljer du ett format som du kan läsa med ögonen och som inte kan köra kod, till exempel JSON ([JSON](json.md)):
+
+```csharp
+using System.Text.Json;
+
+byte[] json = JsonSerializer.SerializeToUtf8Bytes(persons);
+File.WriteAllBytes("diehard.json", json);
+
+List<Person> fromFile = JsonSerializer.Deserialize<List<Person>>(File.ReadAllBytes("diehard.json"))!;
+fromFile.ForEach(Console.WriteLine);
+```
+
+Utskrift:
+
+```text
+Person { Name = Bruce Willis, Age = 32 }
+Person { Name = Bonnie Bedelia, Age = 39 }
+Person { Name = Alan Rickman, Age = 42 }
+```
+
+## Vilket ska jag välja?
+
+| Behov | Verktyg |
+|-------|---------|
+| Eget, litet filformat med tal och text | `BinaryWriter` / `BinaryReader` |
+| Spara objekt eller utbyta data med andra program | JSON, XML eller CSV |
+| Bilder och annan rådata | `File.ReadAllBytes` / `File.WriteAllBytes` |
+| Spara objekt med `BinaryFormatter` | Gör det inte, den är borttagen |
+
+## TL;DR
+
+```csharp
+// Skriv och läs i samma ordning
+writer.Write(42);
+writer.Write("Hej");
+int tal = reader.ReadInt32();
+string text = reader.ReadString();
+
+// Rådata
+byte[] bytes = File.ReadAllBytes("bild.png");
+```
+
+Exemplen är körda med .NET 10. Öppna `diehard.bin` i Anteckningar efteråt. Ser det ut som om katten gått på tangentbordet? Då har du gjort rätt.
 
 ## Obligatorisk Dad-joke
 

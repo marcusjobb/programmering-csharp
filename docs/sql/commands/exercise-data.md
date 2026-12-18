@@ -88,7 +88,7 @@ Två saker är där med flit, och du kommer att få nytta av dem på [JOIN](join
 | `gold` | `INTEGER NOT NULL DEFAULT 0` | heltal, blir 0 om du inte anger något |
 | `village_id` | `INTEGER REFERENCES village(id)` | heltal som pekar på en by, får vara `NULL` |
 
-Skriptet är skrivet för SQLite. I SQL Server skriver du `INT IDENTITY(1,1) PRIMARY KEY` i stället för `INTEGER PRIMARY KEY` och `NVARCHAR(100)` i stället för `TEXT`. Själva frågorna på sidorna fungerar i nästan alla databaser. Där det skiljer sig står det.
+Skriptet är skrivet för SQLite. I MySQL skriver du `INT AUTO_INCREMENT PRIMARY KEY` i stället för `INTEGER PRIMARY KEY` och `VARCHAR(100)` i stället för `TEXT`. I SQL Server är det `INT IDENTITY(1,1) PRIMARY KEY` och `NVARCHAR(100)`. Själva frågorna på sidorna fungerar i nästan alla databaser. Där det skiljer sig står det.
 
 ---
 

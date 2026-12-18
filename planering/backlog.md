@@ -153,10 +153,10 @@ Marcus: "uppdatera C# och Java med alla notes från YRGO- och ITHS-kurserna." Gj
 
 - [x] **F3A Saknade sidor** åt båda håll: 330+ gemensamma sidor. Kvar som bara-C#: ramverkskapitlen `gui/`, `web/`, `orm/` (fas 4) och språkspecifika sidor utan Java-motsvarighet (dynamic, indexers, required, partial-class, file-scoped-types, span-memory, type-aliases, generic-math, inline-arrays, allows-ref-struct, console-sound, exception-filter, extension-properties/indexers, ref), samt `api/scalar`, `swagger`, `mvc-and-api`, `api/test-yourself` (ramverk). Bara-Java: `files-nio` skrevs aldrig; `testing/budget-example`, `more-examples`, `red-green-blue`, `string-helper` finns nu i båda.
 - [x] **F2 sammanslagningar klara:** methods (about-methods, overloading), ER-diagram (`sql/erd.md` borttagen, redirect), else/else-if, double/float, microservices, Choiceformat, static, `loops/for` utan dubbletter.
-- [~] **F3B Paritet** (ta det bästa åt båda håll): gjort för de största skillnaderna i alla kapitel; kända fel i källorna rättade (linq-streams, sorting-algorithms, graphs, date-and-time, random, guid, Edifact i Java, GitHub Actions-exempel, C#:s AI-sidor m.fl.). **Inte genomgångna sida för sida:** oop-sidorna classes, inheritance, encapsulation, properties, constructors, polymorphism/*, composition-over-inheritance, struct, poco-dto, to-string, attributes-reflection, oop/index, delegates/index (Java-sidan är hype-text), search-algorithms, dijkstra, jaccard-similarity, decision-trees, samt sql/database, tables, sql-injection, misc/console-io, async/*, file-class, folders.
-- [ ] **Java testing/more-examples.md och string-helper.md** har trasig kod enligt agentrapporter (ej verifierat av mig).
+- [x] **F3B Paritet** (ta det bästa åt båda håll), slutrunda 2026-12-18: alla kapitel genomgångna (OOP, algoritmer, SQL, övrigt, async, filhantering klara). Tidigare noterat: kända fel i källorna rättade (linq-streams, sorting-algorithms, graphs, date-and-time, random, guid, Edifact i Java, GitHub Actions-exempel, C#:s AI-sidor m.fl.). Kvar att skriva om: Javas `access-modifiers/*`, `events/index`, `polymorphism/*` har gammal hype-intro (innehåll tillagt, prosa orörd); C# `access-modifiers/*` saknar mål och TL;DR.
+- [x] **Java testing/more-examples, string-helper, budget-example** omskrivna med körbar kod 2026-12-18 (JUnit 5, alla gröna).
 - [ ] **Beslut Marcus:** Java `methods/extension-methods.md` ("Utöka typer du inte äger") skrevs fast struktur.md säger "bara C#". Behåll eller ta bort.
-- [ ] **description:** saknas på ca 22 C#-sidor (grunder/variabler) och ett 30-tal Java-oop-sidor (delvis åtgärdat).
+- [x] **description:** fyllda i, 52 avklippta (…) skrivna om. Återstår 9 Java-sidor utan description.
 - [ ] **Java file-handling/index** är en 477-raders sida som dubblerar undersidorna (struktur).
 - [ ] **Ej kontrollerat:** anrop mot riktiga Anthropic/OpenAI-API:er, GitHub Actions-YAML på GitHub, FluentFTP-directory-metoder, NUnit/MSTest/Moq-varianter, JDK 22–25-uppgifter i language-history (från webbkällor).
 
@@ -165,3 +165,6 @@ Marcus: "uppdatera C# och Java med alla notes från YRGO- och ITHS-kurserna." Gj
 - **2D-artikel** (`Point`, `Size`, `Rectangle`): vänta tills det finns en samlad 2D-artikel. *(n: Parkerat)*
 - **n123, fler exempel på verklig data** (SCB, GTFS, vCard, GPX): 🔶 D6, rekommenderas parkerat.
 - **n110, n111 (UI-arkitektur, GoF)**: 23 sidor Java. Tas när fas 3 är klar. 🔶 D5
+
+- [ ] **Titlar skiljer sig på 74 gemensamma sidor** (t.ex. Databas/Databaser, Binär/Binära filer, plugins). Avgör vilka som ska göras lika (D4) och vilka som är avsiktligt språkspecifika.
+- [ ] **NuGet-varning:** Microsoft.Data.Sqlite drar in SQLitePCLRaw 2.1.10 (NU1903): bumpa i exemplen.

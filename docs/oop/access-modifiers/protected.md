@@ -1,6 +1,6 @@
 ---
 title: Protected
-description: "Protected är en åtkomstmoderator som gör att en klass, metod eller egenskap är tillgänglig för klassen den är deklarerad i och alla klasser som ärver från…"
+description: "Protected gör en klass, metod eller egenskap tillgänglig för klassen den är deklarerad i och alla klasser som ärver från den."
 parent: Åtkomstmoderator
 nav_order: 30
 ---

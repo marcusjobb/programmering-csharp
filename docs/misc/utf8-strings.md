@@ -87,6 +87,65 @@ ReadOnlySpan<byte> template = """
 - `ReadOnlySpan<byte>` lever bara på stacken — kan inte lagras i fält
 - Konvertera till `ReadOnlyMemory<byte>` om du behöver lagra den längre
 
+## Tecken är inte bytes
+
+`u8` löser ett prestandaproblem. Bakom det ligger en grundfråga som gäller all kod: en `string` är text, men filer och
+nätverk pratar bytes. När texten ska ut ur programmet måste den **kodas**, och då väljer du teckenkodning:
+
+```csharp
+using System.Text;
+
+string s = "Hej på dig åäö €";
+byte[] utf8 = Encoding.UTF8.GetBytes(s);
+byte[] latin1 = Encoding.Latin1.GetBytes(s.Replace("€", "E"));
+
+Console.WriteLine("tecken: " + s.Length);
+Console.WriteLine("UTF-8-bytes: " + utf8.Length);
+Console.WriteLine("Latin-1-bytes: " + latin1.Length);
+```
+
+```text
+tecken: 16
+UTF-8-bytes: 22
+Latin-1-bytes: 16
+```
+
+I Latin-1 tar varje tecken en byte. I UTF-8 tar `å`, `ä` och `ö` två bytes var och `€` tre. 16 tecken blev 22 bytes.
+
+```csharp
+Console.WriteLine(string.Join(", ", Encoding.UTF8.GetBytes("å")));   // 195, 165
+Console.WriteLine(string.Join(", ", Encoding.UTF8.GetBytes("€")));   // 226, 130, 172
+```
+
+## Tillbaka till text
+
+Samma kodning åt andra hållet, med `GetString`. Läser du med fel kodning blir det mojibake, den klassiska rotsoppan:
+
+```csharp
+byte[] b = Encoding.UTF8.GetBytes("åäö");
+Console.WriteLine(Encoding.Latin1.GetString(b));   // Ã¥Ã¤Ã¶
+Console.WriteLine(Encoding.UTF8.GetString(b));     // åäö
+```
+
+Ser du `Ã¥` där det borde stå `å` har någon läst UTF-8 som Latin-1.
+
+## Length räknar inte alltid tecken
+
+`string.Length` räknar UTF-16-enheter (`char`), inte det du ser som tecken. En emoji är en kodpunkt men två `char`:
+
+```csharp
+string emoji = "😀";
+Console.WriteLine(emoji.Length);                                // 2
+Console.WriteLine(emoji.EnumerateRunes().Count());              // 1
+Console.WriteLine(new StringInfo(emoji).LengthInTextElements);  // 1
+Console.WriteLine(Encoding.UTF8.GetByteCount(emoji));           // 4
+```
+
+Fyra sätt att mäta, tre olika tal: 2 UTF-16-enheter, 1 kodpunkt (`Rune`), 1 tecken för ögat (`StringInfo`) och 4 bytes i UTF-8.
+Alla är rätt beroende på vad du menar. (`StringInfo` finns i `System.Globalization`.)
+
+Exemplen är körda med .NET 10.
+
 ## TL;DR
 
 ```csharp
