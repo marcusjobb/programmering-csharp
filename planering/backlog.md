@@ -155,7 +155,7 @@ Marcus: "uppdatera C# och Java med alla notes från YRGO- och ITHS-kurserna." Gj
 - [x] **F2 sammanslagningar klara:** methods (about-methods, overloading), ER-diagram (`sql/erd.md` borttagen, redirect), else/else-if, double/float, microservices, Choiceformat, static, `loops/for` utan dubbletter.
 - [x] **F3B Paritet** (ta det bästa åt båda håll), slutrunda 2026-12-18: alla kapitel genomgångna (OOP, algoritmer, SQL, övrigt, async, filhantering klara). Tidigare noterat: kända fel i källorna rättade (linq-streams, sorting-algorithms, graphs, date-and-time, random, guid, Edifact i Java, GitHub Actions-exempel, C#:s AI-sidor m.fl.). Kvar att skriva om: Javas `access-modifiers/*`, `events/index`, `polymorphism/*` har gammal hype-intro (innehåll tillagt, prosa orörd); C# `access-modifiers/*` saknar mål och TL;DR.
 - [x] **Java testing/more-examples, string-helper, budget-example** omskrivna med körbar kod 2026-12-18 (JUnit 5, alla gröna).
-- [ ] **Beslut Marcus:** Java `methods/extension-methods.md` ("Utöka typer du inte äger") skrevs fast struktur.md säger "bara C#". Behåll eller ta bort.
+- [x] **Beslut Marcus 2026-12-18:** Java `methods/extension-methods.md` behålls och fick ett fjärde alternativ, Lombok `@ExtensionMethod` (körd på JDK 21). struktur.md ska säga ✔ för Java.
 - [x] **description:** fyllda i, 52 avklippta (…) skrivna om. Återstår 9 Java-sidor utan description.
 - [ ] **Java file-handling/index** är en 477-raders sida som dubblerar undersidorna (struktur).
 - [ ] **Ej kontrollerat:** anrop mot riktiga Anthropic/OpenAI-API:er, GitHub Actions-YAML på GitHub, FluentFTP-directory-metoder, NUnit/MSTest/Moq-varianter, JDK 22–25-uppgifter i language-history (från webbkällor).
@@ -166,5 +166,5 @@ Marcus: "uppdatera C# och Java med alla notes från YRGO- och ITHS-kurserna." Gj
 - **n123, fler exempel på verklig data** (SCB, GTFS, vCard, GPX): 🔶 D6, rekommenderas parkerat.
 - **n110, n111 (UI-arkitektur, GoF)**: 23 sidor Java. Tas när fas 3 är klar. 🔶 D5
 
-- [ ] **Titlar skiljer sig på 74 gemensamma sidor** (t.ex. Databas/Databaser, Binär/Binära filer, plugins). Avgör vilka som ska göras lika (D4) och vilka som är avsiktligt språkspecifika.
+- [~] **Titlar skiljer sig på ca 72 gemensamma sidor.** Databas→Databaser och Binär→Binära filer gjort i C# (Marcus ok 2026-12-18). Resten kvar (t.ex. plugins). Avgör vilka som ska göras lika (D4) och vilka som är avsiktligt språkspecifika.
 - [ ] **NuGet-varning:** Microsoft.Data.Sqlite drar in SQLitePCLRaw 2.1.10 (NU1903): bumpa i exemplen.

@@ -1,5 +1,5 @@
 ---
-title: Databas
+title: Databaser
 description: "Skapa, byta namn på och ta bort databaser i SQL, och hur SQL Server, MySQL, PostgreSQL och SQLite skiljer sig åt."
 parent: SQL
 nav_order: 70

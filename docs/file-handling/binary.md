@@ -1,5 +1,5 @@
 ---
-title: Binär
+title: Binära filer
 description: "Skapa och läsa binära filer i C# med BinaryWriter och BinaryReader, och varför BinaryFormatter inte längre får användas."
 parent: Filhantering
 nav_order: 50
