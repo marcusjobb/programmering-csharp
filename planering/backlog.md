@@ -165,7 +165,7 @@ Marcus: "uppdatera C# och Java med alla notes från YRGO- och ITHS-kurserna." Gj
 - [x] **Samma filnamn:** `sql/mysql`, `sql/mysql-handler`, `lathund/sqlite` (ADO.NET/JDBC), `lathund/orm` (EF Core/JPA). Redirects från de gamla adresserna.
 - [x] **Samma titel där det är lämpligt:** 27 titlar, de språkspecifika (LINQ ↔ Streams, `out`, "i C#"/"i Java") medvetet kvar. Java `glossary/git` heter "Git Ordlista" som i C# (titeln "Git" är Git-kapitlet).
 - [x] **Samma menyträd:** Javas strängsidor platt under Variabler, `static-classes-and-methods` under OOP, GitHub Actions-exemplen under GitHub Actions.
-- [ ] **Språkväxlare** i sidhuvudet: länka till samma sökväg i den andra boken, fallback till närmaste kapitel-index när sidan saknas (beslutat av Marcus 2026-12-19). Kräver en sidlista per bok vid bygget.
+- [x] **Språkväxlare** (gjord 2026-12-19): länk längst ner i sidebaren, "Läs den här sidan i Java/C# ⇄". Varje bok bygger `pages.json`; länken hämtar den andra bokens lista vid körning och går till samma sökväg, annars ett steg uppåt i taget till närmaste kapitel (till sist startsidan). Logiken ligger i `site/src/lib/language-switch.mjs` (samma fil i båda böckerna), test med `npm test`. Exempel: `/sql/mysql/` ger Javas `/sql/mysql/`, `/gui/desktop/controls/` ger Javas `/gui/`. Fungerar inte i `astro dev` (den andra boken saknas där), då pekar länken på startsidan.
 - [ ] **Titlar kvar att avgöra:** `loops/break-continue` (C# "Break och Continue", Java "Loop kontroller", F2-04), `data-structures/list`, `sql/database-types` (F2-07), `misc/console-io`, `async/lock`, `api/microservices`.
 - [ ] **Sidor bara i C#:** 66 st (ramverk i fas 4, C#-språkfunktioner, 6 ordlistesidor, `about.md`). Ordlistan och `about.md` kan skrivas för Java.
 

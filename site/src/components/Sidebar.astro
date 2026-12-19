@@ -14,6 +14,10 @@ function entryUrl(entry: any) {
   return id ? `${base}/${id}/` : `${base}/`;
 }
 
+// Språkväxlare: den andra boken. Ändras bara här (och i motsvarande fil i Java-boken).
+const BOOK_BASE = '/programmering-csharp';
+const OTHER_BOOK = { name: 'Java', base: '/programmering-java' };
+
 const allDocs = await getCollection('docs');
 
 const sections = allDocs
@@ -117,9 +121,27 @@ function getChildren(sectionTitle: string) {
       })}
     </ul>
   )}
+
+  <p class="lang-switch">
+    <a id="lang-switch" href={OTHER_BOOK.base + '/'} data-base={BOOK_BASE} data-other-base={OTHER_BOOK.base}
+       title={`Öppnar samma sida i ${OTHER_BOOK.name}-boken`}>
+      Läs den här sidan i {OTHER_BOOK.name} ⇄
+    </a>
+  </p>
 </nav>
 
 <script>
+import { relativePath, resolveTarget } from '../lib/language-switch.mjs';
+
+// Sidlistor per bok hämtas en gång per besök och sparas här
+const pagesCache: Record<string, Promise<string[]>> = {};
+function loadPages(otherBase: string): Promise<string[]> {
+  pagesCache[otherBase] ??= fetch(`${otherBase}/pages.json`)
+    .then(r => (r.ok ? r.json() : []))
+    .catch(() => []);
+  return pagesCache[otherBase];
+}
+
 // Knapplogik för sidebar — körs en gång, AbortController städar vid varje navigation
 // Använder INTE is:inline för att undvika duplicerade event listeners med ClientRouter
 
@@ -257,6 +279,18 @@ document.addEventListener('astro:page-load', () => {
   const translateLink = document.getElementById('translate-link') as HTMLAnchorElement | null;
   if (translateLink) {
     translateLink.href = `https://translate.google.com/translate?sl=sv&u=${encodeURIComponent(window.location.href)}`;
+  }
+
+  // Språkväxlare: börjar på den andra bokens startsida, byter till motsvarande sida när listan hämtats
+  const langLink = document.getElementById('lang-switch') as HTMLAnchorElement | null;
+  if (langLink) {
+    const ownBase = langLink.dataset.base ?? '';
+    const otherBase = langLink.dataset.otherBase ?? '';
+    langLink.href = `${otherBase}/`;
+    const rel = relativePath(window.location.pathname, ownBase);
+    loadPages(otherBase).then(pages => {
+      if (pages.length > 0) langLink.href = otherBase + resolveTarget(rel, pages);
+    });
   }
 
   // Hamburger-meny på mobil
