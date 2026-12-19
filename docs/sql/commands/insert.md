@@ -238,4 +238,4 @@ Det är därför du ska låta databasen sätta `id` själv. Då kan det här ald
 
 ---
 
-Föregående: [COALESCE](coalesce.md) · [Tillbaka till översikten](index.md) · Nästa: [UPDATE](update.md)
+Föregående: [COALESCE](https://marcusjobb.github.io/sql-bok/sql-kommandon/coalesce/) · [Tillbaka till översikten](index.md) · Nästa: [UPDATE](update.md)

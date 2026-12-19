@@ -23,11 +23,11 @@ Här får varje kommando en egen sida, med samma lilla tabell genom hela vägen.
 | [SELECT](select.md) | `SELECT`, `*`, kolumner, `AS`, `DISTINCT` | 🔍 DQL |
 | [WHERE](where.md) | jämförelser, `AND`/`OR`/`IN`, `LIKE`, `BETWEEN`, `IS NULL` | 🔍 DQL |
 | [ORDER BY](order-by.md) | `ORDER BY`, `LIMIT`/`TOP`, `OFFSET` | 🔍 DQL |
-| [Aggregatfunktioner](aggregates.md) | `COUNT`, `SUM`, `AVG`, `MIN`, `MAX` | 🔍 DQL |
-| [GROUP BY](group-by.md) | `GROUP BY`, `HAVING` | 🔍 DQL |
+| [Aggregatfunktioner](https://marcusjobb.github.io/sql-bok/sql-kommandon/aggregat/) | `COUNT`, `SUM`, `AVG`, `MIN`, `MAX` | 🔍 DQL |
+| [GROUP BY](https://marcusjobb.github.io/sql-bok/sql-kommandon/group-by/) | `GROUP BY`, `HAVING` | 🔍 DQL |
 | [JOIN](join.md) | `JOIN`, `LEFT JOIN`, alias, gammal och ny stil | 🔍 DQL |
-| [Subquery](subquery.md) | subquery och korrelerad subquery | 🔍 DQL |
-| [COALESCE](coalesce.md) | reservvärden för `NULL`, `COALESCE(SUM(...), 0)` och `NULLIF` | 🔍 DQL |
+| [Subquery](https://marcusjobb.github.io/sql-bok/sql-kommandon/subquery/) | subquery och korrelerad subquery | 🔍 DQL |
+| [COALESCE](https://marcusjobb.github.io/sql-bok/sql-kommandon/coalesce/) | reservvärden för `NULL`, `COALESCE(SUM(...), 0)` och `NULLIF` | 🔍 DQL |
 | [INSERT](insert.md) | lägga till rader | ✏️ DML |
 | [UPDATE](update.md) | ändra rader | ✏️ DML |
 | [DELETE](delete.md) | ta bort rader | ✏️ DML |

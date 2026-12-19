@@ -246,4 +246,4 @@ Tänk på vad som hade hänt om två personer hade haft lika mycket guld. Då ä
 
 ---
 
-Föregående: [WHERE](where.md) · [Tillbaka till översikten](index.md) · Nästa: [Aggregatfunktioner](aggregates.md)
+Föregående: [WHERE](where.md) · [Tillbaka till översikten](index.md) · Nästa: [Aggregatfunktioner](https://marcusjobb.github.io/sql-bok/sql-kommandon/aggregat/)

@@ -140,7 +140,7 @@ SET village_id = (SELECT id FROM village WHERE name = 'Gurkby')
 WHERE id = 6;
 ```
 
-Subqueryn översätter namnet till ett id. Mer om subqueries på sidan [Subquery](subquery.md).
+Subqueryn översätter namnet till ett id. Mer om subqueries på sidan [Subquery](https://marcusjobb.github.io/sql-bok/sql-kommandon/subquery/).
 
 ### Clean Code: UPDATE
 

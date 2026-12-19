@@ -77,7 +77,7 @@ LEFT JOIN village ON person.village_id = village.id;
 | David | NULL |
 | Eva | Gurkby |
 
-Alla rader från tabellen **till vänster** (den som står i `FROM`) följer med. Saknas en match fylls kolumnerna från den högra tabellen i med `NULL`. Vill du visa något annat än `NULL`, t.ex. texten "ingen by", använder du [COALESCE](coalesce.md).
+Alla rader från tabellen **till vänster** (den som står i `FROM`) följer med. Saknas en match fylls kolumnerna från den högra tabellen i med `NULL`. Vill du visa något annat än `NULL`, t.ex. texten "ingen by", använder du [COALESCE](https://marcusjobb.github.io/sql-bok/sql-kommandon/coalesce/).
 
 Vill du i stället behålla alla **byar**, även de utan invånare, ställer du `village` till vänster:
 
@@ -134,7 +134,7 @@ GROUP BY v.name;
 | Gurkby | 2 | 550 |
 | Lökby | 2 | 200 |
 
-Först kopplas tabellerna ihop, sedan läggs raderna i högar per by. Mer om högar på sidan [GROUP BY](group-by.md).
+Först kopplas tabellerna ihop, sedan läggs raderna i högar per by. Mer om högar på sidan [GROUP BY](https://marcusjobb.github.io/sql-bok/sql-kommandon/group-by/).
 
 ## Gammal stil och ny stil
 
@@ -307,7 +307,7 @@ GROUP BY v.name;
 
 Prova att byta `COUNT(p.id)` mot `COUNT(*)`. Då får Morotsby **1**, trots att ingen bor där!
 
-`COUNT(*)` räknar rader, och `LEFT JOIN` skapade faktiskt en rad för Morotsby, fylld med `NULL`. `COUNT(p.id)` räknar bara värden som inte är `NULL`, och det är därför den ger rätt svar. Mer om skillnaden på sidan [Aggregatfunktioner](aggregates.md). Gör du samma sak med `SUM` blir det `NULL` för Morotsby, och då behövs [COALESCE](coalesce.md).
+`COUNT(*)` räknar rader, och `LEFT JOIN` skapade faktiskt en rad för Morotsby, fylld med `NULL`. `COUNT(p.id)` räknar bara värden som inte är `NULL`, och det är därför den ger rätt svar. Mer om skillnaden på sidan [Aggregatfunktioner](https://marcusjobb.github.io/sql-bok/sql-kommandon/aggregat/). Gör du samma sak med `SUM` blir det `NULL` för Morotsby, och då behövs [COALESCE](https://marcusjobb.github.io/sql-bok/sql-kommandon/coalesce/).
 
 </details>
 
@@ -345,4 +345,4 @@ Någon gång kommer du att se en rapport där summorna är tre gånger för stor
 
 ---
 
-Föregående: [GROUP BY](group-by.md) · [Tillbaka till översikten](index.md) · Nästa: [Subquery](subquery.md)
+Föregående: [GROUP BY](https://marcusjobb.github.io/sql-bok/sql-kommandon/group-by/) · [Tillbaka till översikten](index.md) · Nästa: [Subquery](https://marcusjobb.github.io/sql-bok/sql-kommandon/subquery/)

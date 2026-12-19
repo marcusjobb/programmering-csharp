@@ -314,9 +314,7 @@ Det här är den gemensamma strukturen för C#-boken, Java-boken och Python-boke
 | Nr | Sidtitel | Slug | C# | Java | Python | Språkspecifik | Paritet | Åtgärd |
 |---|---|---|---|---|---|---|---|---|
 | – | Kapitelindex | `index` | ✔ | ✔ | – | Nej |  | Kapitelindex är navigation (n7, n113) |
-| 10 | Varför databaser? | `why-databases` | ✔ | ✔ | – | Nej |  | n124: +J |
 | 20 | SQL, grunder | `sql-intro` | ✔ | ✔ | – | Nej |  | n126: +J |
-| 30 | Databastyper | `database-types` | ✔ | ✔ | – | Nej |  | n129: SLÅ till en jämförelse som täcker alla fyra (F2-07) |
 | 40 | SQLite (H2 i Java) | `sqlite` | ✔ | ✔ | – | Ja |  | n125: Java H2 och SQLite via JDBC |
 | 50 | DB Browser | `sqlite-browser` | ✔ | ✔ | – | Ja |  | n125 |
 | 60 | Din första databas | `first-database` | ✔ | ✔ | – | Nej |  | n128 |
@@ -330,18 +328,12 @@ Det här är den gemensamma strukturen för C#-boken, Java-boken och Python-boke
 | 20 | &nbsp;&nbsp;SELECT | `commands/select` | ✔ | ✔ | – | Nej |  | n127 |
 | 30 | &nbsp;&nbsp;WHERE | `commands/where` | ✔ | ✔ | – | Nej |  | n127 |
 | 40 | &nbsp;&nbsp;ORDER BY | `commands/order-by` | ✔ | ✔ | – | Nej |  | n127 |
-| 50 | &nbsp;&nbsp;Aggregatfunktioner | `commands/aggregates` | ✔ | ✔ | – | Nej |  | n127 |
-| 60 | &nbsp;&nbsp;GROUP BY | `commands/group-by` | ✔ | ✔ | – | Nej |  | n127 |
 | 70 | &nbsp;&nbsp;JOIN | `commands/join` | ✔ | ✔ | – | Nej |  | n127 |
-| 80 | &nbsp;&nbsp;Subquery | `commands/subquery` | ✔ | ✔ | – | Nej |  | n127 |
-| 90 | &nbsp;&nbsp;COALESCE | `commands/coalesce` | ✔ | ✔ | – | Nej |  | n127 |
 | 100 | &nbsp;&nbsp;INSERT | `commands/insert` | ✔ | ✔ | – | Nej |  | n127 |
 | 110 | &nbsp;&nbsp;UPDATE | `commands/update` | ✔ | ✔ | – | Nej |  | n127 |
 | 120 | &nbsp;&nbsp;DELETE | `commands/delete` | ✔ | ✔ | – | Nej |  | n127 |
 | 130 | &nbsp;&nbsp;Från tabell till klass | `commands/tables-and-classes` | ✔ | ✔ | – | Delvis |  | n127 |
 | 140 | &nbsp;&nbsp;SQL som kod | `commands/sql-as-code` | ✔ | ✔ | – | Ja |  | n127: nytt neutralt filnamn, titeln får skilja |
-| 110 | Rita databasen med dbdiagram.io | `dbdiagram` | ✔ | ✔ | – | Nej |  | n128 |
-| 120 | Normalisering | `normalization` | ✔ | ✔ | – | Nej |  | n132: +J |
 | 130 | Transaktioner och ACID | `transactions` | ✔ | ✔ | – | Delvis |  | n130: +J (JDBC) |
 | 140 | SQL injection | `sql-injection` | ✔ | ✔ | – | Delvis |  | n133: +J (PreparedStatement) |
 | 150 | SQLite i kod | `sqlite-in-code` | ✔ | ✔ | – | Ja |  | n125: neutralt filnamn, MOTSV H2/JDBC |
@@ -353,8 +345,6 @@ Det här är den gemensamma strukturen för C#-boken, Java-boken och Python-boke
 | 210 | appsettings och connection strings | `configuration` | ✔ | ✔ | – | Ja |  | MOTSV: neutralt filnamn |
 | 220 | Docker-kommandon | `docker-commands` | ✔ | ✔ | – | Nej |  | +J |
 | 230 | MySQL med Docker | `mysql-docker` | ✔ | ✔ | – | Nej |  | +J |
-| 240 | Ordförklaringar | `terminology` | ✔ | ✔ | – | Nej |  | +J |
-| 250 | Dataformat: JSON, XML, CSV, BSON | `format-comparison` | ✔ | ✔ | – | Nej |  | +J |
 
 ## ORM (Entity Framework / JPA) (`orm/`, nav_order 110)
 
