@@ -18,7 +18,7 @@ Här finns några ordlistor med vanliga ord och uttryck som används inom IT vä
 - [Programmeringsspråk](programming-languages.md)
 - [Webb](web.md)
 - [Metodik](methodology.md)
-- [Git Ordlista](git.md)
+- [Git Ordlista](https://marcusjobb.github.io/git-bok/ordlista/Git/), i Git-boken
 - [Yrken](professions.md)
 
 Fastnar du på ett ord så slå upp det. Alla har googlat "vad är en API" minst en gång.

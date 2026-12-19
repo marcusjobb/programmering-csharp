@@ -28,7 +28,7 @@ Knut gjorde inget ont. Det fanns tester som hade sagt stopp, men ingen körde de
 - **CI** (Continuous Integration) bygger och testar koden varje gång någon pushar.
 - Roboten kör på en ny, ren maskin varje gång, så "det funkade på min dator" slutar vara en ursäkt.
 - Roboten ska vara snabb och pålitlig: unit tests och integrationstester med SQLite i minnet, inga tester som ringer externa tjänster, inga flaky tests.
-- Hur du skriver workflow-filen steg för steg: se [GitHub Actions](../tools/git/github-actions.md).
+- Hur du skriver workflow-filen steg för steg: se [GitHub Actions i Git-boken](https://marcusjobb.github.io/git-bok/actions/csharp-ci/).
 
 ---
 
@@ -80,7 +80,7 @@ jobs:
 
 `permissions: contents: read` betyder att roboten bara får *läsa* koden. Det är en bra vana: ge roboten så lite makt som möjligt. Versionsnumren på `actions/...` ändras över tid, så kolla vilka som gäller på GitHub Marketplace när du skriver din egen fil. (Själva YAML-filen är ej körd här, bara kommandona `dotnet restore`, `build` och `test`.)
 
-Resten av förklaringen, rad för rad, står i [GitHub Actions](../tools/git/github-actions.md).
+Resten av förklaringen, rad för rad, står i [GitHub Actions i Git-boken](https://marcusjobb.github.io/git-bok/actions/csharp-ci/).
 
 ## Vad ska roboten köra?
 

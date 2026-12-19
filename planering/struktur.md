@@ -515,20 +515,12 @@ n155: intro finns i båda kapitelindexen
 |---|---|---|---|---|---|---|---|---|
 | – | Kapitelindex | `index` | ✔ | ✔ | – | Nej |  | Kapitelindex är navigation (n7, n113) |
 | 10 | Installation | `installation/index` | ✔ | ✔ | – | Ja |  | n161: undermapp |
-| 10 | &nbsp;&nbsp;Installera Git | `installation/git` | ✔ | ✔ | – | Nej |  | n161 |
 | 20 | &nbsp;&nbsp;Rider | `installation/rider` | ✔ | – | – | Ja |  | n161: Java IntelliJ |
 | 30 | &nbsp;&nbsp;Visual Studio | `installation/visual-studio` | ✔ | – | – | Ja |  | n161 |
 | 40 | &nbsp;&nbsp;VS Code | `installation/vscode` | ✔ | ✔ | – | Delvis |  | n161: +J |
 | 50 | &nbsp;&nbsp;IntelliJ | `installation/intellij` | – | ✔ | – | Ja |  | n161: Java-sida, saknar C#-motsvarighet i listan |
 | 60 | &nbsp;&nbsp;JDK och Maven | `installation/jdk-and-maven` | – | ✔ | – | Ja |  | n161: Java-sida |
-| 20 | Git | `git/index` | ✔ | ✔ | – | Nej |  | n162: undermapp. Länka till git-bok |
-| 10 | &nbsp;&nbsp;Git, grunder | `git/git-basics` | ✔ | ✔ | – | Nej |  | n162: +J |
-| 20 | &nbsp;&nbsp;Git, konflikter | `git/git-conflicts` | ✔ | ✔ | – | Nej |  | n162: +J |
-| 30 | &nbsp;&nbsp;GitHub Actions | `git/github-actions` | ✔ | ✔ | – | Delvis |  | n163: Java flyttar hit från github/ |
-| 40 | &nbsp;&nbsp;GitHub Actions, exempel | `git/github-actions-example/index` | ✔ | ✔ | – | Delvis |  | n163: +C# portera exemplen |
-| 10 | &nbsp;&nbsp;&nbsp;&nbsp;Contribution Statistics | `git/github-actions-example/commits` | ✔ | ✔ | – | Delvis |  | n163 |
-| 20 | &nbsp;&nbsp;&nbsp;&nbsp;Commit historik | `git/github-actions-example/history` | ✔ | ✔ | – | Delvis |  | n163 |
-| 50 | &nbsp;&nbsp;Testa dig själv (Git) | `git/test-yourself` | ✔ | ✔ | – | Nej |  | n162: +J |
+| 20 | Git | `git/index` | ✔ | ✔ | – | Nej |  | Kort sida "Git i korthet" med länkar till git-bok (flyttat ut 2026-12-19) |
 | 30 | Webbtjänster | `web-services/index` | ✔ | ✔ | – | Nej |  | n164: undermapp, nytt filnamn-stavning (webbtjanster) |
 | 10 | &nbsp;&nbsp;Anteckningsverktyg | `web-services/notes` | ✔ | ✔ | – | Nej |  | n164 |
 | 20 | &nbsp;&nbsp;Miro | `web-services/miro` | ✔ | ✔ | – | Nej |  | n164 |
@@ -558,7 +550,6 @@ n155: intro finns i båda kapitelindexen
 | Nr | Sidtitel | Slug | C# | Java | Python | Språkspecifik | Paritet | Åtgärd |
 |---|---|---|---|---|---|---|---|---|
 | – | Kapitelindex | `index` | ✔ | ✔ | – | Nej |  | Kapitelindex är navigation (n7, n113) |
-| 10 | Git | `git` | ✔ | ✔ | – | Nej |  | n170 |
 | 20 | Programmering | `programming` | ✔ | ✔ | – | Nej |  | n170 |
 | 30 | Programmeringsspråk | `programming-languages` | ✔ | ✔ | – | Nej |  | n170 |
 | 40 | Datatyper | `data-types` | ✔ | – | – | Delvis |  | n171: +J |

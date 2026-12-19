@@ -17,6 +17,10 @@ Skriv **inte** länkar utifrån den publicerade URL:en (`../records/`, `records/
 
 Kontrollera innan commit: `npm run check:links`. CI kör samma kontroll och stoppar deployen om någon länk är trasig.
 
+## Länkar till andra böcker
+
+Böckerna har ett ämne var. Kodböckerna presenterar kort (Git, scrum, Docker, Azure) och **länkar till rätt bok** när läsaren vill djupdyka. Länkar mellan böcker är det enda stället där en publicerad, absolut URL är tillåten, och den ska börja med `https://marcusjobb.github.io/<bok>/`, till exempel `https://marcusjobb.github.io/git-bok/grunder/`. `npm run check:links` kontrollerar inte dem, så kolla att sidan finns i den andra bokens bygge (`site/dist`). Adresser skiljer på stora och små bokstäver (`ordlista/Git/`).
+
 ## Filnamn på engelska
 
 Alla filnamn i boken ska vara på engelska, i gemener, med bindestreck mellan orden (`linked-list.md`, `do-while.md`, `command-line.md`). Gäller även nya lathund-sidor, kapitel och bilder. Rubriker, titlar och brödtext är fortsatt på svenska.

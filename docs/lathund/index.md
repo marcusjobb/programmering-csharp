@@ -64,8 +64,8 @@ Git, kommandotolken, markdown och Scrum.
 
 | Sida | Vad den täcker |
 |------|----------------|
-| [Git](git-quickguide.md) | Git i lathundsform: att skapa och klona ett repository, arbeta med grenar, skicka upp ändringar, ångra och hantera fjärrrepositoryn. |
-| [Git Flow](git-flow.md) | Git Flow i lathundsform: branchstrukturen main, develop och feature-grenar, pull requests, hotfix och de vanligaste kommandona. |
+| [Git](https://marcusjobb.github.io/git-bok/lathund/git/) | Git i lathundsform, i Git-boken |
+| [Git Flow](https://marcusjobb.github.io/git-bok/lathund/git-flow/) | Git Flow i lathundsform, i Git-boken |
 | [Kommandotolken](command-line.md) | Kommandotolken (cmd) i Windows i lathundsform: navigering, filhantering, filsökning, systeminformation, nätverk och användarkonton. |
 | [Markdown](markdown.md) | Markdown i lathundsform för README-filer och dokumentation i C#-projekt: rubriker, listor, länkar, tabeller och kodblock. |
 | [Scrum](scrum.md) | Scrum i lathundsform: roller, artefakter, events, estimering och user stories med tabeller. |

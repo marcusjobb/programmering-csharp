@@ -177,3 +177,18 @@ Marcus: "uppdatera C# och Java med alla notes från YRGO- och ITHS-kurserna." Gj
 
 - [~] **Titlar skiljer sig på ca 72 gemensamma sidor.** Databas→Databaser och Binär→Binära filer gjort i C# (Marcus ok 2026-12-18). Resten kvar (t.ex. plugins). Avgör vilka som ska göras lika (D4) och vilka som är avsiktligt språkspecifika.
 - [ ] **NuGet-varning:** Microsoft.Data.Sqlite drar in SQLitePCLRaw 2.1.10 (NU1903): bumpa i exemplen.
+
+## Flytta ut ämnen till de andra böckerna (beslutat 2026-12-19)
+
+Kodböckerna behåller bara kodning. Ämnet presenteras kort i kodboken; vill läsaren djupdyka länkar vi med **absolut URL** till rätt bok. Före flytt: slå ihop det bästa ur båda ("best of both worlds") i målboken. Azure har inget innehåll att flytta.
+
+- [x] **Slice 1, git → git-bok (klar 2026-12-19):** `tools/git/*` (8 sidor inkl. GitHub Actions-exempel), `lathund/git-flow`, `lathund/git-quickguide`, `glossary/git`, `tools/installation/git`. I kodboken blir det en kort presentation + länk. Redirects för gamla adresser.
+  - *Inventering 2026-12-19:* git-bok täcker redan grunder, konflikter, git-flow, actions-basics och ordlista. **Saknas i git-bok (flyttas dit):** (1) GitHub Actions-exemplen (daglig hälsning, meme-generator, födelsedag, kör ett program, Contribution Statistics, commit-historik; C# och Java har olika programdelar, slås ihop med båda språken), (2) en lathund-sida (quickguide + git-flow-lathund), (3) avsnittet "Ångra en pull som gick fel" och commit-meddelanden om de inte redan täcks, (4) kontroll av testfrågorna mot git-bokens `testa-dig-sjalv`. **Kodböckerna behåller:** en kort "Git i korthet" (de dagliga kommandona, en bild av de tre områdena) med absolut länk till git-bok, samt `testing/tests-in-ci`.
+  - *Observera:* git-bok står på grenen `marcusifiering` med en ocommittad ändring (`docs/andra-ebocker.md`). Rör inte den; jobba på ny gren eller fråga Marcus.
+- [ ] **Slice 2, scrum/projekt → projektmetodik-bok:** `lathund/scrum`, C# `glossary/methodology`, `tools/web-services` (kommunikation, Miro m.fl.).
+- [ ] **Slice 3, Docker och diagram:** `sql/docker-commands`, `sql/mysql-docker` till azure-studiebok (behåll en kort "starta MySQL"-sida). `diagrams/`: behåll klass- och ER-diagram, flytta resten (Marcus avgör).
+- [ ] **Gränsfall:** `testing/tests-in-ci` behålls och länkar till git-bok (actions).
+- [x] **Regel (klar):** absoluta URL:er bryter mot "länkar relativa" i `books/CLAUDE.md`. Undantag för länkar mellan böcker; uppdatera CLAUDE.md och `check:links` så att de släpper igenom (och gärna kontrollerar) dem.
+
+- *Slice 1 utfall:* git-bok fick Actions-exemplen (C# och Java), `java-ci`, `pr-gate`, lathundar och "Installera och konfigurera Git" (git-bok-commits 0dbb510, 1b3098f på grenen `marcusifiering`). Kodböckerna har nu en kort `tools/git/index` ("Git i korthet") med länkar. Gamla adresser omdirigeras till git-bok. Regeln för länkar mellan böcker står i `books/CLAUDE.md` och i böckernas CLAUDE.md. **Ej gjort:** git-bok är inte pushad, så länkarna fungerar först när den publicerats. Pusha git-bok FÖRE kodböckerna.
+- [ ] **csharp-ci i git-bok** använder .NET 9 (`9.0.x`); kodböckerna är på .NET 10. Uppdatera?

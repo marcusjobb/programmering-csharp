@@ -10,7 +10,7 @@ has_children: True
 För att komma igång med C# behöver du installera några program. Här är vad du behöver, i den ordning det är lämpligt att installera dem:
 
 1. [.NET SDK](https://dotnet.microsoft.com/download) — själva verktygen som kompilerar och kör C#-kod. Behövs alltid, oavsett vilken editor du väljer nedan (Visual Studio installerar den ofta automatiskt, men VS Code och Rider kräver att du installerar den separat).
-2. [Git](git.md) — versionshantering, behövs oavsett vilken editor du väljer
+2. [Git](https://marcusjobb.github.io/git-bok/grunder/installera-och-konfigurera/) — versionshantering, behövs oavsett vilken editor du väljer
 3. En kodeditor — välj **en** av:
    - [Visual Studio Code](vscode.md) — lättvikt, gratis, populär
    - [Visual Studio](visual-studio.md) — Microsofts fullständiga IDE, kraftfull debugger
