@@ -219,5 +219,5 @@ Förslag till klassning, samma i C# och Java (`sql/`). **Ej genomförd, väntar 
 ## Dependabot (2026-12-19)
 
 - [x] Alla sex böcker (programmering-csharp, programmering-java, git-bok, sql-bok, azure-studiebok, projektmetodik-bok) uppdaterade och mergade. vite CRITICAL, astro och semver åtgärdade. sql-bok gick astro 5 → 7. Dependabot-PR:erna csharp#4, java#5, sql-bok#2/#3 stängda.
-- [ ] **Blockerat uppströms:** `css-what` (moderate, 4 varningar per bok) via `astro > svgo > css-select`. Ingen patch i astro 7-linjen. Kör inte `npm audit fix --force`, den nedgraderar astro. Kolla igen senare.
+- [x] `css-what` (moderate) via `astro > svgo > css-select` löst med `overrides` `css-what ^8.1.0` i alla sex böcker. `npm audit`: 0. Ta bort overriden när astro/svgo drar in css-what 8 själva.
 - Mönster: fem böcker delar samma scaffold (identiska varningar). Nya böcker bör utgå från en uppdaterad mall.
