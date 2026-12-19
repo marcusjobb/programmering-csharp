@@ -2,7 +2,7 @@
 title: "MySQL i C#"
 description: "Från tom konsolapplikation till en MySQL-databas i C# med MySqlConnector: anslutning, CREATE TABLE, INSERT och SELECT steg för steg."
 parent: "SQL"
-nav_order: 63
+nav_order: 62
 ---
 
 # MySQL i C#

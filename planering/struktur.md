@@ -320,6 +320,8 @@ Det här är den gemensamma strukturen för C#-boken, Java-boken och Python-boke
 | 40 | SQLite (H2 i Java) | `sqlite` | ✔ | ✔ | – | Ja |  | n125: Java H2 och SQLite via JDBC |
 | 50 | DB Browser | `sqlite-browser` | ✔ | ✔ | – | Ja |  | n125 |
 | 60 | Din första databas | `first-database` | ✔ | ✔ | – | Nej |  | n128 |
+| 62 | MySQL i C# / MySQL i Java | `mysql` | ✔ | ✔ | – | Ja |  | Samma slug i båda (2026-12-19, tidigare `mysql-csharp`/`mysql-java`) |
+| 64 | MySQL med DbHandler | `mysql-handler` | ✔ | ✔ | – | Ja |  | Samma slug i båda (Java hette `mysql-handler-java`) |
 | 70 | Databaser | `database` | ✔ | ✔ | – | Nej |  | n128 |
 | 80 | Tabeller | `tables` | ✔ | ✔ | – | Nej |  | n128 |
 | 90 | Constraints | `constraints` | ✔ | ✔ | – | Nej |  | n128 |

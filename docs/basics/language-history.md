@@ -1,5 +1,5 @@
 ---
-title: Språkhistorik — C# 4 till C# 15
+title: Språkhistorik
 description: "Referenssida över vad som tillkommit i C# sedan version 4.0 (2010), som komplement till ämnessidorna."
 parent: Grunder
 nav_order: 50

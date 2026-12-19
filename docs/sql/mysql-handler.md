@@ -9,7 +9,7 @@ nav_order: 64
 
 **Verktyg:** .NET 10, NuGet-paketet `MySqlConnector`, MySQL (t.ex. via Docker)
 
-I [MySQL i C#](mysql-csharp.md) lade vi all kod direkt i `Program.cs`. Det fungerar för enkla program, men när antalet frågor växer blir filen rörig. Lösningen är att flytta all databaskod till en **separat klass** — en `DbHandler`.
+I [MySQL i C#](mysql.md) lade vi all kod direkt i `Program.cs`. Det fungerar för enkla program, men när antalet frågor växer blir filen rörig. Lösningen är att flytta all databaskod till en **separat klass** — en `DbHandler`.
 
 Principen är densamma som för [SQLite med DbHandler](sqlite-handler.md): `Program.cs` vet ingenting om hur SQL fungerar. Den ber `DbHandler` om data och litar på att det funkar.
 

@@ -1,5 +1,5 @@
 ---
-title: File klassen
+title: File-klassen
 description: "File-klassen i System.IO skapar, skriver, läser, kopierar, flyttar och tar bort filer."
 parent: Filhantering
 nav_order: 70

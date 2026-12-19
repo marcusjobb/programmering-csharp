@@ -54,8 +54,8 @@ ORM, ADO.NET och dokumentdatabaser.
 
 | Sida | Vad den täcker |
 |------|----------------|
-| [Entity Framework Core](ef-core.md) | Entity Framework Core i lathundsform: installation per databas, connection string, CRUD, transaktioner, migrationer, relationer med Fluent API och seeding. |
-| [ADO.NET med SQLite](ado-sqlite.md) | ADO.NET med SQLite i lathundsform: connection, command, parametrar, CRUD, transaktioner och seeding utan ORM. |
+| [Entity Framework Core](orm.md) | Entity Framework Core i lathundsform: installation per databas, connection string, CRUD, transaktioner, migrationer, relationer med Fluent API och seeding. |
+| [ADO.NET med SQLite](sqlite.md) | ADO.NET med SQLite i lathundsform: connection, command, parametrar, CRUD, transaktioner och seeding utan ORM. |
 | [MongoDB](mongodb.md) | MongoDB i C# i lathundsform: Docker, Atlas, Compass, connection string i JSON, CRUD, transaktioner med replica set och seeding. |
 
 ## Verktyg och arbetssätt

@@ -1,5 +1,5 @@
 ---
-title: Path klassen
+title: Path-klassen
 description: "Path-klassen bygger och tolkar sökvägar så att de fungerar på både Windows och Linux."
 parent: Filhantering
 nav_order: 110
