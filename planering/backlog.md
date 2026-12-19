@@ -192,3 +192,7 @@ Kodböckerna behåller bara kodning. Ämnet presenteras kort i kodboken; vill l�
 
 - *Slice 1 utfall:* git-bok fick Actions-exemplen (C# och Java), `java-ci`, `pr-gate`, lathundar och "Installera och konfigurera Git" (git-bok-commits 0dbb510, 1b3098f på grenen `marcusifiering`). Kodböckerna har nu en kort `tools/git/index` ("Git i korthet") med länkar. Gamla adresser omdirigeras till git-bok. Regeln för länkar mellan böcker står i `books/CLAUDE.md` och i böckernas CLAUDE.md. **Ej gjort:** git-bok är inte pushad, så länkarna fungerar först när den publicerats. Pusha git-bok FÖRE kodböckerna.
 - [ ] **csharp-ci i git-bok** använder .NET 9 (`9.0.x`); kodböckerna är på .NET 10. Uppdatera?
+
+- **Princip (Marcus 2026-12-19):** kodböckerna har minimalt av det en kodare behöver, förklaringar och djup ligger i specialböckerna. Står i CLAUDE.md. Gäller alla kvarvarande slices, och bör användas för att granska fler områden (se nedan).
+- [ ] **Granska mot principen:** `sql/` (sql-bok finns; behåll bara det som gäller kod: ADO.NET/JDBC, parametrar, transaktioner i kod), `diagrams/` (UML/ER/flöde vs projektmetodik-bok), `design-patterns/` och `clean-code/` (hör till kod, men kolla djupet), `tools/` (installation av editor). Marcus avgör sida för sida.
+- [ ] **Låt `check:links` kontrollera länkar mellan böcker** mot den andra bokens `pages.json` (git-bok behöver då också en `pages.json`).
