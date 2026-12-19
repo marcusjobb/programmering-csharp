@@ -196,3 +196,14 @@ Kodböckerna behåller bara kodning. Ämnet presenteras kort i kodboken; vill l�
 - **Princip (Marcus 2026-12-19):** kodböckerna har minimalt av det en kodare behöver, förklaringar och djup ligger i specialböckerna. Står i CLAUDE.md. Gäller alla kvarvarande slices, och bör användas för att granska fler områden (se nedan).
 - [ ] **Granska mot principen:** `sql/` (sql-bok finns; behåll bara det som gäller kod: ADO.NET/JDBC, parametrar, transaktioner i kod), `diagrams/` (UML/ER/flöde vs projektmetodik-bok), `design-patterns/` och `clean-code/` (hör till kod, men kolla djupet), `tools/` (installation av editor). Marcus avgör sida för sida.
 - [ ] **Låt `check:links` kontrollera länkar mellan böcker** mot den andra bokens `pages.json` (git-bok behöver då också en `pages.json`).
+
+### SQL i kodböckerna (Marcus 2026-12-19: behåll CRUD och create/drop table/database)
+
+Förslag till klassning, samma i C# och Java (`sql/`). **Ej genomförd, väntar på Marcus ok på gränsfallen.**
+
+- **Behåll:** `index` (kort), `sql-intro`, `commands/select`, `where`, `insert`, `update`, `delete`, `first-database`, `database` (create/drop database), `tables` (create/drop table), `crud-code-examples`, `commands/sql-as-code`, `sqlite`, `sqlite-in-code`, `sqlite-handler` (C#), `mysql`, `mysql-handler`, `mysql-docker` (kort), `configuration`, `database-libraries`, `commands/tables-and-classes`, `load-manifest`, `sql-from-code-space-manga`.
+- **Flytta till sql-bok:** `commands/aggregates`, `group-by`, `subquery`, `coalesce`, `exercise-data`, `normalization`, `dbdiagram` (sql-bok har `design/erd`), `why-databases`, `terminology`, `database-types`, `format-comparison`.
+- **Flytta till azure-studiebok:** `docker-commands`.
+- **Gränsfall, Marcus avgör:** `commands/join`, `order-by`, `constraints`, `transactions`, `sql-injection`, `sqlite-browser`.
+- **Saknas i sql-bok och måste skrivas dit före flytt:** subquery, COALESCE, constraints (PK/FK/NOT NULL/UNIQUE/CHECK/DEFAULT), ORDER BY/WHERE-fördjupning, övningsdata. Joins, aggregation, normalisering, ERD, transaktioner och sql-injection finns redan.
+- **Observera:** sql-bok står på `marcusifiering` med ocommittade filer (`.github/`, `package-lock.json`) och saknar remote.
