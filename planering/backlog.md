@@ -207,3 +207,7 @@ Förslag till klassning, samma i C# och Java (`sql/`). **Ej genomförd, väntar 
 - **Gränsfall, Marcus avgör:** `commands/join`, `order-by`, `constraints`, `transactions`, `sql-injection`, `sqlite-browser`.
 - **Saknas i sql-bok och måste skrivas dit före flytt:** subquery, COALESCE, constraints (PK/FK/NOT NULL/UNIQUE/CHECK/DEFAULT), ORDER BY/WHERE-fördjupning, övningsdata. Joins, aggregation, normalisering, ERD, transaktioner och sql-injection finns redan.
 - **Observera:** sql-bok står på `marcusifiering` med ocommittade filer (`.github/`, `package-lock.json`) och saknar remote.
+
+- **Prioritet (Marcus 2026-12-19):** det viktiga i datadelen är **ADO.NET och Entity Framework (C#)** samt **JDBC och Spring/JPA (Java)**. SQL-teori flyttas ut, dataåtkomst i kod behålls. Avgjorda gränsfall: `transactions` (i kod) och `sql-injection` (parametriserade frågor) **behålls, korta, länka till sql-bok för ACID/teori**; `constraints` behåller bara PK/FK/required (det EF/JPA använder); `join` behålls som en kort sida (EF `Include`, JPA-relationer). Kvar att avgöra: `sqlite-browser`.
+- [ ] **Java `orm/` är tom** (bara en indexsida på 55 ord). JPA och Spring Data motsvarar C#:s `orm/` (11 sidor, ca 7 900 ord, Entity Framework). Egen innehållsslice, hör ihop med fas 4 (ramverk, Spring Boot). Förebild: C#-`orm/`. Marcus styr start.
+- [ ] **Ordning:** 1) sql-bok får det som saknas (subquery, COALESCE, constraints, övningsdata) 2) slimma `sql/` i båda kodböckerna med redirects 3) JPA/Spring Data för Java.
